@@ -1,0 +1,17 @@
+{
+  "number": 18,
+  "slug": "peirce-law",
+  "title": "Peirce's Law",
+  "difficulty": "Hard",
+  "topic": "Classical Logic",
+  "statement": "(P Q : Prop) : ((P → Q) → P) → P",
+  "theoremName": "peirce_law",
+  "expectedType": "∀ (P Q : Prop), ((P → Q) → P) → P",
+  "description": "Peirce's Law is a famous tautology of classical logic that cannot be proven constructively. Prove it using `Classical.em` (the Law of Excluded Middle built into Lean 4 core).",
+  "hints": [
+    "Introduce `h : (P → Q) → P` and split on `cases Classical.em P with | inl hp => ... | inr hnp => ...`.",
+    "In the `inr hnp` branch, call `h` with a vacuous implication `fun hp => False.elim (hnp hp)`."
+  ],
+  "starterCode": "-- #18 Peirce's Law (Pure Lean 4 · No Mathlib)\ntheorem peirce_law (P Q : Prop) : ((P → Q) → P) → P := by\n  sorry\n",
+  "solutionCode": "theorem peirce_law (P Q : Prop) : ((P → Q) → P) → P := by\n  intro h\n  cases Classical.em P with\n  | inl hp => exact hp\n  | inr hnp => exact h (fun hp => False.elim (hnp hp))\n"
+}

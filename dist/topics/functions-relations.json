@@ -1,0 +1,9 @@
+{
+  "topic": {
+    "id": "functions-relations",
+    "title": "Functions & Relations",
+    "dir": "exercises/functions-relations",
+    "description": "Injectivity, surjectivity, composition, left/right inverses, and bijections."
+  },
+  "exercises": []
+}

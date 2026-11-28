@@ -1,0 +1,18 @@
+{
+  "number": 20,
+  "slug": "cantor-theorem",
+  "title": "Cantor's Diagonal Theorem",
+  "difficulty": "Hard",
+  "topic": "Set Theory",
+  "statement": "{α : Type} (f : α → (α → Prop)) : ¬ ∀ g : α → Prop, ∃ x : α, f x = g",
+  "theoremName": "cantor_theorem",
+  "expectedType": "∀ {α : Type} (f : α → (α → Prop)), ¬ ∀ g : α → Prop, ∃ x : α, f x = g",
+  "description": "Prove Georg Cantor's foundational theorem: no function `f : α → (α → Prop)` can surject onto the power set of `α`. Construct the diagonal predicate `fun y => ¬ f y y` and derive a contradiction without Mathlib or classical logic!",
+  "hints": [
+    "Assume surjectivity `hsurj`, and instantiate it on the diagonal set `fun y => ¬ f y y` to get `⟨x, hx⟩`.",
+    "Use `congrFun hx x` to get the equality `f x x = ¬ f x x`, then transport `Iff.rfl` to obtain `hiff : f x x ↔ ¬ f x x`.",
+    "From `hiff`, prove `hnot : ¬ f x x := fun h => (hiff.mp h) h` and conclude `exact hnot (hiff.mpr hnot)`."
+  ],
+  "starterCode": "-- #20 Cantor's Diagonal Theorem (Pure Lean 4 · No Mathlib)\ntheorem cantor_theorem {α : Type} (f : α → (α → Prop)) :\n    ¬ ∀ g : α → Prop, ∃ x : α, f x = g := by\n  sorry\n",
+  "solutionCode": "theorem cantor_theorem {α : Type} (f : α → (α → Prop)) :\n    ¬ ∀ g : α → Prop, ∃ x : α, f x = g := by\n  intro hsurj\n  let ⟨x, hx⟩ := hsurj (fun y => ¬ f y y)\n  have hiff : f x x ↔ ¬ f x x := congrFun hx x ▸ Iff.rfl\n  have hnot : ¬ f x x := fun h => (hiff.mp h) h\n  exact hnot (hiff.mpr hnot)\n"
+}

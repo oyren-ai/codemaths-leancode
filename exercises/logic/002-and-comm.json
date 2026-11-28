@@ -1,0 +1,17 @@
+{
+  "number": 2,
+  "slug": "and-comm",
+  "title": "Commutativity of Conjunction",
+  "difficulty": "Easy",
+  "topic": "Logic",
+  "statement": "(P Q : Prop) : P ∧ Q → Q ∧ P",
+  "theoremName": "and_comm_proof",
+  "expectedType": "∀ (P Q : Prop), P ∧ Q → Q ∧ P",
+  "description": "Prove that logical AND (`∧`) is symmetric: from a proof of `P ∧ Q`, produce a proof of `Q ∧ P`.",
+  "hints": [
+    "Use `intro ⟨hp, hq⟩` to destructure the hypothesis `P ∧ Q` into `hp : P` and `hq : Q`.",
+    "Construct `Q ∧ P` using anonymous constructor syntax `exact ⟨hq, hp⟩` (or `constructor`)."
+  ],
+  "starterCode": "-- #2 Commutativity of Conjunction (Pure Lean 4 · No Mathlib)\ntheorem and_comm_proof (P Q : Prop) : P ∧ Q → Q ∧ P := by\n  sorry\n",
+  "solutionCode": "theorem and_comm_proof (P Q : Prop) : P ∧ Q → Q ∧ P := by\n  intro ⟨hp, hq⟩\n  exact ⟨hq, hp⟩\n"
+}

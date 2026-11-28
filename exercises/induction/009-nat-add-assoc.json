@@ -1,0 +1,17 @@
+{
+  "number": 9,
+  "slug": "nat-add-assoc",
+  "title": "Associativity of Addition",
+  "difficulty": "Medium",
+  "topic": "Induction",
+  "statement": "(a b c : Nat) : (a + b) + c = a + (b + c)",
+  "theoremName": "nat_add_assoc",
+  "expectedType": "∀ (a b c : Nat), (a + b) + c = a + (b + c)",
+  "description": "Prove that natural number addition is associative. Choose the induction variable that aligns with how `Nat.add` is defined.",
+  "hints": [
+    "Induct on the rightmost variable `c` so the `zero` case closes by `rfl`.",
+    "In the `succ c ih` step, rewrite with `Nat.add_succ` three times and then `ih`."
+  ],
+  "starterCode": "-- #9 Associativity of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_add_assoc (a b c : Nat) : (a + b) + c = a + (b + c) := by\n  sorry\n",
+  "solutionCode": "theorem nat_add_assoc (a b c : Nat) : (a + b) + c = a + (b + c) := by\n  induction c with\n  | zero => rfl\n  | succ c ih =>\n    rw [Nat.add_succ, Nat.add_succ, Nat.add_succ, ih]\n"
+}

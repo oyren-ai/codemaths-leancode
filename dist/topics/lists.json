@@ -1,0 +1,78 @@
+{
+  "topic": {
+    "id": "lists",
+    "title": "Lists",
+    "dir": "exercises/lists",
+    "description": "Append, reverse, map, filter, length, and structural list invariants."
+  },
+  "exercises": [
+    {
+      "number": 7,
+      "slug": "list-append-nil",
+      "title": "Right Identity of List Append",
+      "difficulty": "Easy",
+      "topic": "Lists",
+      "statement": "{α : Type} (xs : List α) : xs ++ [] = xs",
+      "theoremName": "list_append_nil",
+      "expectedType": "∀ {α : Type} (xs : List α), xs ++ [] = xs",
+      "description": "Prove that appending the empty list `[]` to the right of any list `xs` returns `xs`. Since `List.append` recurses on the first list, prove this by structural induction on `xs`.",
+      "hints": [
+        "Start with `induction xs with | nil => ... | cons x xs ih => ...`.",
+        "In the `cons` case, rewrite `(x :: xs) ++ []` using `List.cons_append` and then apply `ih`."
+      ],
+      "starterCode": "-- #7 Right Identity of List Append (Pure Lean 4 · No Mathlib)\ntheorem list_append_nil {α : Type} (xs : List α) : xs ++ [] = xs := by\n  sorry\n",
+      "solutionCode": "theorem list_append_nil {α : Type} (xs : List α) : xs ++ [] = xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    rw [List.cons_append, ih]\n"
+    },
+    {
+      "number": 13,
+      "slug": "list-length-append",
+      "title": "Length of Appended Lists",
+      "difficulty": "Medium",
+      "topic": "Lists",
+      "statement": "{α : Type} (xs ys : List α) : (xs ++ ys).length = xs.length + ys.length",
+      "theoremName": "list_length_append",
+      "expectedType": "∀ {α : Type} (xs ys : List α), (xs ++ ys).length = xs.length + ys.length",
+      "description": "Prove that the length of concatenating two lists equals the sum of their lengths.",
+      "hints": [
+        "Induct on the first list `xs`.",
+        "In the `cons x xs ih` branch, simplify with `ih` and `Nat.succ_add`."
+      ],
+      "starterCode": "-- #13 Length of Appended Lists (Pure Lean 4 · No Mathlib)\ntheorem list_length_append {α : Type} (xs ys : List α) :\n    (xs ++ ys).length = xs.length + ys.length := by\n  sorry\n",
+      "solutionCode": "theorem list_length_append {α : Type} (xs ys : List α) :\n    (xs ++ ys).length = xs.length + ys.length := by\n  induction xs with\n  | nil =>\n    simp\n  | cons x xs ih =>\n    simp [ih, Nat.succ_add]\n"
+    },
+    {
+      "number": 14,
+      "slug": "list-map-append",
+      "title": "Map Distributes over Append",
+      "difficulty": "Medium",
+      "topic": "Lists",
+      "statement": "{α β : Type} (f : α → β) (xs ys : List α) : (xs ++ ys).map f = xs.map f ++ ys.map f",
+      "theoremName": "list_map_append",
+      "expectedType": "∀ {α β : Type} (f : α → β) (xs ys : List α), (xs ++ ys).map f = xs.map f ++ ys.map f",
+      "description": "Prove that `List.map f` is a monoid homomorphism with respect to list concatenation `++`.",
+      "hints": [
+        "Perform structural induction on `xs`.",
+        "The `nil` case closes by `rfl`; the `cons` case closes with `simp [ih]`."
+      ],
+      "starterCode": "-- #14 Map Distributes over Append (Pure Lean 4 · No Mathlib)\ntheorem list_map_append {α β : Type} (f : α → β) (xs ys : List α) :\n    (xs ++ ys).map f = xs.map f ++ ys.map f := by\n  sorry\n",
+      "solutionCode": "theorem list_map_append {α β : Type} (f : α → β) (xs ys : List α) :\n    (xs ++ ys).map f = xs.map f ++ ys.map f := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp [ih]\n"
+    },
+    {
+      "number": 17,
+      "slug": "list-reverse-reverse",
+      "title": "List Reverse is an Involution",
+      "difficulty": "Hard",
+      "topic": "Lists",
+      "statement": "{α : Type} (xs : List α) : xs.reverse.reverse = xs",
+      "theoremName": "list_reverse_reverse",
+      "expectedType": "∀ {α : Type} (xs : List α), xs.reverse.reverse = xs",
+      "description": "Prove that reversing any list twice returns the original list unchanged.",
+      "hints": [
+        "Induct on `xs`. The `nil` case holds by `rfl`.",
+        "In the `cons x xs ih` branch, use `List.reverse_cons` to unfold `(x :: xs).reverse` into `xs.reverse ++ [x]`."
+      ],
+      "starterCode": "-- #17 List Reverse is an Involution (Pure Lean 4 · No Mathlib)\ntheorem list_reverse_reverse {α : Type} (xs : List α) : xs.reverse.reverse = xs := by\n  sorry\n",
+      "solutionCode": "theorem list_reverse_reverse {α : Type} (xs : List α) : xs.reverse.reverse = xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp [List.reverse_cons, ih]\n"
+    }
+  ]
+}

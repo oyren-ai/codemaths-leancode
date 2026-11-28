@@ -1,0 +1,17 @@
+{
+  "number": 1,
+  "slug": "modus-ponens",
+  "title": "Modus Ponens",
+  "difficulty": "Easy",
+  "topic": "Logic",
+  "statement": "(P Q : Prop) (hp : P) (hpq : P → Q) : Q",
+  "theoremName": "modus_ponens",
+  "expectedType": "∀ (P Q : Prop), P → (P → Q) → Q",
+  "description": "Given a proof `hp` of `P` and an implication `hpq : P → Q`, construct a proof of `Q`. In Lean 4, implications are functions: applying `hpq` to `hp` produces a proof of `Q`.",
+  "hints": [
+    "Treat `hpq : P → Q` like a function taking a proof of `P` and returning a proof of `Q`.",
+    "Finish in one line with `exact hpq hp`."
+  ],
+  "starterCode": "-- #1 Modus Ponens (Pure Lean 4 · No Mathlib)\ntheorem modus_ponens (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by\n  sorry\n",
+  "solutionCode": "theorem modus_ponens (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by\n  exact hpq hp\n"
+}

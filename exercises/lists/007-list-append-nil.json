@@ -1,0 +1,17 @@
+{
+  "number": 7,
+  "slug": "list-append-nil",
+  "title": "Right Identity of List Append",
+  "difficulty": "Easy",
+  "topic": "Lists",
+  "statement": "{α : Type} (xs : List α) : xs ++ [] = xs",
+  "theoremName": "list_append_nil",
+  "expectedType": "∀ {α : Type} (xs : List α), xs ++ [] = xs",
+  "description": "Prove that appending the empty list `[]` to the right of any list `xs` returns `xs`. Since `List.append` recurses on the first list, prove this by structural induction on `xs`.",
+  "hints": [
+    "Start with `induction xs with | nil => ... | cons x xs ih => ...`.",
+    "In the `cons` case, rewrite `(x :: xs) ++ []` using `List.cons_append` and then apply `ih`."
+  ],
+  "starterCode": "-- #7 Right Identity of List Append (Pure Lean 4 · No Mathlib)\ntheorem list_append_nil {α : Type} (xs : List α) : xs ++ [] = xs := by\n  sorry\n",
+  "solutionCode": "theorem list_append_nil {α : Type} (xs : List α) : xs ++ [] = xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    rw [List.cons_append, ih]\n"
+}

@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.0.0",
+  "leanVersion": "4.24.0",
+  "topics": [
+    {
+      "id": "logic",
+      "title": "Logic",
+      "dir": "exercises/logic",
+      "description": "Propositional connectives, implications, conjunctions, disjunctions, negation, and intuitionistic equivalences."
+    },
+    {
+      "id": "natural-numbers",
+      "title": "Natural Numbers",
+      "dir": "exercises/natural-numbers",
+      "description": "Arithmetic identities, inequalities, divisibility, parity, and algebraic properties over Nat."
+    },
+    {
+      "id": "induction",
+      "title": "Induction",
+      "dir": "exercises/induction",
+      "description": "Structural and mathematical induction: closed-form sums, recurrences, powers, and Fibonacci properties."
+    },
+    {
+      "id": "lists",
+      "title": "Lists",
+      "dir": "exercises/lists",
+      "description": "Append, reverse, map, filter, length, and structural list invariants."
+    },
+    {
+      "id": "quantifiers",
+      "title": "Quantifiers",
+      "dir": "exercises/quantifiers",
+      "description": "Universal and existential quantifiers, witness construction, and predicate duality."
+    },
+    {
+      "id": "classical-logic",
+      "title": "Classical Logic",
+      "dir": "exercises/classical-logic",
+      "description": "Excluded middle, double negation elimination, Peirce's law, De Morgan's laws, and classical paradoxes."
+    },
+    {
+      "id": "set-theory",
+      "title": "Set Theory",
+      "dir": "exercises/set-theory",
+      "description": "Predicate sets, unions, intersections, complements, Cantor's theorem, and fixed-point theorems."
+    },
+    {
+      "id": "functions-relations",
+      "title": "Functions & Relations",
+      "dir": "exercises/functions-relations",
+      "description": "Injectivity, surjectivity, composition, left/right inverses, and bijections."
+    },
+    {
+      "id": "data-structures",
+      "title": "Data Structures",
+      "dir": "exercises/data-structures",
+      "description": "Inductive binary trees, options, sums, mirrors, size/height invariants, and structural recursion."
+    },
+    {
+      "id": "verified-algorithms",
+      "title": "Verified Algorithms",
+      "dir": "exercises/verified-algorithms",
+      "description": "Tail-recursive accumulators, verified insertion sort, sortedness proofs, and algorithmic correctness."
+    }
+  ],
+  "exercises": [
+    {
+      "number": 1,
+      "slug": "modus-ponens",
+      "title": "Modus Ponens",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q : Prop) (hp : P) (hpq : P → Q) : Q",
+      "theoremName": "modus_ponens",
+      "expectedType": "∀ (P Q : Prop), P → (P → Q) → Q",
+      "description": "Given a proof `hp` of `P` and an implication `hpq : P → Q`, construct a proof of `Q`. In Lean 4, implications are functions: applying `hpq` to `hp` produces a proof of `Q`.",
+      "hints": [
+        "Treat `hpq : P → Q` like a function taking a proof of `P` and returning a proof of `Q`.",
+        "Finish in one line with `exact hpq hp`."
+      ],
+      "starterCode": "-- #1 Modus Ponens (Pure Lean 4 · No Mathlib)\ntheorem modus_ponens (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by\n  sorry\n",
+      "solutionCode": "theorem modus_ponens (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by\n  exact hpq hp\n"
+    },
+    {
+      "number": 2,
+      "slug": "and-comm",
+      "title": "Commutativity of Conjunction",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q : Prop) : P ∧ Q → Q ∧ P",
+      "theoremName": "and_comm_proof",
+      "expectedType": "∀ (P Q : Prop), P ∧ Q → Q ∧ P",
+      "description": "Prove that logical AND (`∧`) is symmetric: from a proof of `P ∧ Q`, produce a proof of `Q ∧ P`.",
+      "hints": [
+        "Use `intro ⟨hp, hq⟩` to destructure the hypothesis `P ∧ Q` into `hp : P` and `hq : Q`.",
+        "Construct `Q ∧ P` using anonymous constructor syntax `exact ⟨hq, hp⟩` (or `constructor`)."
+      ],
+      "starterCode": "-- #2 Commutativity of Conjunction (Pure Lean 4 · No Mathlib)\ntheorem and_comm_proof (P Q : Prop) : P ∧ Q → Q ∧ P := by\n  sorry\n",
+      "solutionCode": "theorem and_comm_proof (P Q : Prop) : P ∧ Q → Q ∧ P := by\n  intro ⟨hp, hq⟩\n  exact ⟨hq, hp⟩\n"
+    },
+    {
+      "number": 3,
+      "slug": "or-comm",
+      "title": "Commutativity of Disjunction",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q : Prop) : P ∨ Q → Q ∨ P",
+      "theoremName": "or_comm_proof",
+      "expectedType": "∀ (P Q : Prop), P ∨ Q → Q ∨ P",
+      "description": "Prove that logical OR (`∨`) is symmetric by splitting into cases on whether `P` or `Q` holds.",
+      "hints": [
+        "Use `intro h` then `cases h with | inl hp => ... | inr hq => ...`.",
+        "Use `Or.inr hp` in the left branch and `Or.inl hq` in the right branch."
+      ],
+      "starterCode": "-- #3 Commutativity of Disjunction (Pure Lean 4 · No Mathlib)\ntheorem or_comm_proof (P Q : Prop) : P ∨ Q → Q ∨ P := by\n  sorry\n",
+      "solutionCode": "theorem or_comm_proof (P Q : Prop) : P ∨ Q → Q ∨ P := by\n  intro h\n  cases h with\n  | inl hp => exact Or.inr hp\n  | inr hq => exact Or.inl hq\n"
+    },
+    {
+      "number": 4,
+      "slug": "contrapositive",
+      "title": "Contrapositive",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q : Prop) (h : P → Q) : ¬ Q → ¬ P",
+      "theoremName": "contrapositive",
+      "expectedType": "∀ (P Q : Prop), (P → Q) → ¬ Q → ¬ P",
+      "description": "Prove the intuitionistically valid direction of the contrapositive: if `P → Q`, then `¬ Q → ¬ P`. Remember that `¬ P` is definitionally `P → False`.",
+      "hints": [
+        "Introduce both `hnq : ¬ Q` and `hp : P` using `intro hnq hp`.",
+        "Now your goal is `False`, which follows from `hnq (h hp)`."
+      ],
+      "starterCode": "-- #4 Contrapositive (Pure Lean 4 · No Mathlib)\ntheorem contrapositive (P Q : Prop) (h : P → Q) : ¬ Q → ¬ P := by\n  sorry\n",
+      "solutionCode": "theorem contrapositive (P Q : Prop) (h : P → Q) : ¬ Q → ¬ P := by\n  intro hnq hp\n  exact hnq (h hp)\n"
+    },
+    {
+      "number": 5,
+      "slug": "nat-add-zero",
+      "title": "Right Identity of Addition",
+      "difficulty": "Easy",
+      "topic": "Natural Numbers",
+      "statement": "(n : Nat) : n + 0 = n",
+      "theoremName": "nat_add_zero",
+      "expectedType": "∀ (n : Nat), n + 0 = n",
+      "description": "Prove that adding `0` on the right leaves any natural number unchanged. In Lean 4 core, `Nat.add` recurses on its second argument, so `n + 0` reduces definitionally to `n`!",
+      "hints": [
+        "Because `Nat.add n 0` is defined directly as `n`, both sides are already definitionally equal.",
+        "Close the goal with `rfl`."
+      ],
+      "starterCode": "-- #5 Right Identity of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_add_zero (n : Nat) : n + 0 = n := by\n  sorry\n",
+      "solutionCode": "theorem nat_add_zero (n : Nat) : n + 0 = n := by\n  rfl\n"
+    },
+    {
+      "number": 6,
+      "slug": "curry-iff",
+      "title": "Currying and Uncurrying",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q R : Prop) : (P ∧ Q → R) ↔ (P → Q → R)",
+      "theoremName": "curry_iff",
+      "expectedType": "∀ (P Q R : Prop), (P ∧ Q → R) ↔ (P → Q → R)",
+      "description": "Prove the propositional form of currying: a proof of `R` from `P ∧ Q` is logically equivalent to a function taking `P` then `Q` to produce `R`.",
+      "hints": [
+        "Split the biconditional `↔` into two goals with `constructor`.",
+        "Use `intro h hp hq` for the forward direction and `intro h ⟨hp, hq⟩` for the backward direction."
+      ],
+      "starterCode": "-- #6 Currying and Uncurrying (Pure Lean 4 · No Mathlib)\ntheorem curry_iff (P Q R : Prop) : (P ∧ Q → R) ↔ (P → Q → R) := by\n  sorry\n",
+      "solutionCode": "theorem curry_iff (P Q R : Prop) : (P ∧ Q → R) ↔ (P → Q → R) := by\n  constructor\n  · intro h hp hq\n    exact h ⟨hp, hq⟩\n  · intro h ⟨hp, hq⟩\n    exact h hp hq\n"
+    },
+    {
+      "number": 7,
+      "slug": "list-append-nil",
+      "title": "Right Identity of List Append",
+      "difficulty": "Easy",
+      "topic": "Lists",
+      "statement": "{α : Type} (xs : List α) : xs ++ [] = xs",
+      "theoremName": "list_append_nil",
+      "expectedType": "∀ {α : Type} (xs : List α), xs ++ [] = xs",
+      "description": "Prove that appending the empty list `[]` to the right of any list `xs` returns `xs`. Since `List.append` recurses on the first list, prove this by structural induction on `xs`.",
+      "hints": [
+        "Start with `induction xs with | nil => ... | cons x xs ih => ...`.",
+        "In the `cons` case, rewrite `(x :: xs) ++ []` using `List.cons_append` and then apply `ih`."
+      ],
+      "starterCode": "-- #7 Right Identity of List Append (Pure Lean 4 · No Mathlib)\ntheorem list_append_nil {α : Type} (xs : List α) : xs ++ [] = xs := by\n  sorry\n",
+      "solutionCode": "theorem list_append_nil {α : Type} (xs : List α) : xs ++ [] = xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    rw [List.cons_append, ih]\n"
+    },
+    {
+      "number": 8,
+      "slug": "nat-zero-add",
+      "title": "Left Identity of Addition",
+      "difficulty": "Medium",
+      "topic": "Induction",
+      "statement": "(n : Nat) : 0 + n = n",
+      "theoremName": "nat_zero_add",
+      "expectedType": "∀ (n : Nat), 0 + n = n",
+      "description": "Unlike `n + 0 = n`, `0 + n = n` is NOT true by `rfl` because `Nat.add` recurses on its second argument. Prove it by induction on `n`.",
+      "hints": [
+        "Run `induction n with | zero => rfl | succ n ih => ...`.",
+        "Use `Nat.add_succ` to pull `+ 1` outside the sum, then rewrite with `ih`."
+      ],
+      "starterCode": "-- #8 Left Identity of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_zero_add (n : Nat) : 0 + n = n := by\n  sorry\n",
+      "solutionCode": "theorem nat_zero_add (n : Nat) : 0 + n = n := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    rw [Nat.add_succ, ih]\n"
+    },
+    {
+      "number": 9,
+      "slug": "nat-add-assoc",
+      "title": "Associativity of Addition",
+      "difficulty": "Medium",
+      "topic": "Induction",
+      "statement": "(a b c : Nat) : (a + b) + c = a + (b + c)",
+      "theoremName": "nat_add_assoc",
+      "expectedType": "∀ (a b c : Nat), (a + b) + c = a + (b + c)",
+      "description": "Prove that natural number addition is associative. Choose the induction variable that aligns with how `Nat.add` is defined.",
+      "hints": [
+        "Induct on the rightmost variable `c` so the `zero` case closes by `rfl`.",
+        "In the `succ c ih` step, rewrite with `Nat.add_succ` three times and then `ih`."
+      ],
+      "starterCode": "-- #9 Associativity of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_add_assoc (a b c : Nat) : (a + b) + c = a + (b + c) := by\n  sorry\n",
+      "solutionCode": "theorem nat_add_assoc (a b c : Nat) : (a + b) + c = a + (b + c) := by\n  induction c with\n  | zero => rfl\n  | succ c ih =>\n    rw [Nat.add_succ, Nat.add_succ, Nat.add_succ, ih]\n"
+    },
+    {
+      "number": 10,
+      "slug": "nat-add-comm",
+      "title": "Commutativity of Addition",
+      "difficulty": "Medium",
+      "topic": "Induction",
+      "statement": "(a b : Nat) : a + b = b + a",
+      "theoremName": "nat_add_comm",
+      "expectedType": "∀ (a b : Nat), a + b = b + a",
+      "description": "Prove that natural number addition is commutative (`a + b = b + a`) using induction and core Lean 4 lemmas.",
+      "hints": [
+        "Induct on `b`: the base case needs `Nat.add_zero` and `Nat.zero_add`.",
+        "The inductive step uses `Nat.add_succ`, `Nat.succ_add`, and the induction hypothesis `ih`."
+      ],
+      "starterCode": "-- #10 Commutativity of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_add_comm (a b : Nat) : a + b = b + a := by\n  sorry\n",
+      "solutionCode": "theorem nat_add_comm (a b : Nat) : a + b = b + a := by\n  induction b with\n  | zero =>\n    rw [Nat.add_zero, Nat.zero_add]\n  | succ b ih =>\n    rw [Nat.add_succ, Nat.succ_add, ih]\n"
+    },
+    {
+      "number": 11,
+      "slug": "de-morgan-or",
+      "title": "De Morgan's Law for Disjunction",
+      "difficulty": "Medium",
+      "topic": "Logic",
+      "statement": "(P Q : Prop) : ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q",
+      "theoremName": "de_morgan_or",
+      "expectedType": "∀ (P Q : Prop), ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q",
+      "description": "Prove De Morgan's law for `∨` constructively (without classical logic): neither `P` nor `Q` holds if and only if both `¬ P` and `¬ Q` hold.",
+      "hints": [
+        "Split `↔` with `constructor`.",
+        "Forward: given `h : ¬ (P ∨ Q)`, build `⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩`.",
+        "Backward: destructure `⟨hnp, hnq⟩`, introduce `hpq : P ∨ Q`, and `cases hpq`."
+      ],
+      "starterCode": "-- #11 De Morgan's Law for Disjunction (Pure Lean 4 · No Mathlib)\ntheorem de_morgan_or (P Q : Prop) : ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q := by\n  sorry\n",
+      "solutionCode": "theorem de_morgan_or (P Q : Prop) : ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q := by\n  constructor\n  · intro h\n    exact ⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩\n  · intro ⟨hnp, hnq⟩ hpq\n    cases hpq with\n    | inl hp => exact hnp hp\n    | inr hq => exact hnq hq\n"
+    },
+    {
+      "number": 12,
+      "slug": "exists-imp-forall",
+      "title": "Existential Premise to Universal",
+      "difficulty": "Medium",
+      "topic": "Quantifiers",
+      "statement": "{α : Type} (P : α → Prop) (Q : Prop) : ((∃ x, P x) → Q) ↔ (∀ x, P x → Q)",
+      "theoremName": "exists_imp_forall",
+      "expectedType": "∀ {α : Type} (P : α → Prop) (Q : Prop), ((∃ x, P x) → Q) ↔ (∀ x, P x → Q)",
+      "description": "Prove the quantifier currying equivalence: proving `Q` from an existential hypothesis `∃ x, P x` is equivalent to proving `P x → Q` for every `x`.",
+      "hints": [
+        "Split `↔` with `constructor`.",
+        "Forward: `intro h x hx`, then feed the existential witness `⟨x, hx⟩` into `h`.",
+        "Backward: `intro h ⟨x, hx⟩`, then apply `h x hx`."
+      ],
+      "starterCode": "-- #12 Existential Premise to Universal (Pure Lean 4 · No Mathlib)\ntheorem exists_imp_forall {α : Type} (P : α → Prop) (Q : Prop) :\n    ((∃ x, P x) → Q) ↔ (∀ x, P x → Q) := by\n  sorry\n",
+      "solutionCode": "theorem exists_imp_forall {α : Type} (P : α → Prop) (Q : Prop) :\n    ((∃ x, P x) → Q) ↔ (∀ x, P x → Q) := by\n  constructor\n  · intro h x hx\n    exact h ⟨x, hx⟩\n  · intro h ⟨x, hx⟩\n    exact h x hx\n"
+    },
+    {
+      "number": 13,
+      "slug": "list-length-append",
+      "title": "Length of Appended Lists",
+      "difficulty": "Medium",
+      "topic": "Lists",
+      "statement": "{α : Type} (xs ys : List α) : (xs ++ ys).length = xs.length + ys.length",
+      "theoremName": "list_length_append",
+      "expectedType": "∀ {α : Type} (xs ys : List α), (xs ++ ys).length = xs.length + ys.length",
+      "description": "Prove that the length of concatenating two lists equals the sum of their lengths.",
+      "hints": [
+        "Induct on the first list `xs`.",
+        "In the `cons x xs ih` branch, simplify with `ih` and `Nat.succ_add`."
+      ],
+      "starterCode": "-- #13 Length of Appended Lists (Pure Lean 4 · No Mathlib)\ntheorem list_length_append {α : Type} (xs ys : List α) :\n    (xs ++ ys).length = xs.length + ys.length := by\n  sorry\n",
+      "solutionCode": "theorem list_length_append {α : Type} (xs ys : List α) :\n    (xs ++ ys).length = xs.length + ys.length := by\n  induction xs with\n  | nil =>\n    simp\n  | cons x xs ih =>\n    simp [ih, Nat.succ_add]\n"
+    },
+    {
+      "number": 14,
+      "slug": "list-map-append",
+      "title": "Map Distributes over Append",
+      "difficulty": "Medium",
+      "topic": "Lists",
+      "statement": "{α β : Type} (f : α → β) (xs ys : List α) : (xs ++ ys).map f = xs.map f ++ ys.map f",
+      "theoremName": "list_map_append",
+      "expectedType": "∀ {α β : Type} (f : α → β) (xs ys : List α), (xs ++ ys).map f = xs.map f ++ ys.map f",
+      "description": "Prove that `List.map f` is a monoid homomorphism with respect to list concatenation `++`.",
+      "hints": [
+        "Perform structural induction on `xs`.",
+        "The `nil` case closes by `rfl`; the `cons` case closes with `simp [ih]`."
+      ],
+      "starterCode": "-- #14 Map Distributes over Append (Pure Lean 4 · No Mathlib)\ntheorem list_map_append {α β : Type} (f : α → β) (xs ys : List α) :\n    (xs ++ ys).map f = xs.map f ++ ys.map f := by\n  sorry\n",
+      "solutionCode": "theorem list_map_append {α β : Type} (f : α → β) (xs ys : List α) :\n    (xs ++ ys).map f = xs.map f ++ ys.map f := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp [ih]\n"
+    },
+    {
+      "number": 15,
+      "slug": "triple-negation",
+      "title": "Triple Negation Collapse",
+      "difficulty": "Medium",
+      "topic": "Logic",
+      "statement": "(P : Prop) : ¬ ¬ ¬ P → ¬ P",
+      "theoremName": "triple_neg",
+      "expectedType": "∀ (P : Prop), ¬ ¬ ¬ P → ¬ P",
+      "description": "Even without the Law of Excluded Middle (pure constructive logic!), triple negation always collapses to single negation: `¬ ¬ ¬ P → ¬ P`.",
+      "hints": [
+        "Unfold `¬` mentally as `→ False`, and start with `intro hnnnp hp`.",
+        "Apply `hnnnp` to a proof of `¬ ¬ P`, namely `fun hnp => hnp hp`."
+      ],
+      "starterCode": "-- #15 Triple Negation Collapse (Pure Lean 4 · No Mathlib)\ntheorem triple_neg (P : Prop) : ¬ ¬ ¬ P → ¬ P := by\n  sorry\n",
+      "solutionCode": "theorem triple_neg (P : Prop) : ¬ ¬ ¬ P → ¬ P := by\n  intro hnnnp hp\n  exact hnnnp (fun hnp => hnp hp)\n"
+    },
+    {
+      "number": 16,
+      "slug": "gauss-sum",
+      "title": "Gauss's Triangular Sum Formula",
+      "difficulty": "Hard",
+      "topic": "Induction",
+      "statement": "(n : Nat) : 2 * sumTo n = n * (n + 1)",
+      "theoremName": "gauss_sum",
+      "expectedType": "∀ (n : Nat), 2 * sumTo n = n * (n + 1)",
+      "extraJudgeChecks": "example : sumTo 0 = 0 ∧ ∀ n, sumTo (n + 1) = sumTo n + (n + 1) := ⟨rfl, fun _ => rfl⟩",
+      "description": "Prove Gauss’s classic closed form `2 * (0 + 1 + 2 + … + n) = n * (n + 1)` using induction and core `Nat` arithmetic (no `ring` tactic or Mathlib required!). Keep the definition of `sumTo` unchanged.",
+      "hints": [
+        "Induct on `n`. The base case `zero` closes by `rfl`.",
+        "In the inductive step, use `calc` with `sumTo`, `Nat.mul_add`, and `ih` to reach `n * (n + 1) + 2 * (n + 1)`.",
+        "Factor out `(n + 1)` using `← Nat.add_mul` and finish with `Nat.mul_comm`."
+      ],
+      "starterCode": "-- #16 Gauss's Triangular Sum Formula (Pure Lean 4 · No Mathlib)\n-- Keep `sumTo` unchanged; prove `gauss_sum`.\ndef sumTo : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n\ntheorem gauss_sum (n : Nat) : 2 * sumTo n = n * (n + 1) := by\n  sorry\n",
+      "solutionCode": "def sumTo : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n\ntheorem gauss_sum (n : Nat) : 2 * sumTo n = n * (n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      2 * sumTo (n + 1) = 2 * sumTo n + 2 * (n + 1) := by rw [sumTo, Nat.mul_add]\n      _ = n * (n + 1) + 2 * (n + 1) := by rw [ih]\n      _ = (n + 2) * (n + 1) := by rw [← Nat.add_mul]\n      _ = (n + 1) * (n + 2) := by rw [Nat.mul_comm]\n"
+    },
+    {
+      "number": 17,
+      "slug": "list-reverse-reverse",
+      "title": "List Reverse is an Involution",
+      "difficulty": "Hard",
+      "topic": "Lists",
+      "statement": "{α : Type} (xs : List α) : xs.reverse.reverse = xs",
+      "theoremName": "list_reverse_reverse",
+      "expectedType": "∀ {α : Type} (xs : List α), xs.reverse.reverse = xs",
+      "description": "Prove that reversing any list twice returns the original list unchanged.",
+      "hints": [
+        "Induct on `xs`. The `nil` case holds by `rfl`.",
+        "In the `cons x xs ih` branch, use `List.reverse_cons` to unfold `(x :: xs).reverse` into `xs.reverse ++ [x]`."
+      ],
+      "starterCode": "-- #17 List Reverse is an Involution (Pure Lean 4 · No Mathlib)\ntheorem list_reverse_reverse {α : Type} (xs : List α) : xs.reverse.reverse = xs := by\n  sorry\n",
+      "solutionCode": "theorem list_reverse_reverse {α : Type} (xs : List α) : xs.reverse.reverse = xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp [List.reverse_cons, ih]\n"
+    },
+    {
+      "number": 18,
+      "slug": "peirce-law",
+      "title": "Peirce's Law",
+      "difficulty": "Hard",
+      "topic": "Classical Logic",
+      "statement": "(P Q : Prop) : ((P → Q) → P) → P",
+      "theoremName": "peirce_law",
+      "expectedType": "∀ (P Q : Prop), ((P → Q) → P) → P",
+      "description": "Peirce's Law is a famous tautology of classical logic that cannot be proven constructively. Prove it using `Classical.em` (the Law of Excluded Middle built into Lean 4 core).",
+      "hints": [
+        "Introduce `h : (P → Q) → P` and split on `cases Classical.em P with | inl hp => ... | inr hnp => ...`.",
+        "In the `inr hnp` branch, call `h` with a vacuous implication `fun hp => False.elim (hnp hp)`."
+      ],
+      "starterCode": "-- #18 Peirce's Law (Pure Lean 4 · No Mathlib)\ntheorem peirce_law (P Q : Prop) : ((P → Q) → P) → P := by\n  sorry\n",
+      "solutionCode": "theorem peirce_law (P Q : Prop) : ((P → Q) → P) → P := by\n  intro h\n  cases Classical.em P with\n  | inl hp => exact hp\n  | inr hnp => exact h (fun hp => False.elim (hnp hp))\n"
+    },
+    {
+      "number": 19,
+      "slug": "drinker-paradox",
+      "title": "Smullyan's Drinker Paradox",
+      "difficulty": "Hard",
+      "topic": "Classical Logic",
+      "statement": "{α : Type} [Nonempty α] (P : α → Prop) : ∃ x : α, P x → ∀ y : α, P y",
+      "theoremName": "drinker_paradox",
+      "expectedType": "∀ {α : Type} [Nonempty α] (P : α → Prop), ∃ x : α, P x → ∀ y : α, P y",
+      "description": "In any non-empty pub, there is someone such that, if they are drinking (`P x`), then everyone in the pub is drinking (`∀ y, P y`). Prove Raymond Smullyan’s famous classical logic puzzle in pure Lean 4.",
+      "hints": [
+        "Case split on `Classical.em (∀ y : α, P y)` — either everyone satisfies `P` or not everyone does.",
+        "If everyone satisfies `P`, pick any element from `[hα : Nonempty α]` using `Classical.choice hα`.",
+        "If `¬ ∀ y, P y`, use `Classical.byContradiction` twice to obtain some `x` with `¬ P x`, from which `P x → ∀ y, P y` follows vacuously."
+      ],
+      "starterCode": "-- #19 Smullyan's Drinker Paradox (Pure Lean 4 · No Mathlib)\ntheorem drinker_paradox {α : Type} [hα : Nonempty α] (P : α → Prop) :\n    ∃ x : α, P x → ∀ y : α, P y := by\n  sorry\n",
+      "solutionCode": "theorem drinker_paradox {α : Type} [hα : Nonempty α] (P : α → Prop) :\n    ∃ x : α, P x → ∀ y : α, P y := by\n  cases Classical.em (∀ y : α, P y) with\n  | inl hall =>\n    exact ⟨Classical.choice hα, fun _ => hall⟩\n  | inr hnotall =>\n    have hex : ∃ x : α, ¬ P x := by\n      apply Classical.byContradiction\n      intro hno\n      apply hnotall\n      intro y\n      apply Classical.byContradiction\n      intro hny\n      exact hno ⟨y, hny⟩\n    let ⟨x, hnx⟩ := hex\n    exact ⟨x, fun hx => False.elim (hnx hx)⟩\n"
+    },
+    {
+      "number": 20,
+      "slug": "cantor-theorem",
+      "title": "Cantor's Diagonal Theorem",
+      "difficulty": "Hard",
+      "topic": "Set Theory",
+      "statement": "{α : Type} (f : α → (α → Prop)) : ¬ ∀ g : α → Prop, ∃ x : α, f x = g",
+      "theoremName": "cantor_theorem",
+      "expectedType": "∀ {α : Type} (f : α → (α → Prop)), ¬ ∀ g : α → Prop, ∃ x : α, f x = g",
+      "description": "Prove Georg Cantor's foundational theorem: no function `f : α → (α → Prop)` can surject onto the power set of `α`. Construct the diagonal predicate `fun y => ¬ f y y` and derive a contradiction without Mathlib or classical logic!",
+      "hints": [
+        "Assume surjectivity `hsurj`, and instantiate it on the diagonal set `fun y => ¬ f y y` to get `⟨x, hx⟩`.",
+        "Use `congrFun hx x` to get the equality `f x x = ¬ f x x`, then transport `Iff.rfl` to obtain `hiff : f x x ↔ ¬ f x x`.",
+        "From `hiff`, prove `hnot : ¬ f x x := fun h => (hiff.mp h) h` and conclude `exact hnot (hiff.mpr hnot)`."
+      ],
+      "starterCode": "-- #20 Cantor's Diagonal Theorem (Pure Lean 4 · No Mathlib)\ntheorem cantor_theorem {α : Type} (f : α → (α → Prop)) :\n    ¬ ∀ g : α → Prop, ∃ x : α, f x = g := by\n  sorry\n",
+      "solutionCode": "theorem cantor_theorem {α : Type} (f : α → (α → Prop)) :\n    ¬ ∀ g : α → Prop, ∃ x : α, f x = g := by\n  intro hsurj\n  let ⟨x, hx⟩ := hsurj (fun y => ¬ f y y)\n  have hiff : f x x ↔ ¬ f x x := congrFun hx x ▸ Iff.rfl\n  have hnot : ¬ f x x := fun h => (hiff.mp h) h\n  exact hnot (hiff.mpr hnot)\n"
+    }
+  ]
+}

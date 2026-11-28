@@ -1,0 +1,17 @@
+{
+  "number": 3,
+  "slug": "or-comm",
+  "title": "Commutativity of Disjunction",
+  "difficulty": "Easy",
+  "topic": "Logic",
+  "statement": "(P Q : Prop) : P ∨ Q → Q ∨ P",
+  "theoremName": "or_comm_proof",
+  "expectedType": "∀ (P Q : Prop), P ∨ Q → Q ∨ P",
+  "description": "Prove that logical OR (`∨`) is symmetric by splitting into cases on whether `P` or `Q` holds.",
+  "hints": [
+    "Use `intro h` then `cases h with | inl hp => ... | inr hq => ...`.",
+    "Use `Or.inr hp` in the left branch and `Or.inl hq` in the right branch."
+  ],
+  "starterCode": "-- #3 Commutativity of Disjunction (Pure Lean 4 · No Mathlib)\ntheorem or_comm_proof (P Q : Prop) : P ∨ Q → Q ∨ P := by\n  sorry\n",
+  "solutionCode": "theorem or_comm_proof (P Q : Prop) : P ∨ Q → Q ∨ P := by\n  intro h\n  cases h with\n  | inl hp => exact Or.inr hp\n  | inr hq => exact Or.inl hq\n"
+}

@@ -1,0 +1,17 @@
+{
+  "number": 13,
+  "slug": "list-length-append",
+  "title": "Length of Appended Lists",
+  "difficulty": "Medium",
+  "topic": "Lists",
+  "statement": "{α : Type} (xs ys : List α) : (xs ++ ys).length = xs.length + ys.length",
+  "theoremName": "list_length_append",
+  "expectedType": "∀ {α : Type} (xs ys : List α), (xs ++ ys).length = xs.length + ys.length",
+  "description": "Prove that the length of concatenating two lists equals the sum of their lengths.",
+  "hints": [
+    "Induct on the first list `xs`.",
+    "In the `cons x xs ih` branch, simplify with `ih` and `Nat.succ_add`."
+  ],
+  "starterCode": "-- #13 Length of Appended Lists (Pure Lean 4 · No Mathlib)\ntheorem list_length_append {α : Type} (xs ys : List α) :\n    (xs ++ ys).length = xs.length + ys.length := by\n  sorry\n",
+  "solutionCode": "theorem list_length_append {α : Type} (xs ys : List α) :\n    (xs ++ ys).length = xs.length + ys.length := by\n  induction xs with\n  | nil =>\n    simp\n  | cons x xs ih =>\n    simp [ih, Nat.succ_add]\n"
+}

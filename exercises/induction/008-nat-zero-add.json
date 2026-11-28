@@ -1,0 +1,17 @@
+{
+  "number": 8,
+  "slug": "nat-zero-add",
+  "title": "Left Identity of Addition",
+  "difficulty": "Medium",
+  "topic": "Induction",
+  "statement": "(n : Nat) : 0 + n = n",
+  "theoremName": "nat_zero_add",
+  "expectedType": "∀ (n : Nat), 0 + n = n",
+  "description": "Unlike `n + 0 = n`, `0 + n = n` is NOT true by `rfl` because `Nat.add` recurses on its second argument. Prove it by induction on `n`.",
+  "hints": [
+    "Run `induction n with | zero => rfl | succ n ih => ...`.",
+    "Use `Nat.add_succ` to pull `+ 1` outside the sum, then rewrite with `ih`."
+  ],
+  "starterCode": "-- #8 Left Identity of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_zero_add (n : Nat) : 0 + n = n := by\n  sorry\n",
+  "solutionCode": "theorem nat_zero_add (n : Nat) : 0 + n = n := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    rw [Nat.add_succ, ih]\n"
+}

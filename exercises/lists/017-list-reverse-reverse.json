@@ -1,0 +1,17 @@
+{
+  "number": 17,
+  "slug": "list-reverse-reverse",
+  "title": "List Reverse is an Involution",
+  "difficulty": "Hard",
+  "topic": "Lists",
+  "statement": "{α : Type} (xs : List α) : xs.reverse.reverse = xs",
+  "theoremName": "list_reverse_reverse",
+  "expectedType": "∀ {α : Type} (xs : List α), xs.reverse.reverse = xs",
+  "description": "Prove that reversing any list twice returns the original list unchanged.",
+  "hints": [
+    "Induct on `xs`. The `nil` case holds by `rfl`.",
+    "In the `cons x xs ih` branch, use `List.reverse_cons` to unfold `(x :: xs).reverse` into `xs.reverse ++ [x]`."
+  ],
+  "starterCode": "-- #17 List Reverse is an Involution (Pure Lean 4 · No Mathlib)\ntheorem list_reverse_reverse {α : Type} (xs : List α) : xs.reverse.reverse = xs := by\n  sorry\n",
+  "solutionCode": "theorem list_reverse_reverse {α : Type} (xs : List α) : xs.reverse.reverse = xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp [List.reverse_cons, ih]\n"
+}

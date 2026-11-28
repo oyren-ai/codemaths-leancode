@@ -1,0 +1,17 @@
+{
+  "number": 4,
+  "slug": "contrapositive",
+  "title": "Contrapositive",
+  "difficulty": "Easy",
+  "topic": "Logic",
+  "statement": "(P Q : Prop) (h : P → Q) : ¬ Q → ¬ P",
+  "theoremName": "contrapositive",
+  "expectedType": "∀ (P Q : Prop), (P → Q) → ¬ Q → ¬ P",
+  "description": "Prove the intuitionistically valid direction of the contrapositive: if `P → Q`, then `¬ Q → ¬ P`. Remember that `¬ P` is definitionally `P → False`.",
+  "hints": [
+    "Introduce both `hnq : ¬ Q` and `hp : P` using `intro hnq hp`.",
+    "Now your goal is `False`, which follows from `hnq (h hp)`."
+  ],
+  "starterCode": "-- #4 Contrapositive (Pure Lean 4 · No Mathlib)\ntheorem contrapositive (P Q : Prop) (h : P → Q) : ¬ Q → ¬ P := by\n  sorry\n",
+  "solutionCode": "theorem contrapositive (P Q : Prop) (h : P → Q) : ¬ Q → ¬ P := by\n  intro hnq hp\n  exact hnq (h hp)\n"
+}

@@ -1,0 +1,9 @@
+{
+  "topic": {
+    "id": "verified-algorithms",
+    "title": "Verified Algorithms",
+    "dir": "exercises/verified-algorithms",
+    "description": "Tail-recursive accumulators, verified insertion sort, sortedness proofs, and algorithmic correctness."
+  },
+  "exercises": []
+}

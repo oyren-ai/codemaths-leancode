@@ -1,0 +1,18 @@
+{
+  "number": 19,
+  "slug": "drinker-paradox",
+  "title": "Smullyan's Drinker Paradox",
+  "difficulty": "Hard",
+  "topic": "Classical Logic",
+  "statement": "{α : Type} [Nonempty α] (P : α → Prop) : ∃ x : α, P x → ∀ y : α, P y",
+  "theoremName": "drinker_paradox",
+  "expectedType": "∀ {α : Type} [Nonempty α] (P : α → Prop), ∃ x : α, P x → ∀ y : α, P y",
+  "description": "In any non-empty pub, there is someone such that, if they are drinking (`P x`), then everyone in the pub is drinking (`∀ y, P y`). Prove Raymond Smullyan’s famous classical logic puzzle in pure Lean 4.",
+  "hints": [
+    "Case split on `Classical.em (∀ y : α, P y)` — either everyone satisfies `P` or not everyone does.",
+    "If everyone satisfies `P`, pick any element from `[hα : Nonempty α]` using `Classical.choice hα`.",
+    "If `¬ ∀ y, P y`, use `Classical.byContradiction` twice to obtain some `x` with `¬ P x`, from which `P x → ∀ y, P y` follows vacuously."
+  ],
+  "starterCode": "-- #19 Smullyan's Drinker Paradox (Pure Lean 4 · No Mathlib)\ntheorem drinker_paradox {α : Type} [hα : Nonempty α] (P : α → Prop) :\n    ∃ x : α, P x → ∀ y : α, P y := by\n  sorry\n",
+  "solutionCode": "theorem drinker_paradox {α : Type} [hα : Nonempty α] (P : α → Prop) :\n    ∃ x : α, P x → ∀ y : α, P y := by\n  cases Classical.em (∀ y : α, P y) with\n  | inl hall =>\n    exact ⟨Classical.choice hα, fun _ => hall⟩\n  | inr hnotall =>\n    have hex : ∃ x : α, ¬ P x := by\n      apply Classical.byContradiction\n      intro hno\n      apply hnotall\n      intro y\n      apply Classical.byContradiction\n      intro hny\n      exact hno ⟨y, hny⟩\n    let ⟨x, hnx⟩ := hex\n    exact ⟨x, fun hx => False.elim (hnx hx)⟩\n"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codemaths.xyz/schemas/leancode/manifest.schema.json",
+  "title": "CodeMaths LeanCode Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "contentVersion", "name", "description", "leanVersion", "topics"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "contentVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "name": { "type": "string", "const": "codemaths-leancode" },
+    "description": { "type": "string" },
+    "leanVersion": { "type": "string" },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "dir", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title": { "type": "string", "minLength": 2 },
+          "dir": { "type": "string", "pattern": "^exercises/[a-z0-9-]+$" },
+          "description": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  }
+}

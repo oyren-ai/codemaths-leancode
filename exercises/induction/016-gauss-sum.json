@@ -1,0 +1,19 @@
+{
+  "number": 16,
+  "slug": "gauss-sum",
+  "title": "Gauss's Triangular Sum Formula",
+  "difficulty": "Hard",
+  "topic": "Induction",
+  "statement": "(n : Nat) : 2 * sumTo n = n * (n + 1)",
+  "theoremName": "gauss_sum",
+  "expectedType": "∀ (n : Nat), 2 * sumTo n = n * (n + 1)",
+  "extraJudgeChecks": "example : sumTo 0 = 0 ∧ ∀ n, sumTo (n + 1) = sumTo n + (n + 1) := ⟨rfl, fun _ => rfl⟩",
+  "description": "Prove Gauss’s classic closed form `2 * (0 + 1 + 2 + … + n) = n * (n + 1)` using induction and core `Nat` arithmetic (no `ring` tactic or Mathlib required!). Keep the definition of `sumTo` unchanged.",
+  "hints": [
+    "Induct on `n`. The base case `zero` closes by `rfl`.",
+    "In the inductive step, use `calc` with `sumTo`, `Nat.mul_add`, and `ih` to reach `n * (n + 1) + 2 * (n + 1)`.",
+    "Factor out `(n + 1)` using `← Nat.add_mul` and finish with `Nat.mul_comm`."
+  ],
+  "starterCode": "-- #16 Gauss's Triangular Sum Formula (Pure Lean 4 · No Mathlib)\n-- Keep `sumTo` unchanged; prove `gauss_sum`.\ndef sumTo : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n\ntheorem gauss_sum (n : Nat) : 2 * sumTo n = n * (n + 1) := by\n  sorry\n",
+  "solutionCode": "def sumTo : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n\ntheorem gauss_sum (n : Nat) : 2 * sumTo n = n * (n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      2 * sumTo (n + 1) = 2 * sumTo n + 2 * (n + 1) := by rw [sumTo, Nat.mul_add]\n      _ = n * (n + 1) + 2 * (n + 1) := by rw [ih]\n      _ = (n + 2) * (n + 1) := by rw [← Nat.add_mul]\n      _ = (n + 1) * (n + 2) := by rw [Nat.mul_comm]\n"
+}

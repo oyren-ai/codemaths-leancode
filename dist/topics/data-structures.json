@@ -1,0 +1,9 @@
+{
+  "topic": {
+    "id": "data-structures",
+    "title": "Data Structures",
+    "dir": "exercises/data-structures",
+    "description": "Inductive binary trees, options, sums, mirrors, size/height invariants, and structural recursion."
+  },
+  "exercises": []
+}

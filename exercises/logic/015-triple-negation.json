@@ -1,0 +1,17 @@
+{
+  "number": 15,
+  "slug": "triple-negation",
+  "title": "Triple Negation Collapse",
+  "difficulty": "Medium",
+  "topic": "Logic",
+  "statement": "(P : Prop) : ¬ ¬ ¬ P → ¬ P",
+  "theoremName": "triple_neg",
+  "expectedType": "∀ (P : Prop), ¬ ¬ ¬ P → ¬ P",
+  "description": "Even without the Law of Excluded Middle (pure constructive logic!), triple negation always collapses to single negation: `¬ ¬ ¬ P → ¬ P`.",
+  "hints": [
+    "Unfold `¬` mentally as `→ False`, and start with `intro hnnnp hp`.",
+    "Apply `hnnnp` to a proof of `¬ ¬ P`, namely `fun hnp => hnp hp`."
+  ],
+  "starterCode": "-- #15 Triple Negation Collapse (Pure Lean 4 · No Mathlib)\ntheorem triple_neg (P : Prop) : ¬ ¬ ¬ P → ¬ P := by\n  sorry\n",
+  "solutionCode": "theorem triple_neg (P : Prop) : ¬ ¬ ¬ P → ¬ P := by\n  intro hnnnp hp\n  exact hnnnp (fun hnp => hnp hp)\n"
+}

@@ -1,0 +1,29 @@
+name: Verify Pure Lean 4 Exercises
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate schemas & build exercise bundle
+        run: npm run build
+
+      - name: Install Lean 4.24.0 (via elan)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.24.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Kernel-verify every starter, solution, and locked judge check in pure Lean 4
+        run: npm run verify:lean
+
+      - name: Check that committed dist/ bundles are up to date
+        run: git diff --exit-code -- dist

@@ -1,0 +1,17 @@
+{
+  "number": 5,
+  "slug": "nat-add-zero",
+  "title": "Right Identity of Addition",
+  "difficulty": "Easy",
+  "topic": "Natural Numbers",
+  "statement": "(n : Nat) : n + 0 = n",
+  "theoremName": "nat_add_zero",
+  "expectedType": "∀ (n : Nat), n + 0 = n",
+  "description": "Prove that adding `0` on the right leaves any natural number unchanged. In Lean 4 core, `Nat.add` recurses on its second argument, so `n + 0` reduces definitionally to `n`!",
+  "hints": [
+    "Because `Nat.add n 0` is defined directly as `n`, both sides are already definitionally equal.",
+    "Close the goal with `rfl`."
+  ],
+  "starterCode": "-- #5 Right Identity of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_add_zero (n : Nat) : n + 0 = n := by\n  sorry\n",
+  "solutionCode": "theorem nat_add_zero (n : Nat) : n + 0 = n := by\n  rfl\n"
+}

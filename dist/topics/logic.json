@@ -1,0 +1,130 @@
+{
+  "topic": {
+    "id": "logic",
+    "title": "Logic",
+    "dir": "exercises/logic",
+    "description": "Propositional connectives, implications, conjunctions, disjunctions, negation, and intuitionistic equivalences."
+  },
+  "exercises": [
+    {
+      "number": 1,
+      "slug": "modus-ponens",
+      "title": "Modus Ponens",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q : Prop) (hp : P) (hpq : P → Q) : Q",
+      "theoremName": "modus_ponens",
+      "expectedType": "∀ (P Q : Prop), P → (P → Q) → Q",
+      "description": "Given a proof `hp` of `P` and an implication `hpq : P → Q`, construct a proof of `Q`. In Lean 4, implications are functions: applying `hpq` to `hp` produces a proof of `Q`.",
+      "hints": [
+        "Treat `hpq : P → Q` like a function taking a proof of `P` and returning a proof of `Q`.",
+        "Finish in one line with `exact hpq hp`."
+      ],
+      "starterCode": "-- #1 Modus Ponens (Pure Lean 4 · No Mathlib)\ntheorem modus_ponens (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by\n  sorry\n",
+      "solutionCode": "theorem modus_ponens (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by\n  exact hpq hp\n"
+    },
+    {
+      "number": 2,
+      "slug": "and-comm",
+      "title": "Commutativity of Conjunction",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q : Prop) : P ∧ Q → Q ∧ P",
+      "theoremName": "and_comm_proof",
+      "expectedType": "∀ (P Q : Prop), P ∧ Q → Q ∧ P",
+      "description": "Prove that logical AND (`∧`) is symmetric: from a proof of `P ∧ Q`, produce a proof of `Q ∧ P`.",
+      "hints": [
+        "Use `intro ⟨hp, hq⟩` to destructure the hypothesis `P ∧ Q` into `hp : P` and `hq : Q`.",
+        "Construct `Q ∧ P` using anonymous constructor syntax `exact ⟨hq, hp⟩` (or `constructor`)."
+      ],
+      "starterCode": "-- #2 Commutativity of Conjunction (Pure Lean 4 · No Mathlib)\ntheorem and_comm_proof (P Q : Prop) : P ∧ Q → Q ∧ P := by\n  sorry\n",
+      "solutionCode": "theorem and_comm_proof (P Q : Prop) : P ∧ Q → Q ∧ P := by\n  intro ⟨hp, hq⟩\n  exact ⟨hq, hp⟩\n"
+    },
+    {
+      "number": 3,
+      "slug": "or-comm",
+      "title": "Commutativity of Disjunction",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q : Prop) : P ∨ Q → Q ∨ P",
+      "theoremName": "or_comm_proof",
+      "expectedType": "∀ (P Q : Prop), P ∨ Q → Q ∨ P",
+      "description": "Prove that logical OR (`∨`) is symmetric by splitting into cases on whether `P` or `Q` holds.",
+      "hints": [
+        "Use `intro h` then `cases h with | inl hp => ... | inr hq => ...`.",
+        "Use `Or.inr hp` in the left branch and `Or.inl hq` in the right branch."
+      ],
+      "starterCode": "-- #3 Commutativity of Disjunction (Pure Lean 4 · No Mathlib)\ntheorem or_comm_proof (P Q : Prop) : P ∨ Q → Q ∨ P := by\n  sorry\n",
+      "solutionCode": "theorem or_comm_proof (P Q : Prop) : P ∨ Q → Q ∨ P := by\n  intro h\n  cases h with\n  | inl hp => exact Or.inr hp\n  | inr hq => exact Or.inl hq\n"
+    },
+    {
+      "number": 4,
+      "slug": "contrapositive",
+      "title": "Contrapositive",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q : Prop) (h : P → Q) : ¬ Q → ¬ P",
+      "theoremName": "contrapositive",
+      "expectedType": "∀ (P Q : Prop), (P → Q) → ¬ Q → ¬ P",
+      "description": "Prove the intuitionistically valid direction of the contrapositive: if `P → Q`, then `¬ Q → ¬ P`. Remember that `¬ P` is definitionally `P → False`.",
+      "hints": [
+        "Introduce both `hnq : ¬ Q` and `hp : P` using `intro hnq hp`.",
+        "Now your goal is `False`, which follows from `hnq (h hp)`."
+      ],
+      "starterCode": "-- #4 Contrapositive (Pure Lean 4 · No Mathlib)\ntheorem contrapositive (P Q : Prop) (h : P → Q) : ¬ Q → ¬ P := by\n  sorry\n",
+      "solutionCode": "theorem contrapositive (P Q : Prop) (h : P → Q) : ¬ Q → ¬ P := by\n  intro hnq hp\n  exact hnq (h hp)\n"
+    },
+    {
+      "number": 6,
+      "slug": "curry-iff",
+      "title": "Currying and Uncurrying",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q R : Prop) : (P ∧ Q → R) ↔ (P → Q → R)",
+      "theoremName": "curry_iff",
+      "expectedType": "∀ (P Q R : Prop), (P ∧ Q → R) ↔ (P → Q → R)",
+      "description": "Prove the propositional form of currying: a proof of `R` from `P ∧ Q` is logically equivalent to a function taking `P` then `Q` to produce `R`.",
+      "hints": [
+        "Split the biconditional `↔` into two goals with `constructor`.",
+        "Use `intro h hp hq` for the forward direction and `intro h ⟨hp, hq⟩` for the backward direction."
+      ],
+      "starterCode": "-- #6 Currying and Uncurrying (Pure Lean 4 · No Mathlib)\ntheorem curry_iff (P Q R : Prop) : (P ∧ Q → R) ↔ (P → Q → R) := by\n  sorry\n",
+      "solutionCode": "theorem curry_iff (P Q R : Prop) : (P ∧ Q → R) ↔ (P → Q → R) := by\n  constructor\n  · intro h hp hq\n    exact h ⟨hp, hq⟩\n  · intro h ⟨hp, hq⟩\n    exact h hp hq\n"
+    },
+    {
+      "number": 11,
+      "slug": "de-morgan-or",
+      "title": "De Morgan's Law for Disjunction",
+      "difficulty": "Medium",
+      "topic": "Logic",
+      "statement": "(P Q : Prop) : ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q",
+      "theoremName": "de_morgan_or",
+      "expectedType": "∀ (P Q : Prop), ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q",
+      "description": "Prove De Morgan's law for `∨` constructively (without classical logic): neither `P` nor `Q` holds if and only if both `¬ P` and `¬ Q` hold.",
+      "hints": [
+        "Split `↔` with `constructor`.",
+        "Forward: given `h : ¬ (P ∨ Q)`, build `⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩`.",
+        "Backward: destructure `⟨hnp, hnq⟩`, introduce `hpq : P ∨ Q`, and `cases hpq`."
+      ],
+      "starterCode": "-- #11 De Morgan's Law for Disjunction (Pure Lean 4 · No Mathlib)\ntheorem de_morgan_or (P Q : Prop) : ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q := by\n  sorry\n",
+      "solutionCode": "theorem de_morgan_or (P Q : Prop) : ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q := by\n  constructor\n  · intro h\n    exact ⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩\n  · intro ⟨hnp, hnq⟩ hpq\n    cases hpq with\n    | inl hp => exact hnp hp\n    | inr hq => exact hnq hq\n"
+    },
+    {
+      "number": 15,
+      "slug": "triple-negation",
+      "title": "Triple Negation Collapse",
+      "difficulty": "Medium",
+      "topic": "Logic",
+      "statement": "(P : Prop) : ¬ ¬ ¬ P → ¬ P",
+      "theoremName": "triple_neg",
+      "expectedType": "∀ (P : Prop), ¬ ¬ ¬ P → ¬ P",
+      "description": "Even without the Law of Excluded Middle (pure constructive logic!), triple negation always collapses to single negation: `¬ ¬ ¬ P → ¬ P`.",
+      "hints": [
+        "Unfold `¬` mentally as `→ False`, and start with `intro hnnnp hp`.",
+        "Apply `hnnnp` to a proof of `¬ ¬ P`, namely `fun hnp => hnp hp`."
+      ],
+      "starterCode": "-- #15 Triple Negation Collapse (Pure Lean 4 · No Mathlib)\ntheorem triple_neg (P : Prop) : ¬ ¬ ¬ P → ¬ P := by\n  sorry\n",
+      "solutionCode": "theorem triple_neg (P : Prop) : ¬ ¬ ¬ P → ¬ P := by\n  intro hnnnp hp\n  exact hnnnp (fun hnp => hnp hp)\n"
+    }
+  ]
+}

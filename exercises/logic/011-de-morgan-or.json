@@ -1,0 +1,18 @@
+{
+  "number": 11,
+  "slug": "de-morgan-or",
+  "title": "De Morgan's Law for Disjunction",
+  "difficulty": "Medium",
+  "topic": "Logic",
+  "statement": "(P Q : Prop) : ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q",
+  "theoremName": "de_morgan_or",
+  "expectedType": "∀ (P Q : Prop), ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q",
+  "description": "Prove De Morgan's law for `∨` constructively (without classical logic): neither `P` nor `Q` holds if and only if both `¬ P` and `¬ Q` hold.",
+  "hints": [
+    "Split `↔` with `constructor`.",
+    "Forward: given `h : ¬ (P ∨ Q)`, build `⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩`.",
+    "Backward: destructure `⟨hnp, hnq⟩`, introduce `hpq : P ∨ Q`, and `cases hpq`."
+  ],
+  "starterCode": "-- #11 De Morgan's Law for Disjunction (Pure Lean 4 · No Mathlib)\ntheorem de_morgan_or (P Q : Prop) : ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q := by\n  sorry\n",
+  "solutionCode": "theorem de_morgan_or (P Q : Prop) : ¬ (P ∨ Q) ↔ ¬ P ∧ ¬ Q := by\n  constructor\n  · intro h\n    exact ⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩\n  · intro ⟨hnp, hnq⟩ hpq\n    cases hpq with\n    | inl hp => exact hnp hp\n    | inr hq => exact hnq hq\n"
+}

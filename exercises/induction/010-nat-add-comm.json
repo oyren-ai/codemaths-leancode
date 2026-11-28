@@ -1,0 +1,17 @@
+{
+  "number": 10,
+  "slug": "nat-add-comm",
+  "title": "Commutativity of Addition",
+  "difficulty": "Medium",
+  "topic": "Induction",
+  "statement": "(a b : Nat) : a + b = b + a",
+  "theoremName": "nat_add_comm",
+  "expectedType": "∀ (a b : Nat), a + b = b + a",
+  "description": "Prove that natural number addition is commutative (`a + b = b + a`) using induction and core Lean 4 lemmas.",
+  "hints": [
+    "Induct on `b`: the base case needs `Nat.add_zero` and `Nat.zero_add`.",
+    "The inductive step uses `Nat.add_succ`, `Nat.succ_add`, and the induction hypothesis `ih`."
+  ],
+  "starterCode": "-- #10 Commutativity of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_add_comm (a b : Nat) : a + b = b + a := by\n  sorry\n",
+  "solutionCode": "theorem nat_add_comm (a b : Nat) : a + b = b + a := by\n  induction b with\n  | zero =>\n    rw [Nat.add_zero, Nat.zero_add]\n  | succ b ih =>\n    rw [Nat.add_succ, Nat.succ_add, ih]\n"
+}

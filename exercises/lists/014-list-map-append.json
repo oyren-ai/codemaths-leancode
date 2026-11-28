@@ -1,0 +1,17 @@
+{
+  "number": 14,
+  "slug": "list-map-append",
+  "title": "Map Distributes over Append",
+  "difficulty": "Medium",
+  "topic": "Lists",
+  "statement": "{α β : Type} (f : α → β) (xs ys : List α) : (xs ++ ys).map f = xs.map f ++ ys.map f",
+  "theoremName": "list_map_append",
+  "expectedType": "∀ {α β : Type} (f : α → β) (xs ys : List α), (xs ++ ys).map f = xs.map f ++ ys.map f",
+  "description": "Prove that `List.map f` is a monoid homomorphism with respect to list concatenation `++`.",
+  "hints": [
+    "Perform structural induction on `xs`.",
+    "The `nil` case closes by `rfl`; the `cons` case closes with `simp [ih]`."
+  ],
+  "starterCode": "-- #14 Map Distributes over Append (Pure Lean 4 · No Mathlib)\ntheorem list_map_append {α β : Type} (f : α → β) (xs ys : List α) :\n    (xs ++ ys).map f = xs.map f ++ ys.map f := by\n  sorry\n",
+  "solutionCode": "theorem list_map_append {α β : Type} (f : α → β) (xs ys : List α) :\n    (xs ++ ys).map f = xs.map f ++ ys.map f := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp [ih]\n"
+}

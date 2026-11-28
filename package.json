@@ -1,0 +1,20 @@
+{
+  "name": "@oyren-ai/codemaths-leancode",
+  "version": "1.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Open-source, kernel-verified pure Lean 4 proof exercises (LeetCode for Lean 4, no Mathlib) for CodeMaths",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/validate.mjs && node scripts/build-bundle.mjs",
+    "verify:lean": "node scripts/verify-lean.mjs",
+    "test": "node scripts/validate.mjs && node scripts/build-bundle.mjs"
+  },
+  "files": [
+    "manifest.json",
+    "exercises/",
+    "schemas/",
+    "dist/"
+  ]
+}

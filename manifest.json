@@ -1,0 +1,70 @@
+{
+  "$schema": "./schemas/manifest.schema.json",
+  "schemaVersion": 1,
+  "contentVersion": "1.0.0",
+  "name": "codemaths-leancode",
+  "description": "Open-source, kernel-verified pure Lean 4 theorem-proving exercises (LeetCode for Lean 4, zero Mathlib required) for CodeMaths.",
+  "leanVersion": "4.24.0",
+  "topics": [
+    {
+      "id": "logic",
+      "title": "Logic",
+      "dir": "exercises/logic",
+      "description": "Propositional connectives, implications, conjunctions, disjunctions, negation, and intuitionistic equivalences."
+    },
+    {
+      "id": "natural-numbers",
+      "title": "Natural Numbers",
+      "dir": "exercises/natural-numbers",
+      "description": "Arithmetic identities, inequalities, divisibility, parity, and algebraic properties over Nat."
+    },
+    {
+      "id": "induction",
+      "title": "Induction",
+      "dir": "exercises/induction",
+      "description": "Structural and mathematical induction: closed-form sums, recurrences, powers, and Fibonacci properties."
+    },
+    {
+      "id": "lists",
+      "title": "Lists",
+      "dir": "exercises/lists",
+      "description": "Append, reverse, map, filter, length, and structural list invariants."
+    },
+    {
+      "id": "quantifiers",
+      "title": "Quantifiers",
+      "dir": "exercises/quantifiers",
+      "description": "Universal and existential quantifiers, witness construction, and predicate duality."
+    },
+    {
+      "id": "classical-logic",
+      "title": "Classical Logic",
+      "dir": "exercises/classical-logic",
+      "description": "Excluded middle, double negation elimination, Peirce's law, De Morgan's laws, and classical paradoxes."
+    },
+    {
+      "id": "set-theory",
+      "title": "Set Theory",
+      "dir": "exercises/set-theory",
+      "description": "Predicate sets, unions, intersections, complements, Cantor's theorem, and fixed-point theorems."
+    },
+    {
+      "id": "functions-relations",
+      "title": "Functions & Relations",
+      "dir": "exercises/functions-relations",
+      "description": "Injectivity, surjectivity, composition, left/right inverses, and bijections."
+    },
+    {
+      "id": "data-structures",
+      "title": "Data Structures",
+      "dir": "exercises/data-structures",
+      "description": "Inductive binary trees, options, sums, mirrors, size/height invariants, and structural recursion."
+    },
+    {
+      "id": "verified-algorithms",
+      "title": "Verified Algorithms",
+      "dir": "exercises/verified-algorithms",
+      "description": "Tail-recursive accumulators, verified insertion sort, sortedness proofs, and algorithmic correctness."
+    }
+  ]
+}

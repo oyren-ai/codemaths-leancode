@@ -1,0 +1,28 @@
+{
+  "topic": {
+    "id": "quantifiers",
+    "title": "Quantifiers",
+    "dir": "exercises/quantifiers",
+    "description": "Universal and existential quantifiers, witness construction, and predicate duality."
+  },
+  "exercises": [
+    {
+      "number": 12,
+      "slug": "exists-imp-forall",
+      "title": "Existential Premise to Universal",
+      "difficulty": "Medium",
+      "topic": "Quantifiers",
+      "statement": "{α : Type} (P : α → Prop) (Q : Prop) : ((∃ x, P x) → Q) ↔ (∀ x, P x → Q)",
+      "theoremName": "exists_imp_forall",
+      "expectedType": "∀ {α : Type} (P : α → Prop) (Q : Prop), ((∃ x, P x) → Q) ↔ (∀ x, P x → Q)",
+      "description": "Prove the quantifier currying equivalence: proving `Q` from an existential hypothesis `∃ x, P x` is equivalent to proving `P x → Q` for every `x`.",
+      "hints": [
+        "Split `↔` with `constructor`.",
+        "Forward: `intro h x hx`, then feed the existential witness `⟨x, hx⟩` into `h`.",
+        "Backward: `intro h ⟨x, hx⟩`, then apply `h x hx`."
+      ],
+      "starterCode": "-- #12 Existential Premise to Universal (Pure Lean 4 · No Mathlib)\ntheorem exists_imp_forall {α : Type} (P : α → Prop) (Q : Prop) :\n    ((∃ x, P x) → Q) ↔ (∀ x, P x → Q) := by\n  sorry\n",
+      "solutionCode": "theorem exists_imp_forall {α : Type} (P : α → Prop) (Q : Prop) :\n    ((∃ x, P x) → Q) ↔ (∀ x, P x → Q) := by\n  constructor\n  · intro h x hx\n    exact h ⟨x, hx⟩\n  · intro h ⟨x, hx⟩\n    exact h x hx\n"
+    }
+  ]
+}

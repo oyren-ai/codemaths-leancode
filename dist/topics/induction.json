@@ -1,0 +1,80 @@
+{
+  "topic": {
+    "id": "induction",
+    "title": "Induction",
+    "dir": "exercises/induction",
+    "description": "Structural and mathematical induction: closed-form sums, recurrences, powers, and Fibonacci properties."
+  },
+  "exercises": [
+    {
+      "number": 8,
+      "slug": "nat-zero-add",
+      "title": "Left Identity of Addition",
+      "difficulty": "Medium",
+      "topic": "Induction",
+      "statement": "(n : Nat) : 0 + n = n",
+      "theoremName": "nat_zero_add",
+      "expectedType": "∀ (n : Nat), 0 + n = n",
+      "description": "Unlike `n + 0 = n`, `0 + n = n` is NOT true by `rfl` because `Nat.add` recurses on its second argument. Prove it by induction on `n`.",
+      "hints": [
+        "Run `induction n with | zero => rfl | succ n ih => ...`.",
+        "Use `Nat.add_succ` to pull `+ 1` outside the sum, then rewrite with `ih`."
+      ],
+      "starterCode": "-- #8 Left Identity of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_zero_add (n : Nat) : 0 + n = n := by\n  sorry\n",
+      "solutionCode": "theorem nat_zero_add (n : Nat) : 0 + n = n := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    rw [Nat.add_succ, ih]\n"
+    },
+    {
+      "number": 9,
+      "slug": "nat-add-assoc",
+      "title": "Associativity of Addition",
+      "difficulty": "Medium",
+      "topic": "Induction",
+      "statement": "(a b c : Nat) : (a + b) + c = a + (b + c)",
+      "theoremName": "nat_add_assoc",
+      "expectedType": "∀ (a b c : Nat), (a + b) + c = a + (b + c)",
+      "description": "Prove that natural number addition is associative. Choose the induction variable that aligns with how `Nat.add` is defined.",
+      "hints": [
+        "Induct on the rightmost variable `c` so the `zero` case closes by `rfl`.",
+        "In the `succ c ih` step, rewrite with `Nat.add_succ` three times and then `ih`."
+      ],
+      "starterCode": "-- #9 Associativity of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_add_assoc (a b c : Nat) : (a + b) + c = a + (b + c) := by\n  sorry\n",
+      "solutionCode": "theorem nat_add_assoc (a b c : Nat) : (a + b) + c = a + (b + c) := by\n  induction c with\n  | zero => rfl\n  | succ c ih =>\n    rw [Nat.add_succ, Nat.add_succ, Nat.add_succ, ih]\n"
+    },
+    {
+      "number": 10,
+      "slug": "nat-add-comm",
+      "title": "Commutativity of Addition",
+      "difficulty": "Medium",
+      "topic": "Induction",
+      "statement": "(a b : Nat) : a + b = b + a",
+      "theoremName": "nat_add_comm",
+      "expectedType": "∀ (a b : Nat), a + b = b + a",
+      "description": "Prove that natural number addition is commutative (`a + b = b + a`) using induction and core Lean 4 lemmas.",
+      "hints": [
+        "Induct on `b`: the base case needs `Nat.add_zero` and `Nat.zero_add`.",
+        "The inductive step uses `Nat.add_succ`, `Nat.succ_add`, and the induction hypothesis `ih`."
+      ],
+      "starterCode": "-- #10 Commutativity of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_add_comm (a b : Nat) : a + b = b + a := by\n  sorry\n",
+      "solutionCode": "theorem nat_add_comm (a b : Nat) : a + b = b + a := by\n  induction b with\n  | zero =>\n    rw [Nat.add_zero, Nat.zero_add]\n  | succ b ih =>\n    rw [Nat.add_succ, Nat.succ_add, ih]\n"
+    },
+    {
+      "number": 16,
+      "slug": "gauss-sum",
+      "title": "Gauss's Triangular Sum Formula",
+      "difficulty": "Hard",
+      "topic": "Induction",
+      "statement": "(n : Nat) : 2 * sumTo n = n * (n + 1)",
+      "theoremName": "gauss_sum",
+      "expectedType": "∀ (n : Nat), 2 * sumTo n = n * (n + 1)",
+      "extraJudgeChecks": "example : sumTo 0 = 0 ∧ ∀ n, sumTo (n + 1) = sumTo n + (n + 1) := ⟨rfl, fun _ => rfl⟩",
+      "description": "Prove Gauss’s classic closed form `2 * (0 + 1 + 2 + … + n) = n * (n + 1)` using induction and core `Nat` arithmetic (no `ring` tactic or Mathlib required!). Keep the definition of `sumTo` unchanged.",
+      "hints": [
+        "Induct on `n`. The base case `zero` closes by `rfl`.",
+        "In the inductive step, use `calc` with `sumTo`, `Nat.mul_add`, and `ih` to reach `n * (n + 1) + 2 * (n + 1)`.",
+        "Factor out `(n + 1)` using `← Nat.add_mul` and finish with `Nat.mul_comm`."
+      ],
+      "starterCode": "-- #16 Gauss's Triangular Sum Formula (Pure Lean 4 · No Mathlib)\n-- Keep `sumTo` unchanged; prove `gauss_sum`.\ndef sumTo : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n\ntheorem gauss_sum (n : Nat) : 2 * sumTo n = n * (n + 1) := by\n  sorry\n",
+      "solutionCode": "def sumTo : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n\ntheorem gauss_sum (n : Nat) : 2 * sumTo n = n * (n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      2 * sumTo (n + 1) = 2 * sumTo n + 2 * (n + 1) := by rw [sumTo, Nat.mul_add]\n      _ = n * (n + 1) + 2 * (n + 1) := by rw [ih]\n      _ = (n + 2) * (n + 1) := by rw [← Nat.add_mul]\n      _ = (n + 1) * (n + 2) := by rw [Nat.mul_comm]\n"
+    }
+  ]
+}

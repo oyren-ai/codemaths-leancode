@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codemaths.xyz/schemas/leancode/exercise.schema.json",
+  "title": "CodeMaths LeanCode Exercise",
+  "type": "object",
+  "required": [
+    "number",
+    "slug",
+    "title",
+    "difficulty",
+    "topic",
+    "statement",
+    "theoremName",
+    "expectedType",
+    "description",
+    "hints",
+    "starterCode",
+    "solutionCode"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "number": { "type": "integer", "minimum": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+    "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+    "topic": {
+      "type": "string",
+      "enum": [
+        "Logic",
+        "Natural Numbers",
+        "Induction",
+        "Lists",
+        "Quantifiers",
+        "Classical Logic",
+        "Set Theory",
+        "Functions & Relations",
+        "Data Structures",
+        "Verified Algorithms"
+      ]
+    },
+    "statement": { "type": "string", "minLength": 3 },
+    "theoremName": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_']*$" },
+    "expectedType": { "type": "string", "minLength": 3 },
+    "extraJudgeChecks": { "type": "string" },
+    "description": { "type": "string", "minLength": 15 },
+    "hints": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 8 }
+    },
+    "starterCode": { "type": "string", "minLength": 15 },
+    "solutionCode": { "type": "string", "minLength": 15 },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 2 }
+    }
+  }
+}

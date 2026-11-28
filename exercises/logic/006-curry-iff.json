@@ -1,0 +1,17 @@
+{
+  "number": 6,
+  "slug": "curry-iff",
+  "title": "Currying and Uncurrying",
+  "difficulty": "Easy",
+  "topic": "Logic",
+  "statement": "(P Q R : Prop) : (P ∧ Q → R) ↔ (P → Q → R)",
+  "theoremName": "curry_iff",
+  "expectedType": "∀ (P Q R : Prop), (P ∧ Q → R) ↔ (P → Q → R)",
+  "description": "Prove the propositional form of currying: a proof of `R` from `P ∧ Q` is logically equivalent to a function taking `P` then `Q` to produce `R`.",
+  "hints": [
+    "Split the biconditional `↔` into two goals with `constructor`.",
+    "Use `intro h hp hq` for the forward direction and `intro h ⟨hp, hq⟩` for the backward direction."
+  ],
+  "starterCode": "-- #6 Currying and Uncurrying (Pure Lean 4 · No Mathlib)\ntheorem curry_iff (P Q R : Prop) : (P ∧ Q → R) ↔ (P → Q → R) := by\n  sorry\n",
+  "solutionCode": "theorem curry_iff (P Q R : Prop) : (P ∧ Q → R) ↔ (P → Q → R) := by\n  constructor\n  · intro h hp hq\n    exact h ⟨hp, hq⟩\n  · intro h ⟨hp, hq⟩\n    exact h hp hq\n"
+}
