@@ -1,0 +1,17 @@
+{
+  "number": 54,
+  "slug": "right-inverse-surjective",
+  "title": "Right Inverse Implies Surjectivity",
+  "difficulty": "Easy",
+  "topic": "Functions & Relations",
+  "statement": "(α β : Type) (f : α → β) (g : β → α) (h : ∀ y, f (g y) = y) : ∀ y, ∃ x, f x = y",
+  "theoremName": "right_inverse_surjective",
+  "expectedType": "∀ (α β : Type) (f : α → β) (g : β → α), (∀ y, f (g y) = y) → ∀ y, ∃ x, f x = y",
+  "description": "Prove that any function `f : α → β` with a right inverse (section) `g : β → α` satisfying `∀ y, f (g y) = y` must be surjective.",
+  "hints": [
+    "Introduce an arbitrary target element `y : β` with `intro y`.",
+    "Provide `g y` as the existential witness together with `h y`, i.e., `exact ⟨g y, h y⟩`."
+  ],
+  "starterCode": "-- #54 Right Inverse Implies Surjectivity (Pure Lean 4 · No Mathlib)\ntheorem right_inverse_surjective (α β : Type) (f : α → β) (g : β → α)\n    (h : ∀ y, f (g y) = y) :\n    ∀ y, ∃ x, f x = y := by\n  sorry\n",
+  "solutionCode": "theorem right_inverse_surjective (α β : Type) (f : α → β) (g : β → α)\n    (h : ∀ y, f (g y) = y) :\n    ∀ y, ∃ x, f x = y := by\n  intro y\n  exact ⟨g y, h y⟩\n"
+}

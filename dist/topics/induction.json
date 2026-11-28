@@ -75,6 +75,81 @@
       ],
       "starterCode": "-- #16 Gauss's Triangular Sum Formula (Pure Lean 4 · No Mathlib)\n-- Keep `sumTo` unchanged; prove `gauss_sum`.\ndef sumTo : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n\ntheorem gauss_sum (n : Nat) : 2 * sumTo n = n * (n + 1) := by\n  sorry\n",
       "solutionCode": "def sumTo : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n\ntheorem gauss_sum (n : Nat) : 2 * sumTo n = n * (n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      2 * sumTo (n + 1) = 2 * sumTo n + 2 * (n + 1) := by rw [sumTo, Nat.mul_add]\n      _ = n * (n + 1) + 2 * (n + 1) := by rw [ih]\n      _ = (n + 2) * (n + 1) := by rw [← Nat.add_mul]\n      _ = (n + 1) * (n + 2) := by rw [Nat.mul_comm]\n"
+    },
+    {
+      "number": 37,
+      "slug": "sum-odd-squares",
+      "title": "Sum of the First n Odd Numbers",
+      "difficulty": "Medium",
+      "topic": "Induction",
+      "statement": "(n : Nat) : sumOdd n = n * n",
+      "theoremName": "sum_odd_eq_sq",
+      "expectedType": "∀ (n : Nat), sumOdd n = n * n",
+      "extraJudgeChecks": "example : sumOdd 0 = 0 ∧ ∀ n, sumOdd (n + 1) = sumOdd n + (2 * n + 1) := ⟨rfl, fun _ => rfl⟩",
+      "description": "Prove that the sum of the first `n` odd natural numbers `1 + 3 + 5 + … + (2n - 1)` equals `n * n` using induction and core `Nat` arithmetic. Keep the definition of `sumOdd` unchanged.",
+      "hints": [
+        "Induct on `n`. The base case `zero` closes directly by `rfl`.",
+        "In the inductive step, unfold `sumOdd (n + 1)` and apply `ih` to obtain `n * n + (2 * n + 1)`.",
+        "Expand `(n + 1) * (n + 1)` with `Nat.add_mul`, `Nat.mul_add`, `Nat.one_mul`, and `Nat.mul_one`, then finish with `omega`."
+      ],
+      "starterCode": "-- #37 Sum of the First n Odd Numbers (Pure Lean 4 · No Mathlib)\n-- Keep `sumOdd` unchanged; prove `sum_odd_eq_sq`.\ndef sumOdd : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumOdd n + (2 * n + 1)\n\ntheorem sum_odd_eq_sq (n : Nat) : sumOdd n = n * n := by\n  sorry\n",
+      "solutionCode": "def sumOdd : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumOdd n + (2 * n + 1)\n\ntheorem sum_odd_eq_sq (n : Nat) : sumOdd n = n * n := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      sumOdd (n + 1) = sumOdd n + (2 * n + 1) := rfl\n      _ = n * n + (2 * n + 1) := by rw [ih]\n      _ = (n + 1) * (n + 1) := by\n        rw [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]\n        omega\n"
+    },
+    {
+      "number": 38,
+      "slug": "sum-pow-two",
+      "title": "Geometric Sum of Powers of Two",
+      "difficulty": "Medium",
+      "topic": "Induction",
+      "statement": "(n : Nat) : sumPow2 n + 1 = 2 ^ (n + 1)",
+      "theoremName": "sum_pow_two",
+      "expectedType": "∀ (n : Nat), sumPow2 n + 1 = 2 ^ (n + 1)",
+      "extraJudgeChecks": "example : sumPow2 0 = 1 ∧ ∀ n, sumPow2 (n + 1) = sumPow2 n + 2 ^ (n + 1) := ⟨rfl, fun _ => rfl⟩",
+      "description": "Prove the binary geometric series identity `(1 + 2 + 4 + … + 2^n) + 1 = 2^(n + 1)` using induction and `Nat.pow_succ`. Keep the definition of `sumPow2` unchanged.",
+      "hints": [
+        "Induct on `n`. The base case `zero` simplifies to `1 + 1 = 2 ^ 1`, which closes by `rfl`.",
+        "In the inductive step, reorder `sumPow2 n + 2 ^ (n + 1) + 1` with `Nat.add_right_comm` so you can rewrite with `ih`.",
+        "Combine `2 ^ (n + 1) + 2 ^ (n + 1)` using `← Nat.mul_two` and fold the exponent with `← Nat.pow_succ`."
+      ],
+      "starterCode": "-- #38 Geometric Sum of Powers of Two (Pure Lean 4 · No Mathlib)\n-- Keep `sumPow2` unchanged; prove `sum_pow_two`.\ndef sumPow2 : Nat → Nat\n  | 0 => 1\n  | n + 1 => sumPow2 n + 2 ^ (n + 1)\n\ntheorem sum_pow_two (n : Nat) : sumPow2 n + 1 = 2 ^ (n + 1) := by\n  sorry\n",
+      "solutionCode": "def sumPow2 : Nat → Nat\n  | 0 => 1\n  | n + 1 => sumPow2 n + 2 ^ (n + 1)\n\ntheorem sum_pow_two (n : Nat) : sumPow2 n + 1 = 2 ^ (n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      sumPow2 (n + 1) + 1 = sumPow2 n + 2 ^ (n + 1) + 1 := rfl\n      _ = (sumPow2 n + 1) + 2 ^ (n + 1) := by rw [Nat.add_right_comm]\n      _ = 2 ^ (n + 1) + 2 ^ (n + 1) := by rw [ih]\n      _ = 2 ^ (n + 1) * 2 := by rw [← Nat.mul_two]\n      _ = 2 ^ (n + 1 + 1) := by rw [← Nat.pow_succ]\n"
+    },
+    {
+      "number": 39,
+      "slug": "pow-two-gt-n",
+      "title": "Powers of Two Exceed Linear Growth",
+      "difficulty": "Medium",
+      "topic": "Induction",
+      "statement": "(n : Nat) : n < 2 ^ n",
+      "theoremName": "pow_two_gt_n",
+      "expectedType": "∀ (n : Nat), n < 2 ^ n",
+      "description": "Prove by induction that `n < 2 ^ n` for every natural number `n`. Exponential growth outpaces linear growth starting from `n = 0`.",
+      "hints": [
+        "Induct on `n`. In the base case `0 < 2 ^ 0`, `omega` or `Nat.zero_lt_one` closes the goal.",
+        "In the inductive step, rewrite `2 ^ (n + 1)` to `2 ^ n * 2` using `Nat.pow_succ`.",
+        "Since `ih : n < 2 ^ n` implies `2 ^ n ≥ n + 1` and `2 ^ n ≥ 1`, `omega` finishes `n + 1 < 2 ^ n * 2`."
+      ],
+      "starterCode": "-- #39 Powers of Two Exceed Linear Growth (Pure Lean 4 · No Mathlib)\ntheorem pow_two_gt_n (n : Nat) : n < 2 ^ n := by\n  sorry\n",
+      "solutionCode": "theorem pow_two_gt_n (n : Nat) : n < 2 ^ n := by\n  induction n with\n  | zero => exact Nat.zero_lt_one\n  | succ n ih =>\n    rw [Nat.pow_succ]\n    omega\n"
+    },
+    {
+      "number": 40,
+      "slug": "sum-squares-formula",
+      "title": "Sum of Squares Formula",
+      "difficulty": "Hard",
+      "topic": "Induction",
+      "statement": "(n : Nat) : 6 * sumSq n = n * (n + 1) * (2 * n + 1)",
+      "theoremName": "sum_squares_formula",
+      "expectedType": "∀ (n : Nat), 6 * sumSq n = n * (n + 1) * (2 * n + 1)",
+      "extraJudgeChecks": "example : sumSq 0 = 0 ∧ ∀ n, sumSq (n + 1) = sumSq n + (n + 1) * (n + 1) := ⟨rfl, fun _ => rfl⟩",
+      "description": "Prove the closed-form sum of squares identity `6 * (1² + 2² + … + n²) = n * (n + 1) * (2n + 1)` using induction and pure Lean 4 `Nat` algebra (no `ring` tactic or Mathlib required). Keep the definition of `sumSq` unchanged.",
+      "hints": [
+        "Induct on `n`. The base case `zero` closes directly by `rfl`.",
+        "In the inductive step, rewrite with `sumSq`, `Nat.mul_add`, and `ih`, then pull the common factor `(n + 1)` to the front of both summands using `Nat.mul_comm`, `Nat.mul_assoc`, and `Nat.mul_left_comm`.",
+        "Factor out `(n + 1)` with `← Nat.mul_add`, then prove the remaining quadratic identity `n * (2 * n + 1) + 6 * (n + 1) = (n + 2) * (2 * (n + 1) + 1)` by expanding products with `simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one]` and closing with `omega`."
+      ],
+      "starterCode": "-- #40 Sum of Squares Formula (Pure Lean 4 · No Mathlib)\n-- Keep `sumSq` unchanged; prove `sum_squares_formula`.\ndef sumSq : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumSq n + (n + 1) * (n + 1)\n\ntheorem sum_squares_formula (n : Nat) : 6 * sumSq n = n * (n + 1) * (2 * n + 1) := by\n  sorry\n",
+      "solutionCode": "def sumSq : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumSq n + (n + 1) * (n + 1)\n\ntheorem sum_squares_formula (n : Nat) : 6 * sumSq n = n * (n + 1) * (2 * n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      6 * sumSq (n + 1) = 6 * sumSq n + 6 * ((n + 1) * (n + 1)) := by rw [sumSq, Nat.mul_add]\n      _ = n * (n + 1) * (2 * n + 1) + 6 * ((n + 1) * (n + 1)) := by rw [ih]\n      _ = (n + 1) * (n * (2 * n + 1)) + (n + 1) * (6 * (n + 1)) := by\n        rw [Nat.mul_comm n (n + 1), Nat.mul_assoc (n + 1) n (2 * n + 1),\n            Nat.mul_left_comm 6 (n + 1) (n + 1)]\n      _ = (n + 1) * (n * (2 * n + 1) + 6 * (n + 1)) := by rw [← Nat.mul_add]\n      _ = (n + 1) * ((n + 2) * (2 * (n + 1) + 1)) := by\n        congr 1\n        simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one]\n        omega\n      _ = (n + 1) * (n + 1 + 1) * (2 * (n + 1) + 1) := by rw [← Nat.mul_assoc]\n"
     }
   ]
 }

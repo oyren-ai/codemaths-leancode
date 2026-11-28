@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/manifest.schema.json",
   "schemaVersion": 1,
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.1.0",
   "name": "codemaths-leancode",
   "description": "Open-source, kernel-verified pure Lean 4 theorem-proving exercises (LeetCode for Lean 4, zero Mathlib required) for CodeMaths.",
   "leanVersion": "4.24.0",

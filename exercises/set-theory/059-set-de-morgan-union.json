@@ -1,0 +1,18 @@
+{
+  "number": 59,
+  "slug": "set-de-morgan-union",
+  "title": "De Morgan's Law for Set Union",
+  "difficulty": "Medium",
+  "topic": "Set Theory",
+  "statement": "(α : Type) (A B : α → Prop) : (fun x => ¬(A x ∨ B x)) = (fun x => ¬A x ∧ ¬B x)",
+  "theoremName": "set_de_morgan_union",
+  "expectedType": "∀ (α : Type) (A B : α → Prop), (fun x => ¬(A x ∨ B x)) = (fun x => ¬A x ∧ ¬B x)",
+  "description": "Representing sets over `α` as predicates `α → Prop`, prove De Morgan's law for complements of unions: `(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ`. Combine function extensionality (`funext`) and propositional extensionality (`propext`) without classical axioms.",
+  "hints": [
+    "Apply `funext x` to reduce predicate equality to propositional equality `¬(A x ∨ B x) = (¬A x ∧ ¬B x)`.",
+    "Apply `propext` and `constructor` to split the goal into the two directions of `¬(A x ∨ B x) ↔ ¬A x ∧ ¬B x`.",
+    "Forward: build `⟨fun ha => h (Or.inl ha), fun hb => h (Or.inr hb)⟩`. Backward: destruct `A x ∨ B x` with `cases`."
+  ],
+  "starterCode": "-- #59 De Morgan's Law for Set Union (Pure Lean 4 · No Mathlib)\ntheorem set_de_morgan_union (α : Type) (A B : α → Prop) :\n    (fun x => ¬(A x ∨ B x)) = (fun x => ¬A x ∧ ¬B x) := by\n  sorry\n",
+  "solutionCode": "theorem set_de_morgan_union (α : Type) (A B : α → Prop) :\n    (fun x => ¬(A x ∨ B x)) = (fun x => ¬A x ∧ ¬B x) := by\n  funext x\n  apply propext\n  constructor\n  · intro h\n    exact ⟨fun ha => h (Or.inl ha), fun hb => h (Or.inr hb)⟩\n  · intro ⟨hna, hnb⟩ hab\n    cases hab with\n    | inl ha => exact hna ha\n    | inr hb => exact hnb hb\n"
+}

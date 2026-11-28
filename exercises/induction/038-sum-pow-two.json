@@ -1,0 +1,19 @@
+{
+  "number": 38,
+  "slug": "sum-pow-two",
+  "title": "Geometric Sum of Powers of Two",
+  "difficulty": "Medium",
+  "topic": "Induction",
+  "statement": "(n : Nat) : sumPow2 n + 1 = 2 ^ (n + 1)",
+  "theoremName": "sum_pow_two",
+  "expectedType": "∀ (n : Nat), sumPow2 n + 1 = 2 ^ (n + 1)",
+  "extraJudgeChecks": "example : sumPow2 0 = 1 ∧ ∀ n, sumPow2 (n + 1) = sumPow2 n + 2 ^ (n + 1) := ⟨rfl, fun _ => rfl⟩",
+  "description": "Prove the binary geometric series identity `(1 + 2 + 4 + … + 2^n) + 1 = 2^(n + 1)` using induction and `Nat.pow_succ`. Keep the definition of `sumPow2` unchanged.",
+  "hints": [
+    "Induct on `n`. The base case `zero` simplifies to `1 + 1 = 2 ^ 1`, which closes by `rfl`.",
+    "In the inductive step, reorder `sumPow2 n + 2 ^ (n + 1) + 1` with `Nat.add_right_comm` so you can rewrite with `ih`.",
+    "Combine `2 ^ (n + 1) + 2 ^ (n + 1)` using `← Nat.mul_two` and fold the exponent with `← Nat.pow_succ`."
+  ],
+  "starterCode": "-- #38 Geometric Sum of Powers of Two (Pure Lean 4 · No Mathlib)\n-- Keep `sumPow2` unchanged; prove `sum_pow_two`.\ndef sumPow2 : Nat → Nat\n  | 0 => 1\n  | n + 1 => sumPow2 n + 2 ^ (n + 1)\n\ntheorem sum_pow_two (n : Nat) : sumPow2 n + 1 = 2 ^ (n + 1) := by\n  sorry\n",
+  "solutionCode": "def sumPow2 : Nat → Nat\n  | 0 => 1\n  | n + 1 => sumPow2 n + 2 ^ (n + 1)\n\ntheorem sum_pow_two (n : Nat) : sumPow2 n + 1 = 2 ^ (n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      sumPow2 (n + 1) + 1 = sumPow2 n + 2 ^ (n + 1) + 1 := rfl\n      _ = (sumPow2 n + 1) + 2 ^ (n + 1) := by rw [Nat.add_right_comm]\n      _ = 2 ^ (n + 1) + 2 ^ (n + 1) := by rw [ih]\n      _ = 2 ^ (n + 1) * 2 := by rw [← Nat.mul_two]\n      _ = 2 ^ (n + 1 + 1) := by rw [← Nat.pow_succ]\n"
+}

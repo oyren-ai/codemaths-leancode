@@ -1,0 +1,18 @@
+{
+  "number": 45,
+  "slug": "list-filter-length-le",
+  "title": "Filter Cannot Increase Length",
+  "difficulty": "Easy",
+  "topic": "Lists",
+  "statement": "{α : Type} (p : α → Bool) (xs : List α) : (xs.filter p).length ≤ xs.length",
+  "theoremName": "list_filter_length_le",
+  "expectedType": "∀ {α : Type} (p : α → Bool) (xs : List α), (xs.filter p).length ≤ xs.length",
+  "description": "Prove that filtering a list with any boolean predicate `p : α → Bool` yields a list no longer than the original.",
+  "hints": [
+    "Induct on `xs`. The `nil` case reduces to `0 ≤ 0` and closes with `Nat.le_refl 0`.",
+    "In the `cons x xs ih` branch, split on `p x` using `cases h : p x` and unfold `List.filter`.",
+    "Use `Nat.le_succ_of_le ih` when `p x = false` and `Nat.succ_le_succ ih` when `p x = true`."
+  ],
+  "starterCode": "-- #45 Filter Cannot Increase Length (Pure Lean 4 · No Mathlib)\ntheorem list_filter_length_le {α : Type} (p : α → Bool) (xs : List α) :\n    (xs.filter p).length ≤ xs.length := by\n  sorry\n",
+  "solutionCode": "theorem list_filter_length_le {α : Type} (p : α → Bool) (xs : List α) :\n    (xs.filter p).length ≤ xs.length := by\n  induction xs with\n  | nil => exact Nat.le_refl 0\n  | cons x xs ih =>\n    cases h : p x with\n    | false =>\n      simp only [List.filter, h, List.length_cons]\n      exact Nat.le_succ_of_le ih\n    | true =>\n      simp only [List.filter, h, List.length_cons]\n      exact Nat.succ_le_succ ih\n"
+}

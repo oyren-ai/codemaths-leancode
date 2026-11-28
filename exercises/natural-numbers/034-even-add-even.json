@@ -1,0 +1,18 @@
+{
+  "number": 34,
+  "slug": "even-add-even",
+  "title": "Sum of Two Even Numbers",
+  "difficulty": "Easy",
+  "topic": "Natural Numbers",
+  "statement": "(m n : Nat) (hm : ∃ a, m = 2 * a) (hn : ∃ b, n = 2 * b) : ∃ c, m + n = 2 * c",
+  "theoremName": "even_add_even",
+  "expectedType": "∀ (m n : Nat), (∃ a, m = 2 * a) → (∃ b, n = 2 * b) → ∃ c, m + n = 2 * c",
+  "description": "Prove that the sum of two even natural numbers is even. Unpack the existential witnesses from `hm` and `hn`, supply the combined witness `a + b`, and factor out `2` using distributivity.",
+  "hints": [
+    "Destructure `hm` and `hn` with `let ⟨a, ha⟩ := hm` and `let ⟨b, hb⟩ := hn`.",
+    "Provide the witness `a + b` using `exact ⟨a + b, ...⟩`.",
+    "Close the equality `m + n = 2 * (a + b)` with `by rw [ha, hb, Nat.mul_add]`."
+  ],
+  "starterCode": "-- #34 Sum of Two Even Numbers (Pure Lean 4 · No Mathlib)\ntheorem even_add_even (m n : Nat) (hm : ∃ a, m = 2 * a) (hn : ∃ b, n = 2 * b) :\n    ∃ c, m + n = 2 * c := by\n  sorry\n",
+  "solutionCode": "theorem even_add_even (m n : Nat) (hm : ∃ a, m = 2 * a) (hn : ∃ b, n = 2 * b) :\n    ∃ c, m + n = 2 * c := by\n  let ⟨a, ha⟩ := hm\n  let ⟨b, hb⟩ := hn\n  exact ⟨a + b, by rw [ha, hb, Nat.mul_add]⟩\n"
+}

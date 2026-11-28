@@ -1,0 +1,17 @@
+{
+  "number": 55,
+  "slug": "inverse-unique",
+  "title": "Uniqueness of Function Inverses",
+  "difficulty": "Medium",
+  "topic": "Functions & Relations",
+  "statement": "(α β : Type) (f : α → β) (g h : β → α) (hg : ∀ x, g (f x) = x) (hh : ∀ y, f (h y) = y) : g = h",
+  "theoremName": "inverse_unique",
+  "expectedType": "∀ (α β : Type) (f : α → β) (g h : β → α), (∀ x, g (f x) = x) → (∀ y, f (h y) = y) → g = h",
+  "description": "Prove that if `g` is a left inverse of `f` and `h` is a right inverse of `f`, then `g` and `h` are equal as functions. Use function extensionality (`funext`) to reduce function equality to pointwise equality.",
+  "hints": [
+    "Apply `funext y` to reduce the goal `g = h` to showing `g y = h y` for an arbitrary `y : β`.",
+    "Use a `calc` block: rewrite `g y` to `g (f (h y))` via `hh y`, then simplify to `h y` via `hg (h y)`."
+  ],
+  "starterCode": "-- #55 Uniqueness of Function Inverses (Pure Lean 4 · No Mathlib)\ntheorem inverse_unique (α β : Type) (f : α → β) (g h : β → α)\n    (hg : ∀ x, g (f x) = x)\n    (hh : ∀ y, f (h y) = y) :\n    g = h := by\n  sorry\n",
+  "solutionCode": "theorem inverse_unique (α β : Type) (f : α → β) (g h : β → α)\n    (hg : ∀ x, g (f x) = x)\n    (hh : ∀ y, f (h y) = y) :\n    g = h := by\n  funext y\n  calc\n    g y = g (f (h y)) := by rw [hh y]\n    _ = h y := hg (h y)\n"
+}

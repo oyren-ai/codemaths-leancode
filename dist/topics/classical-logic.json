@@ -40,6 +40,42 @@
       ],
       "starterCode": "-- #19 Smullyan's Drinker Paradox (Pure Lean 4 · No Mathlib)\ntheorem drinker_paradox {α : Type} [hα : Nonempty α] (P : α → Prop) :\n    ∃ x : α, P x → ∀ y : α, P y := by\n  sorry\n",
       "solutionCode": "theorem drinker_paradox {α : Type} [hα : Nonempty α] (P : α → Prop) :\n    ∃ x : α, P x → ∀ y : α, P y := by\n  cases Classical.em (∀ y : α, P y) with\n  | inl hall =>\n    exact ⟨Classical.choice hα, fun _ => hall⟩\n  | inr hnotall =>\n    have hex : ∃ x : α, ¬ P x := by\n      apply Classical.byContradiction\n      intro hno\n      apply hnotall\n      intro y\n      apply Classical.byContradiction\n      intro hny\n      exact hno ⟨y, hny⟩\n    let ⟨x, hnx⟩ := hex\n    exact ⟨x, fun hx => False.elim (hnx hx)⟩\n"
+    },
+    {
+      "number": 29,
+      "slug": "imp-iff-not-or",
+      "title": "Material Implication",
+      "difficulty": "Medium",
+      "topic": "Classical Logic",
+      "statement": "(P Q : Prop) : (P → Q) ↔ (¬P ∨ Q)",
+      "theoremName": "imp_iff_not_or",
+      "expectedType": "∀ (P Q : Prop), (P → Q) ↔ (¬P ∨ Q)",
+      "description": "In classical logic, the implication `P → Q` is equivalent to `¬P ∨ Q` (material implication). The backward direction is constructive, while the forward direction uses `Classical.em` from Lean 4 core.",
+      "hints": [
+        "Split the `↔` goal with `constructor`.",
+        "Forward: assume `hpq : P → Q`, then case-split on `Classical.em P`. If `hp : P` holds, return `Or.inr (hpq hp)`; if `hnp : ¬P` holds, return `Or.inl hnp`.",
+        "Backward: assume `h : ¬P ∨ Q` and `hp : P`, then split `cases h` and use `False.elim (hnp hp)` in the `inl` branch."
+      ],
+      "starterCode": "-- #29 Material Implication (Pure Lean 4 · No Mathlib)\ntheorem imp_iff_not_or (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q) := by\n  sorry\n",
+      "solutionCode": "theorem imp_iff_not_or (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q) := by\n  constructor\n  · intro hpq\n    cases Classical.em P with\n    | inl hp => exact Or.inr (hpq hp)\n    | inr hnp => exact Or.inl hnp\n  · intro h hp\n    cases h with\n    | inl hnp => exact False.elim (hnp hp)\n    | inr hq => exact hq\n"
+    },
+    {
+      "number": 30,
+      "slug": "de-morgan-and",
+      "title": "De Morgan's Law for Conjunction",
+      "difficulty": "Hard",
+      "topic": "Classical Logic",
+      "statement": "(P Q : Prop) : ¬(P ∧ Q) ↔ ¬P ∨ ¬Q",
+      "theoremName": "de_morgan_and",
+      "expectedType": "∀ (P Q : Prop), ¬(P ∧ Q) ↔ ¬P ∨ ¬Q",
+      "description": "Unlike De Morgan's law for disjunction (#11), splitting a negated conjunction `¬(P ∧ Q)` into `¬P ∨ ¬Q` is not provable constructively. Prove this classical equivalence in pure Lean 4 using `Classical.em` (or `Classical.byContradiction`).",
+      "hints": [
+        "Split `↔` with `constructor`. The backward direction `¬P ∨ ¬Q → ¬(P ∧ Q)` is straightforward by `cases`.",
+        "Forward: assume `h : ¬(P ∧ Q)` and case-split on `Classical.em P`.",
+        "If `hnp : ¬P`, return `Or.inl hnp`. If `hp : P`, prove `¬Q` as `fun hq => h ⟨hp, hq⟩` and return `Or.inr ...`."
+      ],
+      "starterCode": "-- #30 De Morgan's Law for Conjunction (Pure Lean 4 · No Mathlib)\ntheorem de_morgan_and (P Q : Prop) : ¬(P ∧ Q) ↔ ¬P ∨ ¬Q := by\n  sorry\n",
+      "solutionCode": "theorem de_morgan_and (P Q : Prop) : ¬(P ∧ Q) ↔ ¬P ∨ ¬Q := by\n  constructor\n  · intro h\n    cases Classical.em P with\n    | inl hp => exact Or.inr (fun hq => h ⟨hp, hq⟩)\n    | inr hnp => exact Or.inl hnp\n  · intro h ⟨hp, hq⟩\n    cases h with\n    | inl hnp => exact hnp hp\n    | inr hnq => exact hnq hq\n"
     }
   ]
 }

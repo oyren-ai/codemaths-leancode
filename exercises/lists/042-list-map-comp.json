@@ -1,0 +1,17 @@
+{
+  "number": 42,
+  "slug": "list-map-comp",
+  "title": "Map Respects Function Composition",
+  "difficulty": "Easy",
+  "topic": "Lists",
+  "statement": "{α β γ : Type} (f : β → γ) (g : α → β) (xs : List α) : (xs.map g).map f = xs.map (fun x => f (g x))",
+  "theoremName": "list_map_comp",
+  "expectedType": "∀ {α β γ : Type} (f : β → γ) (g : α → β) (xs : List α), (xs.map g).map f = xs.map (fun x => f (g x))",
+  "description": "Prove the functor composition law for `List.map`: mapping `g` and then mapping `f` produces the same list as mapping the composite function `fun x => f (g x)` in one pass.",
+  "hints": [
+    "Perform structural induction on `xs`. The `nil` case closes directly by `rfl`.",
+    "In the `cons x xs ih` branch, expand `List.map` on both sides with `List.map_cons` and rewrite using `ih`."
+  ],
+  "starterCode": "-- #42 Map Respects Function Composition (Pure Lean 4 · No Mathlib)\ntheorem list_map_comp {α β γ : Type} (f : β → γ) (g : α → β) (xs : List α) :\n    (xs.map g).map f = xs.map (fun x => f (g x)) := by\n  sorry\n",
+  "solutionCode": "theorem list_map_comp {α β γ : Type} (f : β → γ) (g : α → β) (xs : List α) :\n    (xs.map g).map f = xs.map (fun x => f (g x)) := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [List.map_cons, ih]\n"
+}

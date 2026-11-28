@@ -1,0 +1,18 @@
+{
+  "number": 32,
+  "slug": "nat-add-right-cancel",
+  "title": "Right Cancellation of Addition",
+  "difficulty": "Easy",
+  "topic": "Natural Numbers",
+  "statement": "(a b c : Nat) (h : a + c = b + c) : a = b",
+  "theoremName": "nat_add_right_cancel",
+  "expectedType": "∀ (a b c : Nat), a + c = b + c → a = b",
+  "description": "Prove the right-cancellation law for natural number addition: if `a + c = b + c`, then `a = b`. Use induction on `c` and the injectivity of `Nat.succ`.",
+  "hints": [
+    "Induct on `c`, keeping `h : a + c = b + c` in scope.",
+    "In the `zero` case, `a + 0 = b + 0` is definitionally `a = b`, so `exact h` closes the goal.",
+    "In the `succ c ih` case, rewrite `h` with `Nat.add_succ` and strip the outer successor using `Nat.succ.inj h` before applying `ih`."
+  ],
+  "starterCode": "-- #32 Right Cancellation of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_add_right_cancel (a b c : Nat) (h : a + c = b + c) : a = b := by\n  sorry\n",
+  "solutionCode": "theorem nat_add_right_cancel (a b c : Nat) (h : a + c = b + c) : a = b := by\n  induction c with\n  | zero => exact h\n  | succ c ih =>\n    rw [Nat.add_succ, Nat.add_succ] at h\n    exact ih (Nat.succ.inj h)\n"
+}

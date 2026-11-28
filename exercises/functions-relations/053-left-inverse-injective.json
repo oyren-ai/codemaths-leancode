@@ -1,0 +1,17 @@
+{
+  "number": 53,
+  "slug": "left-inverse-injective",
+  "title": "Left Inverse Implies Injectivity",
+  "difficulty": "Easy",
+  "topic": "Functions & Relations",
+  "statement": "(α β : Type) (f : α → β) (g : β → α) (h : ∀ x, g (f x) = x) : ∀ x y, f x = f y → x = y",
+  "theoremName": "left_inverse_injective",
+  "expectedType": "∀ (α β : Type) (f : α → β) (g : β → α), (∀ x, g (f x) = x) → ∀ x y, f x = f y → x = y",
+  "description": "Prove that any function `f : α → β` with a left inverse (retraction) `g : β → α` satisfying `∀ x, g (f x) = x` must be injective.",
+  "hints": [
+    "Introduce `x`, `y`, and `hxy : f x = f y`.",
+    "Use `rw [← h x, hxy, h y]` (or a `calc` block) to rewrite `x` to `g (f x)`, substitute `hxy`, and simplify `g (f y)` to `y`."
+  ],
+  "starterCode": "-- #53 Left Inverse Implies Injectivity (Pure Lean 4 · No Mathlib)\ntheorem left_inverse_injective (α β : Type) (f : α → β) (g : β → α)\n    (h : ∀ x, g (f x) = x) :\n    ∀ x y, f x = f y → x = y := by\n  sorry\n",
+  "solutionCode": "theorem left_inverse_injective (α β : Type) (f : α → β) (g : β → α)\n    (h : ∀ x, g (f x) = x) :\n    ∀ x y, f x = f y → x = y := by\n  intro x y hxy\n  rw [← h x, hxy, h y]\n"
+}

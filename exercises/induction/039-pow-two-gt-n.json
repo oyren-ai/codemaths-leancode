@@ -1,0 +1,18 @@
+{
+  "number": 39,
+  "slug": "pow-two-gt-n",
+  "title": "Powers of Two Exceed Linear Growth",
+  "difficulty": "Medium",
+  "topic": "Induction",
+  "statement": "(n : Nat) : n < 2 ^ n",
+  "theoremName": "pow_two_gt_n",
+  "expectedType": "∀ (n : Nat), n < 2 ^ n",
+  "description": "Prove by induction that `n < 2 ^ n` for every natural number `n`. Exponential growth outpaces linear growth starting from `n = 0`.",
+  "hints": [
+    "Induct on `n`. In the base case `0 < 2 ^ 0`, `omega` or `Nat.zero_lt_one` closes the goal.",
+    "In the inductive step, rewrite `2 ^ (n + 1)` to `2 ^ n * 2` using `Nat.pow_succ`.",
+    "Since `ih : n < 2 ^ n` implies `2 ^ n ≥ n + 1` and `2 ^ n ≥ 1`, `omega` finishes `n + 1 < 2 ^ n * 2`."
+  ],
+  "starterCode": "-- #39 Powers of Two Exceed Linear Growth (Pure Lean 4 · No Mathlib)\ntheorem pow_two_gt_n (n : Nat) : n < 2 ^ n := by\n  sorry\n",
+  "solutionCode": "theorem pow_two_gt_n (n : Nat) : n < 2 ^ n := by\n  induction n with\n  | zero => exact Nat.zero_lt_one\n  | succ n ih =>\n    rw [Nat.pow_succ]\n    omega\n"
+}

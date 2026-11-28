@@ -1,0 +1,19 @@
+{
+  "number": 47,
+  "slug": "tail-rec-sum",
+  "title": "Tail-Recursive List Sum Equivalence",
+  "difficulty": "Medium",
+  "topic": "Verified Algorithms",
+  "statement": "(xs : List Nat) : fastSum xs = listSum xs",
+  "theoremName": "fast_sum_eq",
+  "expectedType": "∀ (xs : List Nat), fastSum xs = listSum xs",
+  "extraJudgeChecks": "example : listSum [] = 0 ∧ (∀ x xs, listSum (x :: xs) = x + listSum xs) ∧ (∀ acc, sumAcc acc [] = acc) ∧ (∀ acc x xs, sumAcc acc (x :: xs) = sumAcc (acc + x) xs) ∧ (∀ xs, fastSum xs = sumAcc 0 xs) := ⟨rfl, fun _ _ => rfl, fun _ => rfl, fun _ _ _ => rfl, fun _ => rfl⟩",
+  "description": "Prove that the tail-recursive accumulator implementation `fastSum` computes the exact same result as the straightforward recursive `listSum` for every list of natural numbers. Keep `listSum`, `sumAcc`, and `fastSum` unchanged.",
+  "hints": [
+    "Direct induction on `xs` gets stuck because the initial accumulator `0` changes to `0 + x` in the recursive call.",
+    "Generalize the accumulator: first prove `∀ (ys : List Nat) (acc : Nat), sumAcc acc ys = acc + listSum ys` by induction on `ys` (keeping `acc` universally quantified).",
+    "In the `cons y ys ih` step, rewrite with `sumAcc`, `listSum`, `ih (acc + y)`, and `Nat.add_assoc`, then specialize `acc := 0` and apply `Nat.zero_add`."
+  ],
+  "starterCode": "-- #47 Tail-Recursive List Sum Equivalence (Pure Lean 4 · No Mathlib)\n-- Keep `listSum`, `sumAcc`, and `fastSum` unchanged; prove `fast_sum_eq`.\ndef listSum : List Nat → Nat\n  | [] => 0\n  | x :: xs => x + listSum xs\n\ndef sumAcc (acc : Nat) : List Nat → Nat\n  | [] => acc\n  | x :: xs => sumAcc (acc + x) xs\n\ndef fastSum (xs : List Nat) : Nat :=\n  sumAcc 0 xs\n\ntheorem fast_sum_eq (xs : List Nat) : fastSum xs = listSum xs := by\n  sorry\n",
+  "solutionCode": "def listSum : List Nat → Nat\n  | [] => 0\n  | x :: xs => x + listSum xs\n\ndef sumAcc (acc : Nat) : List Nat → Nat\n  | [] => acc\n  | x :: xs => sumAcc (acc + x) xs\n\ndef fastSum (xs : List Nat) : Nat :=\n  sumAcc 0 xs\n\ntheorem fast_sum_eq (xs : List Nat) : fastSum xs = listSum xs := by\n  have h : ∀ (ys : List Nat) (acc : Nat), sumAcc acc ys = acc + listSum ys := by\n    intro ys\n    induction ys with\n    | nil =>\n      intro acc\n      rfl\n    | cons y ys ih =>\n      intro acc\n      rw [sumAcc, listSum, ih (acc + y), Nat.add_assoc]\n  rw [fastSum, h xs 0, Nat.zero_add]\n"
+}

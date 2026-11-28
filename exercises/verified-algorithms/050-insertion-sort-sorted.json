@@ -1,0 +1,19 @@
+{
+  "number": 50,
+  "slug": "insertion-sort-sorted",
+  "title": "Insertion Sort Produces a Sorted List",
+  "difficulty": "Hard",
+  "topic": "Verified Algorithms",
+  "statement": "(xs : List Nat) : Sorted (isort xs)",
+  "theoremName": "isort_sorted",
+  "expectedType": "∀ (xs : List Nat), Sorted (isort xs)",
+  "extraJudgeChecks": "example : (∀ x, insertNat x [] = [x]) ∧ (∀ x y ys, insertNat x (y :: ys) = if x ≤ y then x :: y :: ys else y :: insertNat x ys) ∧ isort [] = [] ∧ (∀ x xs, isort (x :: xs) = insertNat x (isort xs)) ∧ Sorted [] = True ∧ (∀ x, Sorted [x] = True) ∧ (∀ x y ys, Sorted (x :: y :: ys) = (x ≤ y ∧ Sorted (y :: ys))) := ⟨fun _ => rfl, fun _ _ _ => rfl, rfl, fun _ _ => rfl, rfl, fun _ => rfl, fun _ _ _ => rfl⟩",
+  "description": "Verify the core correctness invariant of insertion sort: for every list of natural numbers `xs`, `isort xs` satisfies the adjacent-order predicate `Sorted`. Keep `insertNat`, `isort`, and `Sorted` unchanged.",
+  "hints": [
+    "Prove a preservation lemma `∀ (x : Nat) (ys : List Nat), Sorted ys → Sorted (insertNat x ys)` by induction on `ys`.",
+    "In the `cons y ys ih` branch, split on `hxy : x ≤ y`. When `x ≤ y`, `⟨hxy, h⟩` closes the goal immediately; when `¬ x ≤ y`, use `Nat.le_of_not_le hxy` to get `y ≤ x` and do `cases ys`.",
+    "When `ys = z :: zs`, apply `ih h.2` to obtain `Sorted (insertNat x (z :: zs))`, then split on `x ≤ z` to check the head inequality (`y ≤ x` or `y ≤ z` from `h.1`) and finish `isort_sorted` by induction on `xs`."
+  ],
+  "starterCode": "-- #50 Insertion Sort Produces a Sorted List (Pure Lean 4 · No Mathlib)\n-- Keep `insertNat`, `isort`, and `Sorted` unchanged; prove `isort_sorted`.\ndef insertNat (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys\n\ndef isort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insertNat x (isort xs)\n\ndef Sorted : List Nat → Prop\n  | [] => True\n  | [_] => True\n  | x :: y :: ys => x ≤ y ∧ Sorted (y :: ys)\n\ntheorem isort_sorted (xs : List Nat) : Sorted (isort xs) := by\n  sorry\n",
+  "solutionCode": "def insertNat (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys\n\ndef isort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insertNat x (isort xs)\n\ndef Sorted : List Nat → Prop\n  | [] => True\n  | [_] => True\n  | x :: y :: ys => x ≤ y ∧ Sorted (y :: ys)\n\ntheorem isort_sorted (xs : List Nat) : Sorted (isort xs) := by\n  have insertNat_sorted : ∀ (x : Nat) (ys : List Nat), Sorted ys → Sorted (insertNat x ys) := by\n    intro x ys\n    induction ys with\n    | nil =>\n      intro _\n      trivial\n    | cons y ys ih =>\n      intro h\n      by_cases hxy : x ≤ y\n      · simp only [insertNat, if_pos hxy]\n        exact ⟨hxy, h⟩\n      · simp only [insertNat, if_neg hxy]\n        have hyx : y ≤ x := Nat.le_of_not_le hxy\n        cases ys with\n        | nil =>\n          exact ⟨hyx, trivial⟩\n        | cons z zs =>\n          have ih' : Sorted (insertNat x (z :: zs)) := ih h.2\n          by_cases hxz : x ≤ z\n          · simp only [insertNat, if_pos hxz] at ih' ⊢\n            exact ⟨hyx, ih'⟩\n          · simp only [insertNat, if_neg hxz] at ih' ⊢\n            exact ⟨h.1, ih'⟩\n  induction xs with\n  | nil => trivial\n  | cons x xs ih => exact insertNat_sorted x (isort xs) ih\n"
+}

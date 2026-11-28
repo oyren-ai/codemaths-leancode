@@ -23,6 +23,60 @@
       ],
       "starterCode": "-- #12 Existential Premise to Universal (Pure Lean 4 · No Mathlib)\ntheorem exists_imp_forall {α : Type} (P : α → Prop) (Q : Prop) :\n    ((∃ x, P x) → Q) ↔ (∀ x, P x → Q) := by\n  sorry\n",
       "solutionCode": "theorem exists_imp_forall {α : Type} (P : α → Prop) (Q : Prop) :\n    ((∃ x, P x) → Q) ↔ (∀ x, P x → Q) := by\n  constructor\n  · intro h x hx\n    exact h ⟨x, hx⟩\n  · intro h ⟨x, hx⟩\n    exact h x hx\n"
+    },
+    {
+      "number": 26,
+      "slug": "not-exists-iff-forall-not",
+      "title": "Negation of Existential Quantifier",
+      "difficulty": "Easy",
+      "topic": "Quantifiers",
+      "statement": "{α : Type} (P : α → Prop) : (¬∃ x, P x) ↔ ∀ x, ¬P x",
+      "theoremName": "not_exists_iff_forall_not",
+      "expectedType": "∀ {α : Type} (P : α → Prop), (¬∃ x, P x) ↔ ∀ x, ¬P x",
+      "description": "Prove the constructive quantifier duality between `¬∃` and `∀¬`: there is no element satisfying `P` if and only if every element fails to satisfy `P`.",
+      "hints": [
+        "Split the `↔` goal with `constructor`.",
+        "Forward: `intro h x hx` and feed the witness `⟨x, hx⟩` into `h : ¬∃ x, P x`.",
+        "Backward: `intro h ⟨x, hx⟩` to unpack the existential witness, then derive `False` via `exact h x hx`."
+      ],
+      "starterCode": "-- #26 Negation of Existential Quantifier (Pure Lean 4 · No Mathlib)\ntheorem not_exists_iff_forall_not {α : Type} (P : α → Prop) :\n    (¬∃ x, P x) ↔ ∀ x, ¬P x := by\n  sorry\n",
+      "solutionCode": "theorem not_exists_iff_forall_not {α : Type} (P : α → Prop) :\n    (¬∃ x, P x) ↔ ∀ x, ¬P x := by\n  constructor\n  · intro h x hx\n    exact h ⟨x, hx⟩\n  · intro h ⟨x, hx⟩\n    exact h x hx\n"
+    },
+    {
+      "number": 27,
+      "slug": "frobenius-rule",
+      "title": "Frobenius Rule",
+      "difficulty": "Medium",
+      "topic": "Quantifiers",
+      "statement": "{α : Type} (P : α → Prop) (Q : Prop) : (∃ x, P x ∧ Q) ↔ (∃ x, P x) ∧ Q",
+      "theoremName": "frobenius_rule",
+      "expectedType": "∀ {α : Type} (P : α → Prop) (Q : Prop), (∃ x, P x ∧ Q) ↔ (∃ x, P x) ∧ Q",
+      "description": "Prove the Frobenius reciprocity equivalence for existential quantifiers: when `Q` does not depend on `x`, moving `∧ Q` across `∃ x` preserves truth constructively.",
+      "hints": [
+        "Split the equivalence with `constructor`.",
+        "Forward: unpack the witness and conjunction with `intro ⟨x, hpx, hq⟩`, then construct `⟨⟨x, hpx⟩, hq⟩`.",
+        "Backward: unpack `intro ⟨⟨x, hpx⟩, hq⟩` and re-bundle `x` with both proofs using `exact ⟨x, hpx, hq⟩`."
+      ],
+      "starterCode": "-- #27 Frobenius Rule (Pure Lean 4 · No Mathlib)\ntheorem frobenius_rule {α : Type} (P : α → Prop) (Q : Prop) :\n    (∃ x, P x ∧ Q) ↔ (∃ x, P x) ∧ Q := by\n  sorry\n",
+      "solutionCode": "theorem frobenius_rule {α : Type} (P : α → Prop) (Q : Prop) :\n    (∃ x, P x ∧ Q) ↔ (∃ x, P x) ∧ Q := by\n  constructor\n  · intro ⟨x, hpx, hq⟩\n    exact ⟨⟨x, hpx⟩, hq⟩\n  · intro ⟨⟨x, hpx⟩, hq⟩\n    exact ⟨x, hpx, hq⟩\n"
+    },
+    {
+      "number": 28,
+      "slug": "barber-paradox",
+      "title": "Russell's Barber Paradox",
+      "difficulty": "Medium",
+      "topic": "Quantifiers",
+      "statement": "(α : Type) (Shaves : α → α → Prop) : ¬∃ b, ∀ x, Shaves b x ↔ ¬Shaves x x",
+      "theoremName": "barber_paradox",
+      "expectedType": "∀ (α : Type) (Shaves : α → α → Prop), ¬∃ b, ∀ x, Shaves b x ↔ ¬Shaves x x",
+      "description": "In a town where a barber shaves all and only those who do not shave themselves, who shaves the barber? Prove Bertrand Russell's Barber Paradox constructively in pure Lean 4: no such barber `b` can exist.",
+      "hints": [
+        "Assume such a barber exists with `intro ⟨b, hb⟩` and instantiate `hb` on the barber himself: `have hiff := hb b`.",
+        "From `hiff : Shaves b b ↔ ¬Shaves b b`, first prove `hnot : ¬Shaves b b := fun h => (hiff.mp h) h`.",
+        "Apply `hiff.mpr hnot` to obtain `Shaves b b`, and contradict `hnot` via `exact hnot (hiff.mpr hnot)`."
+      ],
+      "starterCode": "-- #28 Russell's Barber Paradox (Pure Lean 4 · No Mathlib)\ntheorem barber_paradox (α : Type) (Shaves : α → α → Prop) :\n    ¬∃ b, ∀ x, Shaves b x ↔ ¬Shaves x x := by\n  sorry\n",
+      "solutionCode": "theorem barber_paradox (α : Type) (Shaves : α → α → Prop) :\n    ¬∃ b, ∀ x, Shaves b x ↔ ¬Shaves x x := by\n  intro ⟨b, hb⟩\n  have hiff : Shaves b b ↔ ¬Shaves b b := hb b\n  have hnot : ¬Shaves b b := fun h => (hiff.mp h) h\n  exact hnot (hiff.mpr hnot)\n"
     }
   ]
 }

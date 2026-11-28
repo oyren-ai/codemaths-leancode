@@ -1,0 +1,18 @@
+{
+  "number": 44,
+  "slug": "list-reverse-append",
+  "title": "Reverse of Appended Lists",
+  "difficulty": "Medium",
+  "topic": "Lists",
+  "statement": "{α : Type} (xs ys : List α) : (xs ++ ys).reverse = ys.reverse ++ xs.reverse",
+  "theoremName": "list_reverse_append",
+  "expectedType": "∀ {α : Type} (xs ys : List α), (xs ++ ys).reverse = ys.reverse ++ xs.reverse",
+  "description": "Prove that `List.reverse` is an anti-homomorphism for list concatenation `++`: reversing `xs ++ ys` reverses both lists and swaps their order.",
+  "hints": [
+    "Perform structural induction on `xs` (keeping `ys` fixed). In the `nil` case, simplify with `List.nil_append`, `List.reverse_nil`, and `List.append_nil`.",
+    "In the `cons x xs ih` case, rewrite with `List.cons_append`, `List.reverse_cons`, and `ih`.",
+    "Reassociate the resulting appends with `List.append_assoc`."
+  ],
+  "starterCode": "-- #44 Reverse of Appended Lists (Pure Lean 4 · No Mathlib)\ntheorem list_reverse_append {α : Type} (xs ys : List α) :\n    (xs ++ ys).reverse = ys.reverse ++ xs.reverse := by\n  sorry\n",
+  "solutionCode": "theorem list_reverse_append {α : Type} (xs ys : List α) :\n    (xs ++ ys).reverse = ys.reverse ++ xs.reverse := by\n  induction xs with\n  | nil =>\n    simp only [List.nil_append, List.reverse_nil, List.append_nil]\n  | cons x xs ih =>\n    rw [List.cons_append, List.reverse_cons, ih, List.reverse_cons, List.append_assoc]\n"
+}

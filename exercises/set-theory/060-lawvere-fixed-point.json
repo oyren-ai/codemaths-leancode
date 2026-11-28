@@ -1,0 +1,18 @@
+{
+  "number": 60,
+  "slug": "lawvere-fixed-point",
+  "title": "Lawvere's Fixed-Point Theorem",
+  "difficulty": "Hard",
+  "topic": "Set Theory",
+  "statement": "(α β : Type) (f : α → α → β) (hsurj : ∀ g : α → β, ∃ a, f a = g) (h : β → β) : ∃ b, h b = b",
+  "theoremName": "lawvere_fixed_point",
+  "expectedType": "∀ (α β : Type) (f : α → α → β), (∀ g : α → β, ∃ a, f a = g) → ∀ (h : β → β), ∃ b, h b = b",
+  "description": "Prove William Lawvere's celebrated fixed-point theorem, the diagonalization principle that generalizes Cantor's theorem, Russell's paradox, and Gödel's fixed-point lemma: if `f : α → α → β` is surjective onto `α → β`, then every function `h : β → β` has a fixed point `b : β` with `h b = b`.",
+  "hints": [
+    "Apply `hsurj` to the diagonal function `fun x => h (f x x)` to obtain `⟨a, ha⟩` satisfying `f a = fun x => h (f x x)`.",
+    "Evaluate `ha` at `a` using `congrFun ha a` to obtain `f a a = h (f a a)`.",
+    "Use `f a a` as the fixed-point witness and reverse the equality with `.symm`."
+  ],
+  "starterCode": "-- #60 Lawvere's Fixed-Point Theorem (Pure Lean 4 · No Mathlib)\ntheorem lawvere_fixed_point (α β : Type) (f : α → α → β)\n    (hsurj : ∀ g : α → β, ∃ a, f a = g)\n    (h : β → β) :\n    ∃ b, h b = b := by\n  sorry\n",
+  "solutionCode": "theorem lawvere_fixed_point (α β : Type) (f : α → α → β)\n    (hsurj : ∀ g : α → β, ∃ a, f a = g)\n    (h : β → β) :\n    ∃ b, h b = b := by\n  let ⟨a, ha⟩ := hsurj (fun x => h (f x x))\n  exact ⟨f a a, (congrFun ha a).symm⟩\n"
+}

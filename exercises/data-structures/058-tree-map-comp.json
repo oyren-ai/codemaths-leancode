@@ -1,0 +1,19 @@
+{
+  "number": 58,
+  "slug": "tree-map-comp",
+  "title": "Functorial Composition of Tree Map",
+  "difficulty": "Medium",
+  "topic": "Data Structures",
+  "statement": "{α β γ : Type} (f : β → γ) (g : α → β) (t : BinTree α) : treeMap f (treeMap g t) = treeMap (fun x => f (g x)) t",
+  "theoremName": "tree_map_comp",
+  "expectedType": "∀ {α β γ : Type} (f : β → γ) (g : α → β) (t : BinTree α), treeMap f (treeMap g t) = treeMap (fun x => f (g x)) t",
+  "extraJudgeChecks": "example : (∀ {α β : Type} (f : α → β), treeMap f (BinTree.leaf : BinTree α) = BinTree.leaf) ∧ (∀ {α β : Type} (f : α → β) (v : α) (l r : BinTree α), treeMap f (BinTree.node v l r) = BinTree.node (f v) (treeMap f l) (treeMap f r)) := ⟨fun _ => rfl, fun _ _ _ _ => rfl⟩\nexample : ∀ {α : Type} (v : α) (l r : BinTree α), BinTree.leaf ≠ BinTree.node v l r := fun _ _ _ h => by cases h\nexample : ∀ {α : Type} (v₁ v₂ : α) (l₁ l₂ r₁ r₂ : BinTree α), BinTree.node v₁ l₁ r₁ = BinTree.node v₂ l₂ r₂ → v₁ = v₂ ∧ l₁ = l₂ ∧ r₁ = r₂ := fun _ _ _ _ _ _ h => by cases h; exact ⟨rfl, rfl, rfl⟩",
+  "description": "Prove the functor composition law for binary trees: mapping `g` over a tree and then mapping `f` over the result equals mapping the composite function `fun x => f (g x)` in one pass. Keep `BinTree` and `treeMap` unchanged.",
+  "hints": [
+    "Perform structural induction on `t`: `induction t with | leaf => ... | node v l r ihl ihr => ...`.",
+    "The `leaf` case closes immediately by `rfl`.",
+    "In the `node` case, unfold `treeMap` and rewrite both recursive calls with `ihl` and `ihr` using `simp [treeMap, ihl, ihr]`."
+  ],
+  "starterCode": "-- #58 Functorial Composition of Tree Map (Pure Lean 4 · No Mathlib)\n-- Keep `BinTree` and `treeMap` unchanged; prove `tree_map_comp`.\ninductive BinTree (α : Type) where\n  | leaf : BinTree α\n  | node (val : α) (left right : BinTree α) : BinTree α\n\ndef treeMap {α β : Type} (f : α → β) : BinTree α → BinTree β\n  | .leaf => .leaf\n  | .node v l r => .node (f v) (treeMap f l) (treeMap f r)\n\ntheorem tree_map_comp {α β γ : Type} (f : β → γ) (g : α → β) (t : BinTree α) :\n    treeMap f (treeMap g t) = treeMap (fun x => f (g x)) t := by\n  sorry\n",
+  "solutionCode": "inductive BinTree (α : Type) where\n  | leaf : BinTree α\n  | node (val : α) (left right : BinTree α) : BinTree α\n\ndef treeMap {α β : Type} (f : α → β) : BinTree α → BinTree β\n  | .leaf => .leaf\n  | .node v l r => .node (f v) (treeMap f l) (treeMap f r)\n\ntheorem tree_map_comp {α β γ : Type} (f : β → γ) (g : α → β) (t : BinTree α) :\n    treeMap f (treeMap g t) = treeMap (fun x => f (g x)) t := by\n  induction t with\n  | leaf => rfl\n  | node v l r ihl ihr =>\n    simp [treeMap, ihl, ihr]\n"
+}

@@ -1,0 +1,18 @@
+{
+  "number": 31,
+  "slug": "nat-mul-zero",
+  "title": "Left Multiplication by Zero",
+  "difficulty": "Easy",
+  "topic": "Natural Numbers",
+  "statement": "(n : Nat) : 0 * n = 0",
+  "theoremName": "nat_zero_mul",
+  "expectedType": "∀ (n : Nat), 0 * n = 0",
+  "description": "Prove that multiplying any natural number on the left by `0` equals `0`. Because `Nat.mul` recurses on its second argument, `n * 0 = 0` holds by `rfl`, whereas `0 * n = 0` requires induction on `n`.",
+  "hints": [
+    "Induct on `n` using `induction n with | zero => ... | succ n ih => ...`.",
+    "In the base case `zero`, `0 * 0 = 0` closes immediately by `rfl`.",
+    "In the inductive step, rewrite with `Nat.mul_succ`, `Nat.add_zero`, and `ih`."
+  ],
+  "starterCode": "-- #31 Left Multiplication by Zero (Pure Lean 4 · No Mathlib)\ntheorem nat_zero_mul (n : Nat) : 0 * n = 0 := by\n  sorry\n",
+  "solutionCode": "theorem nat_zero_mul (n : Nat) : 0 * n = 0 := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    rw [Nat.mul_succ, Nat.add_zero, ih]\n"
+}

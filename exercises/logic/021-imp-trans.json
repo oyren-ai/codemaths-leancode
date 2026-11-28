@@ -1,0 +1,18 @@
+{
+  "number": 21,
+  "slug": "imp-trans",
+  "title": "Transitivity of Implication",
+  "difficulty": "Easy",
+  "topic": "Logic",
+  "statement": "(P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R",
+  "theoremName": "imp_trans",
+  "expectedType": "∀ (P Q R : Prop), (P → Q) → (Q → R) → P → R",
+  "description": "Chain two implications together: given proofs of `P → Q` and `Q → R`, construct a proof of `P → R`. Under the Curry–Howard correspondence, this is simply function composition.",
+  "hints": [
+    "Start with `intro hp` to assume a proof of `P` and reduce the goal to `R`.",
+    "Apply `hpq` to `hp` to get a proof of `Q`, then pass that result to `hqr`.",
+    "Finish cleanly with `exact hqr (hpq hp)`."
+  ],
+  "starterCode": "-- #21 Transitivity of Implication (Pure Lean 4 · No Mathlib)\ntheorem imp_trans (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R := by\n  sorry\n",
+  "solutionCode": "theorem imp_trans (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R := by\n  intro hp\n  exact hqr (hpq hp)\n"
+}

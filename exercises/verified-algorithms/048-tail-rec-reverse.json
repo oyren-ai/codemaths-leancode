@@ -1,0 +1,19 @@
+{
+  "number": 48,
+  "slug": "tail-rec-reverse",
+  "title": "Tail-Recursive Reverse Equivalence",
+  "difficulty": "Medium",
+  "topic": "Verified Algorithms",
+  "statement": "{α : Type} (xs : List α) : fastRev xs = xs.reverse",
+  "theoremName": "fast_rev_eq",
+  "expectedType": "∀ {α : Type} (xs : List α), fastRev xs = xs.reverse",
+  "extraJudgeChecks": "example : (∀ {α : Type} (acc : List α), revAcc [] acc = acc) ∧ (∀ {α : Type} (x : α) (xs acc : List α), revAcc (x :: xs) acc = revAcc xs (x :: acc)) ∧ (∀ {α : Type} (xs : List α), fastRev xs = revAcc xs []) := ⟨fun _ => rfl, fun _ _ _ => rfl, fun _ => rfl⟩",
+  "description": "Prove that the linear-time tail-recursive reversal `fastRev` agrees with `List.reverse` on every list. Keep `revAcc` and `fastRev` unchanged.",
+  "hints": [
+    "Generalize the accumulator before inducting: prove `∀ (ys acc : List α), revAcc ys acc = ys.reverse ++ acc` by induction on `ys`.",
+    "In the `cons y ys ih` step, rewrite with `revAcc`, `ih (y :: acc)`, `List.reverse_cons`, and `List.append_assoc`.",
+    "Specialize the helper lemma to `acc := []` and simplify `xs.reverse ++ []` with `List.append_nil`."
+  ],
+  "starterCode": "-- #48 Tail-Recursive Reverse Equivalence (Pure Lean 4 · No Mathlib)\n-- Keep `revAcc` and `fastRev` unchanged; prove `fast_rev_eq`.\ndef revAcc {α : Type} : List α → List α → List α\n  | [], acc => acc\n  | x :: xs, acc => revAcc xs (x :: acc)\n\ndef fastRev {α : Type} (xs : List α) : List α :=\n  revAcc xs []\n\ntheorem fast_rev_eq {α : Type} (xs : List α) : fastRev xs = xs.reverse := by\n  sorry\n",
+  "solutionCode": "def revAcc {α : Type} : List α → List α → List α\n  | [], acc => acc\n  | x :: xs, acc => revAcc xs (x :: acc)\n\ndef fastRev {α : Type} (xs : List α) : List α :=\n  revAcc xs []\n\ntheorem fast_rev_eq {α : Type} (xs : List α) : fastRev xs = xs.reverse := by\n  have h : ∀ (ys acc : List α), revAcc ys acc = ys.reverse ++ acc := by\n    intro ys\n    induction ys with\n    | nil =>\n      intro acc\n      rfl\n    | cons y ys ih =>\n      intro acc\n      rw [revAcc, ih (y :: acc), List.reverse_cons, List.append_assoc]\n      rfl\n  rw [fastRev, h xs [], List.append_nil]\n"
+}

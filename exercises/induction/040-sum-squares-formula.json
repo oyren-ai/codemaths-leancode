@@ -1,0 +1,19 @@
+{
+  "number": 40,
+  "slug": "sum-squares-formula",
+  "title": "Sum of Squares Formula",
+  "difficulty": "Hard",
+  "topic": "Induction",
+  "statement": "(n : Nat) : 6 * sumSq n = n * (n + 1) * (2 * n + 1)",
+  "theoremName": "sum_squares_formula",
+  "expectedType": "∀ (n : Nat), 6 * sumSq n = n * (n + 1) * (2 * n + 1)",
+  "extraJudgeChecks": "example : sumSq 0 = 0 ∧ ∀ n, sumSq (n + 1) = sumSq n + (n + 1) * (n + 1) := ⟨rfl, fun _ => rfl⟩",
+  "description": "Prove the closed-form sum of squares identity `6 * (1² + 2² + … + n²) = n * (n + 1) * (2n + 1)` using induction and pure Lean 4 `Nat` algebra (no `ring` tactic or Mathlib required). Keep the definition of `sumSq` unchanged.",
+  "hints": [
+    "Induct on `n`. The base case `zero` closes directly by `rfl`.",
+    "In the inductive step, rewrite with `sumSq`, `Nat.mul_add`, and `ih`, then pull the common factor `(n + 1)` to the front of both summands using `Nat.mul_comm`, `Nat.mul_assoc`, and `Nat.mul_left_comm`.",
+    "Factor out `(n + 1)` with `← Nat.mul_add`, then prove the remaining quadratic identity `n * (2 * n + 1) + 6 * (n + 1) = (n + 2) * (2 * (n + 1) + 1)` by expanding products with `simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one]` and closing with `omega`."
+  ],
+  "starterCode": "-- #40 Sum of Squares Formula (Pure Lean 4 · No Mathlib)\n-- Keep `sumSq` unchanged; prove `sum_squares_formula`.\ndef sumSq : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumSq n + (n + 1) * (n + 1)\n\ntheorem sum_squares_formula (n : Nat) : 6 * sumSq n = n * (n + 1) * (2 * n + 1) := by\n  sorry\n",
+  "solutionCode": "def sumSq : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumSq n + (n + 1) * (n + 1)\n\ntheorem sum_squares_formula (n : Nat) : 6 * sumSq n = n * (n + 1) * (2 * n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      6 * sumSq (n + 1) = 6 * sumSq n + 6 * ((n + 1) * (n + 1)) := by rw [sumSq, Nat.mul_add]\n      _ = n * (n + 1) * (2 * n + 1) + 6 * ((n + 1) * (n + 1)) := by rw [ih]\n      _ = (n + 1) * (n * (2 * n + 1)) + (n + 1) * (6 * (n + 1)) := by\n        rw [Nat.mul_comm n (n + 1), Nat.mul_assoc (n + 1) n (2 * n + 1),\n            Nat.mul_left_comm 6 (n + 1) (n + 1)]\n      _ = (n + 1) * (n * (2 * n + 1) + 6 * (n + 1)) := by rw [← Nat.mul_add]\n      _ = (n + 1) * ((n + 2) * (2 * (n + 1) + 1)) := by\n        congr 1\n        simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one]\n        omega\n      _ = (n + 1) * (n + 1 + 1) * (2 * (n + 1) + 1) := by rw [← Nat.mul_assoc]\n"
+}

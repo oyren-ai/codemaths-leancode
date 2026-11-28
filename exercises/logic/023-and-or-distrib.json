@@ -1,0 +1,18 @@
+{
+  "number": 23,
+  "slug": "and-or-distrib",
+  "title": "Distributivity of And over Or",
+  "difficulty": "Easy",
+  "topic": "Logic",
+  "statement": "(P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R)",
+  "theoremName": "and_or_distrib",
+  "expectedType": "∀ (P Q R : Prop), P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R)",
+  "description": "Prove the distributive law of conjunction over disjunction: `P ∧ (Q ∨ R)` holds if and only if either `P ∧ Q` or `P ∧ R` holds.",
+  "hints": [
+    "Use `constructor` to prove the `→` and `←` directions separately.",
+    "Forward: destructure `intro ⟨hp, hqr⟩` and perform `cases hqr` to choose `Or.inl ⟨hp, hq⟩` or `Or.inr ⟨hp, hr⟩`.",
+    "Backward: introduce `h : (P ∧ Q) ∨ (P ∧ R)` and split with `cases h` to extract `hp` alongside `Or.inl hq` or `Or.inr hr`."
+  ],
+  "starterCode": "-- #23 Distributivity of And over Or (Pure Lean 4 · No Mathlib)\ntheorem and_or_distrib (P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R) := by\n  sorry\n",
+  "solutionCode": "theorem and_or_distrib (P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R) := by\n  constructor\n  · intro ⟨hp, hqr⟩\n    cases hqr with\n    | inl hq => exact Or.inl ⟨hp, hq⟩\n    | inr hr => exact Or.inr ⟨hp, hr⟩\n  · intro h\n    cases h with\n    | inl hpq => exact ⟨hpq.1, Or.inl hpq.2⟩\n    | inr hpr => exact ⟨hpr.1, Or.inr hpr.2⟩\n"
+}

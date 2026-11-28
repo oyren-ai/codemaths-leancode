@@ -1,0 +1,18 @@
+{
+  "number": 25,
+  "slug": "not-not-em",
+  "title": "Double Negation of Excluded Middle",
+  "difficulty": "Medium",
+  "topic": "Logic",
+  "statement": "(P : Prop) : ¬¬(P ∨ ¬P)",
+  "theoremName": "not_not_em_proof",
+  "expectedType": "∀ (P : Prop), ¬¬(P ∨ ¬P)",
+  "description": "The Law of Excluded Middle (`P ∨ ¬P`) is not provable in intuitionistic logic, yet its double negation `¬¬(P ∨ ¬P)` is! Prove that `P ∨ ¬P` can never be refuted, purely constructively without using `Classical`.",
+  "hints": [
+    "Start with `intro h` to assume `h : ¬(P ∨ ¬P)` and aim for `False`.",
+    "Since `h` refutes `P ∨ ¬P`, it also refutes `P` alone: `fun hp => h (Or.inl hp)` has type `¬P`.",
+    "Wrap that proof of `¬P` in `Or.inr` and feed it back into `h`: `exact h (Or.inr (fun hp => h (Or.inl hp)))`."
+  ],
+  "starterCode": "-- #25 Double Negation of Excluded Middle (Pure Lean 4 · No Mathlib)\ntheorem not_not_em_proof (P : Prop) : ¬¬(P ∨ ¬P) := by\n  sorry\n",
+  "solutionCode": "theorem not_not_em_proof (P : Prop) : ¬¬(P ∨ ¬P) := by\n  intro h\n  exact h (Or.inr (fun hp => h (Or.inl hp)))\n"
+}

@@ -5,5 +5,92 @@
     "dir": "exercises/functions-relations",
     "description": "Injectivity, surjectivity, composition, left/right inverses, and bijections."
   },
-  "exercises": []
+  "exercises": [
+    {
+      "number": 51,
+      "slug": "injective-comp",
+      "title": "Composition of Injective Functions",
+      "difficulty": "Easy",
+      "topic": "Functions & Relations",
+      "statement": "(α β γ : Type) (f : α → β) (g : β → γ) (hf : ∀ x y, f x = f y → x = y) (hg : ∀ x y, g x = g y → x = y) : ∀ x y, g (f x) = g (f y) → x = y",
+      "theoremName": "injective_comp",
+      "expectedType": "∀ (α β γ : Type) (f : α → β) (g : β → γ), (∀ x y, f x = f y → x = y) → (∀ x y, g x = g y → x = y) → ∀ x y, g (f x) = g (f y) → x = y",
+      "description": "Prove that the composition of two injective (one-to-one) functions is injective. Given `f : α → β` and `g : β → γ` that each map distinct inputs to distinct outputs, show that `g ∘ f` preserves injectivity.",
+      "hints": [
+        "Introduce `x`, `y`, and the equality hypothesis `h : g (f x) = g (f y)` using `intro x y h`.",
+        "Apply `hg` to `h` to deduce `f x = f y`, then apply `hf` to conclude `x = y`."
+      ],
+      "starterCode": "-- #51 Composition of Injective Functions (Pure Lean 4 · No Mathlib)\ntheorem injective_comp (α β γ : Type) (f : α → β) (g : β → γ)\n    (hf : ∀ x y, f x = f y → x = y)\n    (hg : ∀ x y, g x = g y → x = y) :\n    ∀ x y, g (f x) = g (f y) → x = y := by\n  sorry\n",
+      "solutionCode": "theorem injective_comp (α β γ : Type) (f : α → β) (g : β → γ)\n    (hf : ∀ x y, f x = f y → x = y)\n    (hg : ∀ x y, g x = g y → x = y) :\n    ∀ x y, g (f x) = g (f y) → x = y := by\n  intro x y h\n  exact hf x y (hg (f x) (f y) h)\n"
+    },
+    {
+      "number": 52,
+      "slug": "surjective-comp",
+      "title": "Composition of Surjective Functions",
+      "difficulty": "Easy",
+      "topic": "Functions & Relations",
+      "statement": "(α β γ : Type) (f : α → β) (g : β → γ) (hf : ∀ b, ∃ a, f a = b) (hg : ∀ c, ∃ b, g b = c) : ∀ c, ∃ a, g (f a) = c",
+      "theoremName": "surjective_comp",
+      "expectedType": "∀ (α β γ : Type) (f : α → β) (g : β → γ), (∀ b, ∃ a, f a = b) → (∀ c, ∃ b, g b = c) → ∀ c, ∃ a, g (f a) = c",
+      "description": "Prove that the composition of two surjective (onto) functions is surjective. Given any target element `c : γ`, chain preimages back through `g` and `f` to construct a witness `a : α` with `g (f a) = c`.",
+      "hints": [
+        "Start with `intro c`, then obtain a preimage under `g` via `let ⟨b, hb⟩ := hg c`.",
+        "Next obtain a preimage of `b` under `f` via `let ⟨a, ha⟩ := hf b`.",
+        "Provide the witness `⟨a, ...⟩` and rewrite `f a = b` and `g b = c` using `rw [ha, hb]`."
+      ],
+      "starterCode": "-- #52 Composition of Surjective Functions (Pure Lean 4 · No Mathlib)\ntheorem surjective_comp (α β γ : Type) (f : α → β) (g : β → γ)\n    (hf : ∀ b, ∃ a, f a = b)\n    (hg : ∀ c, ∃ b, g b = c) :\n    ∀ c, ∃ a, g (f a) = c := by\n  sorry\n",
+      "solutionCode": "theorem surjective_comp (α β γ : Type) (f : α → β) (g : β → γ)\n    (hf : ∀ b, ∃ a, f a = b)\n    (hg : ∀ c, ∃ b, g b = c) :\n    ∀ c, ∃ a, g (f a) = c := by\n  intro c\n  let ⟨b, hb⟩ := hg c\n  let ⟨a, ha⟩ := hf b\n  exact ⟨a, by rw [ha, hb]⟩\n"
+    },
+    {
+      "number": 53,
+      "slug": "left-inverse-injective",
+      "title": "Left Inverse Implies Injectivity",
+      "difficulty": "Easy",
+      "topic": "Functions & Relations",
+      "statement": "(α β : Type) (f : α → β) (g : β → α) (h : ∀ x, g (f x) = x) : ∀ x y, f x = f y → x = y",
+      "theoremName": "left_inverse_injective",
+      "expectedType": "∀ (α β : Type) (f : α → β) (g : β → α), (∀ x, g (f x) = x) → ∀ x y, f x = f y → x = y",
+      "description": "Prove that any function `f : α → β` with a left inverse (retraction) `g : β → α` satisfying `∀ x, g (f x) = x` must be injective.",
+      "hints": [
+        "Introduce `x`, `y`, and `hxy : f x = f y`.",
+        "Use `rw [← h x, hxy, h y]` (or a `calc` block) to rewrite `x` to `g (f x)`, substitute `hxy`, and simplify `g (f y)` to `y`."
+      ],
+      "starterCode": "-- #53 Left Inverse Implies Injectivity (Pure Lean 4 · No Mathlib)\ntheorem left_inverse_injective (α β : Type) (f : α → β) (g : β → α)\n    (h : ∀ x, g (f x) = x) :\n    ∀ x y, f x = f y → x = y := by\n  sorry\n",
+      "solutionCode": "theorem left_inverse_injective (α β : Type) (f : α → β) (g : β → α)\n    (h : ∀ x, g (f x) = x) :\n    ∀ x y, f x = f y → x = y := by\n  intro x y hxy\n  rw [← h x, hxy, h y]\n"
+    },
+    {
+      "number": 54,
+      "slug": "right-inverse-surjective",
+      "title": "Right Inverse Implies Surjectivity",
+      "difficulty": "Easy",
+      "topic": "Functions & Relations",
+      "statement": "(α β : Type) (f : α → β) (g : β → α) (h : ∀ y, f (g y) = y) : ∀ y, ∃ x, f x = y",
+      "theoremName": "right_inverse_surjective",
+      "expectedType": "∀ (α β : Type) (f : α → β) (g : β → α), (∀ y, f (g y) = y) → ∀ y, ∃ x, f x = y",
+      "description": "Prove that any function `f : α → β` with a right inverse (section) `g : β → α` satisfying `∀ y, f (g y) = y` must be surjective.",
+      "hints": [
+        "Introduce an arbitrary target element `y : β` with `intro y`.",
+        "Provide `g y` as the existential witness together with `h y`, i.e., `exact ⟨g y, h y⟩`."
+      ],
+      "starterCode": "-- #54 Right Inverse Implies Surjectivity (Pure Lean 4 · No Mathlib)\ntheorem right_inverse_surjective (α β : Type) (f : α → β) (g : β → α)\n    (h : ∀ y, f (g y) = y) :\n    ∀ y, ∃ x, f x = y := by\n  sorry\n",
+      "solutionCode": "theorem right_inverse_surjective (α β : Type) (f : α → β) (g : β → α)\n    (h : ∀ y, f (g y) = y) :\n    ∀ y, ∃ x, f x = y := by\n  intro y\n  exact ⟨g y, h y⟩\n"
+    },
+    {
+      "number": 55,
+      "slug": "inverse-unique",
+      "title": "Uniqueness of Function Inverses",
+      "difficulty": "Medium",
+      "topic": "Functions & Relations",
+      "statement": "(α β : Type) (f : α → β) (g h : β → α) (hg : ∀ x, g (f x) = x) (hh : ∀ y, f (h y) = y) : g = h",
+      "theoremName": "inverse_unique",
+      "expectedType": "∀ (α β : Type) (f : α → β) (g h : β → α), (∀ x, g (f x) = x) → (∀ y, f (h y) = y) → g = h",
+      "description": "Prove that if `g` is a left inverse of `f` and `h` is a right inverse of `f`, then `g` and `h` are equal as functions. Use function extensionality (`funext`) to reduce function equality to pointwise equality.",
+      "hints": [
+        "Apply `funext y` to reduce the goal `g = h` to showing `g y = h y` for an arbitrary `y : β`.",
+        "Use a `calc` block: rewrite `g y` to `g (f (h y))` via `hh y`, then simplify to `h y` via `hg (h y)`."
+      ],
+      "starterCode": "-- #55 Uniqueness of Function Inverses (Pure Lean 4 · No Mathlib)\ntheorem inverse_unique (α β : Type) (f : α → β) (g h : β → α)\n    (hg : ∀ x, g (f x) = x)\n    (hh : ∀ y, f (h y) = y) :\n    g = h := by\n  sorry\n",
+      "solutionCode": "theorem inverse_unique (α β : Type) (f : α → β) (g h : β → α)\n    (hg : ∀ x, g (f x) = x)\n    (hh : ∀ y, f (h y) = y) :\n    g = h := by\n  funext y\n  calc\n    g y = g (f (h y)) := by rw [hh y]\n    _ = h y := hg (h y)\n"
+    }
+  ]
 }

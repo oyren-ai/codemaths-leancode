@@ -22,6 +22,114 @@
       ],
       "starterCode": "-- #5 Right Identity of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_add_zero (n : Nat) : n + 0 = n := by\n  sorry\n",
       "solutionCode": "theorem nat_add_zero (n : Nat) : n + 0 = n := by\n  rfl\n"
+    },
+    {
+      "number": 31,
+      "slug": "nat-mul-zero",
+      "title": "Left Multiplication by Zero",
+      "difficulty": "Easy",
+      "topic": "Natural Numbers",
+      "statement": "(n : Nat) : 0 * n = 0",
+      "theoremName": "nat_zero_mul",
+      "expectedType": "∀ (n : Nat), 0 * n = 0",
+      "description": "Prove that multiplying any natural number on the left by `0` equals `0`. Because `Nat.mul` recurses on its second argument, `n * 0 = 0` holds by `rfl`, whereas `0 * n = 0` requires induction on `n`.",
+      "hints": [
+        "Induct on `n` using `induction n with | zero => ... | succ n ih => ...`.",
+        "In the base case `zero`, `0 * 0 = 0` closes immediately by `rfl`.",
+        "In the inductive step, rewrite with `Nat.mul_succ`, `Nat.add_zero`, and `ih`."
+      ],
+      "starterCode": "-- #31 Left Multiplication by Zero (Pure Lean 4 · No Mathlib)\ntheorem nat_zero_mul (n : Nat) : 0 * n = 0 := by\n  sorry\n",
+      "solutionCode": "theorem nat_zero_mul (n : Nat) : 0 * n = 0 := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    rw [Nat.mul_succ, Nat.add_zero, ih]\n"
+    },
+    {
+      "number": 32,
+      "slug": "nat-add-right-cancel",
+      "title": "Right Cancellation of Addition",
+      "difficulty": "Easy",
+      "topic": "Natural Numbers",
+      "statement": "(a b c : Nat) (h : a + c = b + c) : a = b",
+      "theoremName": "nat_add_right_cancel",
+      "expectedType": "∀ (a b c : Nat), a + c = b + c → a = b",
+      "description": "Prove the right-cancellation law for natural number addition: if `a + c = b + c`, then `a = b`. Use induction on `c` and the injectivity of `Nat.succ`.",
+      "hints": [
+        "Induct on `c`, keeping `h : a + c = b + c` in scope.",
+        "In the `zero` case, `a + 0 = b + 0` is definitionally `a = b`, so `exact h` closes the goal.",
+        "In the `succ c ih` case, rewrite `h` with `Nat.add_succ` and strip the outer successor using `Nat.succ.inj h` before applying `ih`."
+      ],
+      "starterCode": "-- #32 Right Cancellation of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_add_right_cancel (a b c : Nat) (h : a + c = b + c) : a = b := by\n  sorry\n",
+      "solutionCode": "theorem nat_add_right_cancel (a b c : Nat) (h : a + c = b + c) : a = b := by\n  induction c with\n  | zero => exact h\n  | succ c ih =>\n    rw [Nat.add_succ, Nat.add_succ] at h\n    exact ih (Nat.succ.inj h)\n"
+    },
+    {
+      "number": 33,
+      "slug": "nat-mul-comm",
+      "title": "Commutativity of Multiplication",
+      "difficulty": "Medium",
+      "topic": "Natural Numbers",
+      "statement": "(m n : Nat) : m * n = n * m",
+      "theoremName": "nat_mul_comm_proof",
+      "expectedType": "∀ (m n : Nat), m * n = n * m",
+      "description": "Prove that multiplication of natural numbers is commutative (`m * n = n * m`) by induction on `n` and core Lean 4 multiplication lemmas.",
+      "hints": [
+        "Induct on `n` with `induction n with | zero => ... | succ n ih => ...`.",
+        "In the base case `zero`, rewrite both sides using `Nat.mul_zero` and `Nat.zero_mul`.",
+        "In the inductive step, rewrite with `Nat.mul_succ`, `Nat.succ_mul`, and the induction hypothesis `ih`."
+      ],
+      "starterCode": "-- #33 Commutativity of Multiplication (Pure Lean 4 · No Mathlib)\ntheorem nat_mul_comm_proof (m n : Nat) : m * n = n * m := by\n  sorry\n",
+      "solutionCode": "theorem nat_mul_comm_proof (m n : Nat) : m * n = n * m := by\n  induction n with\n  | zero =>\n    rw [Nat.mul_zero, Nat.zero_mul]\n  | succ n ih =>\n    rw [Nat.mul_succ, Nat.succ_mul, ih]\n"
+    },
+    {
+      "number": 34,
+      "slug": "even-add-even",
+      "title": "Sum of Two Even Numbers",
+      "difficulty": "Easy",
+      "topic": "Natural Numbers",
+      "statement": "(m n : Nat) (hm : ∃ a, m = 2 * a) (hn : ∃ b, n = 2 * b) : ∃ c, m + n = 2 * c",
+      "theoremName": "even_add_even",
+      "expectedType": "∀ (m n : Nat), (∃ a, m = 2 * a) → (∃ b, n = 2 * b) → ∃ c, m + n = 2 * c",
+      "description": "Prove that the sum of two even natural numbers is even. Unpack the existential witnesses from `hm` and `hn`, supply the combined witness `a + b`, and factor out `2` using distributivity.",
+      "hints": [
+        "Destructure `hm` and `hn` with `let ⟨a, ha⟩ := hm` and `let ⟨b, hb⟩ := hn`.",
+        "Provide the witness `a + b` using `exact ⟨a + b, ...⟩`.",
+        "Close the equality `m + n = 2 * (a + b)` with `by rw [ha, hb, Nat.mul_add]`."
+      ],
+      "starterCode": "-- #34 Sum of Two Even Numbers (Pure Lean 4 · No Mathlib)\ntheorem even_add_even (m n : Nat) (hm : ∃ a, m = 2 * a) (hn : ∃ b, n = 2 * b) :\n    ∃ c, m + n = 2 * c := by\n  sorry\n",
+      "solutionCode": "theorem even_add_even (m n : Nat) (hm : ∃ a, m = 2 * a) (hn : ∃ b, n = 2 * b) :\n    ∃ c, m + n = 2 * c := by\n  let ⟨a, ha⟩ := hm\n  let ⟨b, hb⟩ := hn\n  exact ⟨a + b, by rw [ha, hb, Nat.mul_add]⟩\n"
+    },
+    {
+      "number": 35,
+      "slug": "even-or-odd",
+      "title": "Every Natural Number Is Even or Odd",
+      "difficulty": "Medium",
+      "topic": "Natural Numbers",
+      "statement": "(n : Nat) : (∃ k, n = 2 * k) ∨ (∃ k, n = 2 * k + 1)",
+      "theoremName": "even_or_odd",
+      "expectedType": "∀ (n : Nat), (∃ k, n = 2 * k) ∨ (∃ k, n = 2 * k + 1)",
+      "description": "Prove by induction that every natural number `n` is either even (`∃ k, n = 2 * k`) or odd (`∃ k, n = 2 * k + 1`). Each successor step flips parity from even to odd or from odd to even.",
+      "hints": [
+        "Induct on `n`. For `zero`, choose the left branch with witness `0`: `exact Or.inl ⟨0, rfl⟩`.",
+        "In the inductive step, split on `ih` with `cases ih with | inl h => ... | inr h => ...`.",
+        "If `n = 2 * k`, then `n + 1 = 2 * k + 1` (`Or.inr ⟨k, ...⟩`); if `n = 2 * k + 1`, then `n + 1 = 2 * (k + 1)` (`Or.inl ⟨k + 1, ...⟩`)."
+      ],
+      "starterCode": "-- #35 Every Natural Number Is Even or Odd (Pure Lean 4 · No Mathlib)\ntheorem even_or_odd (n : Nat) : (∃ k, n = 2 * k) ∨ (∃ k, n = 2 * k + 1) := by\n  sorry\n",
+      "solutionCode": "theorem even_or_odd (n : Nat) : (∃ k, n = 2 * k) ∨ (∃ k, n = 2 * k + 1) := by\n  induction n with\n  | zero =>\n    exact Or.inl ⟨0, rfl⟩\n  | succ n ih =>\n    cases ih with\n    | inl h =>\n      let ⟨k, hk⟩ := h\n      exact Or.inr ⟨k, by rw [hk]⟩\n    | inr h =>\n      let ⟨k, hk⟩ := h\n      exact Or.inl ⟨k + 1, by rw [hk, Nat.mul_succ, Nat.add_assoc]⟩\n"
+    },
+    {
+      "number": 36,
+      "slug": "div-linear-comb",
+      "title": "Divisibility of Linear Combinations",
+      "difficulty": "Medium",
+      "topic": "Natural Numbers",
+      "statement": "(d a b x y : Nat) (ha : ∃ k, a = d * k) (hb : ∃ m, b = d * m) : ∃ q, x * a + y * b = d * q",
+      "theoremName": "div_linear_comb",
+      "expectedType": "∀ (d a b x y : Nat), (∃ k, a = d * k) → (∃ m, b = d * m) → ∃ q, x * a + y * b = d * q",
+      "description": "Prove that if `d` divides both `a` and `b`, then `d` divides any linear combination `x * a + y * b`. Unpack the witnesses for `a` and `b`, construct the quotient `q = x * k + y * m`, and factor out `d`.",
+      "hints": [
+        "Unpack the witnesses using `let ⟨k, hk⟩ := ha` and `let ⟨m, hm⟩ := hb`.",
+        "Use `refine ⟨x * k + y * m, ?_⟩` to supply the quotient witness and leave the equality goal.",
+        "Substitute `hk` and `hm`, pull `d` to the left in each product with `Nat.mul_left_comm`, and factor with `← Nat.mul_add`."
+      ],
+      "starterCode": "-- #36 Divisibility of Linear Combinations (Pure Lean 4 · No Mathlib)\ntheorem div_linear_comb (d a b x y : Nat) (ha : ∃ k, a = d * k) (hb : ∃ m, b = d * m) :\n    ∃ q, x * a + y * b = d * q := by\n  sorry\n",
+      "solutionCode": "theorem div_linear_comb (d a b x y : Nat) (ha : ∃ k, a = d * k) (hb : ∃ m, b = d * m) :\n    ∃ q, x * a + y * b = d * q := by\n  let ⟨k, hk⟩ := ha\n  let ⟨m, hm⟩ := hb\n  refine ⟨x * k + y * m, ?_⟩\n  calc\n    x * a + y * b = x * (d * k) + y * (d * m) := by rw [hk, hm]\n    _ = d * (x * k) + d * (y * m) := by rw [Nat.mul_left_comm x d k, Nat.mul_left_comm y d m]\n    _ = d * (x * k + y * m) := by rw [← Nat.mul_add]\n"
     }
   ]
 }

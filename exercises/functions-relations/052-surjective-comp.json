@@ -1,0 +1,18 @@
+{
+  "number": 52,
+  "slug": "surjective-comp",
+  "title": "Composition of Surjective Functions",
+  "difficulty": "Easy",
+  "topic": "Functions & Relations",
+  "statement": "(α β γ : Type) (f : α → β) (g : β → γ) (hf : ∀ b, ∃ a, f a = b) (hg : ∀ c, ∃ b, g b = c) : ∀ c, ∃ a, g (f a) = c",
+  "theoremName": "surjective_comp",
+  "expectedType": "∀ (α β γ : Type) (f : α → β) (g : β → γ), (∀ b, ∃ a, f a = b) → (∀ c, ∃ b, g b = c) → ∀ c, ∃ a, g (f a) = c",
+  "description": "Prove that the composition of two surjective (onto) functions is surjective. Given any target element `c : γ`, chain preimages back through `g` and `f` to construct a witness `a : α` with `g (f a) = c`.",
+  "hints": [
+    "Start with `intro c`, then obtain a preimage under `g` via `let ⟨b, hb⟩ := hg c`.",
+    "Next obtain a preimage of `b` under `f` via `let ⟨a, ha⟩ := hf b`.",
+    "Provide the witness `⟨a, ...⟩` and rewrite `f a = b` and `g b = c` using `rw [ha, hb]`."
+  ],
+  "starterCode": "-- #52 Composition of Surjective Functions (Pure Lean 4 · No Mathlib)\ntheorem surjective_comp (α β γ : Type) (f : α → β) (g : β → γ)\n    (hf : ∀ b, ∃ a, f a = b)\n    (hg : ∀ c, ∃ b, g b = c) :\n    ∀ c, ∃ a, g (f a) = c := by\n  sorry\n",
+  "solutionCode": "theorem surjective_comp (α β γ : Type) (f : α → β) (g : β → γ)\n    (hf : ∀ b, ∃ a, f a = b)\n    (hg : ∀ c, ∃ b, g b = c) :\n    ∀ c, ∃ a, g (f a) = c := by\n  intro c\n  let ⟨b, hb⟩ := hg c\n  let ⟨a, ha⟩ := hf b\n  exact ⟨a, by rw [ha, hb]⟩\n"
+}

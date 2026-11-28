@@ -1,0 +1,18 @@
+{
+  "number": 22,
+  "slug": "and-assoc",
+  "title": "Associativity of Conjunction",
+  "difficulty": "Easy",
+  "topic": "Logic",
+  "statement": "(P Q R : Prop) : (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R)",
+  "theoremName": "and_assoc_iff",
+  "expectedType": "∀ (P Q R : Prop), (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R)",
+  "description": "Prove that logical conjunction (`∧`) is associative: regrouping parentheses between `(P ∧ Q) ∧ R` and `P ∧ (Q ∧ R)` produces logically equivalent propositions.",
+  "hints": [
+    "Split the bi-implication `↔` into its forward and backward directions with `constructor`.",
+    "In each branch, destructure nested pairs directly with `intro ⟨⟨hp, hq⟩, hr⟩` or `intro ⟨hp, ⟨hq, hr⟩⟩`.",
+    "Rebuild the re-associated conjunction using anonymous constructors: `exact ⟨hp, ⟨hq, hr⟩⟩` and `exact ⟨⟨hp, hq⟩, hr⟩`."
+  ],
+  "starterCode": "-- #22 Associativity of Conjunction (Pure Lean 4 · No Mathlib)\ntheorem and_assoc_iff (P Q R : Prop) : (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R) := by\n  sorry\n",
+  "solutionCode": "theorem and_assoc_iff (P Q R : Prop) : (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R) := by\n  constructor\n  · intro ⟨⟨hp, hq⟩, hr⟩\n    exact ⟨hp, ⟨hq, hr⟩⟩\n  · intro ⟨hp, ⟨hq, hr⟩⟩\n    exact ⟨⟨hp, hq⟩, hr⟩\n"
+}

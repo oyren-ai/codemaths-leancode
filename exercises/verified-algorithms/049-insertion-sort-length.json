@@ -1,0 +1,19 @@
+{
+  "number": 49,
+  "slug": "insertion-sort-length",
+  "title": "Insertion Sort Preserves Length",
+  "difficulty": "Medium",
+  "topic": "Verified Algorithms",
+  "statement": "(xs : List Nat) : (isort xs).length = xs.length",
+  "theoremName": "isort_length",
+  "expectedType": "∀ (xs : List Nat), (isort xs).length = xs.length",
+  "extraJudgeChecks": "example : (∀ x, insertNat x [] = [x]) ∧ (∀ x y ys, insertNat x (y :: ys) = if x ≤ y then x :: y :: ys else y :: insertNat x ys) ∧ isort [] = [] ∧ (∀ x xs, isort (x :: xs) = insertNat x (isort xs)) := ⟨fun _ => rfl, fun _ _ _ => rfl, rfl, fun _ _ => rfl⟩",
+  "description": "Prove that insertion sort (`isort`) preserves the length of any list of natural numbers. Keep `insertNat` and `isort` unchanged.",
+  "hints": [
+    "First prove a helper lemma `∀ (x : Nat) (ys : List Nat), (insertNat x ys).length = ys.length + 1` by induction on `ys`.",
+    "In the `cons y ys ih` step of the helper lemma, split on `x ≤ y` with `by_cases h : x ≤ y` and simplify `insertNat` using `if_pos h` or `if_neg h`.",
+    "Finish `isort_length` by induction on `xs`, rewriting the `cons` case with `isort`, your helper lemma, and `ih`."
+  ],
+  "starterCode": "-- #49 Insertion Sort Preserves Length (Pure Lean 4 · No Mathlib)\n-- Keep `insertNat` and `isort` unchanged; prove `isort_length`.\ndef insertNat (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys\n\ndef isort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insertNat x (isort xs)\n\ntheorem isort_length (xs : List Nat) : (isort xs).length = xs.length := by\n  sorry\n",
+  "solutionCode": "def insertNat (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys\n\ndef isort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insertNat x (isort xs)\n\ntheorem isort_length (xs : List Nat) : (isort xs).length = xs.length := by\n  have insertNat_length : ∀ (x : Nat) (ys : List Nat), (insertNat x ys).length = ys.length + 1 := by\n    intro x ys\n    induction ys with\n    | nil => rfl\n    | cons y ys ih =>\n      by_cases h : x ≤ y\n      · simp only [insertNat, if_pos h, List.length_cons]\n      · simp only [insertNat, if_neg h, List.length_cons, ih]\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    rw [isort, insertNat_length, ih]\n    rfl\n"
+}

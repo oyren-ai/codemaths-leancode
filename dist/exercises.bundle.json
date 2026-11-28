@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.1.0",
   "leanVersion": "4.24.0",
   "topics": [
     {
@@ -410,6 +410,729 @@
       ],
       "starterCode": "-- #20 Cantor's Diagonal Theorem (Pure Lean 4 · No Mathlib)\ntheorem cantor_theorem {α : Type} (f : α → (α → Prop)) :\n    ¬ ∀ g : α → Prop, ∃ x : α, f x = g := by\n  sorry\n",
       "solutionCode": "theorem cantor_theorem {α : Type} (f : α → (α → Prop)) :\n    ¬ ∀ g : α → Prop, ∃ x : α, f x = g := by\n  intro hsurj\n  let ⟨x, hx⟩ := hsurj (fun y => ¬ f y y)\n  have hiff : f x x ↔ ¬ f x x := congrFun hx x ▸ Iff.rfl\n  have hnot : ¬ f x x := fun h => (hiff.mp h) h\n  exact hnot (hiff.mpr hnot)\n"
+    },
+    {
+      "number": 21,
+      "slug": "imp-trans",
+      "title": "Transitivity of Implication",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R",
+      "theoremName": "imp_trans",
+      "expectedType": "∀ (P Q R : Prop), (P → Q) → (Q → R) → P → R",
+      "description": "Chain two implications together: given proofs of `P → Q` and `Q → R`, construct a proof of `P → R`. Under the Curry–Howard correspondence, this is simply function composition.",
+      "hints": [
+        "Start with `intro hp` to assume a proof of `P` and reduce the goal to `R`.",
+        "Apply `hpq` to `hp` to get a proof of `Q`, then pass that result to `hqr`.",
+        "Finish cleanly with `exact hqr (hpq hp)`."
+      ],
+      "starterCode": "-- #21 Transitivity of Implication (Pure Lean 4 · No Mathlib)\ntheorem imp_trans (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R := by\n  sorry\n",
+      "solutionCode": "theorem imp_trans (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R := by\n  intro hp\n  exact hqr (hpq hp)\n"
+    },
+    {
+      "number": 22,
+      "slug": "and-assoc",
+      "title": "Associativity of Conjunction",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q R : Prop) : (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R)",
+      "theoremName": "and_assoc_iff",
+      "expectedType": "∀ (P Q R : Prop), (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R)",
+      "description": "Prove that logical conjunction (`∧`) is associative: regrouping parentheses between `(P ∧ Q) ∧ R` and `P ∧ (Q ∧ R)` produces logically equivalent propositions.",
+      "hints": [
+        "Split the bi-implication `↔` into its forward and backward directions with `constructor`.",
+        "In each branch, destructure nested pairs directly with `intro ⟨⟨hp, hq⟩, hr⟩` or `intro ⟨hp, ⟨hq, hr⟩⟩`.",
+        "Rebuild the re-associated conjunction using anonymous constructors: `exact ⟨hp, ⟨hq, hr⟩⟩` and `exact ⟨⟨hp, hq⟩, hr⟩`."
+      ],
+      "starterCode": "-- #22 Associativity of Conjunction (Pure Lean 4 · No Mathlib)\ntheorem and_assoc_iff (P Q R : Prop) : (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R) := by\n  sorry\n",
+      "solutionCode": "theorem and_assoc_iff (P Q R : Prop) : (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R) := by\n  constructor\n  · intro ⟨⟨hp, hq⟩, hr⟩\n    exact ⟨hp, ⟨hq, hr⟩⟩\n  · intro ⟨hp, ⟨hq, hr⟩⟩\n    exact ⟨⟨hp, hq⟩, hr⟩\n"
+    },
+    {
+      "number": 23,
+      "slug": "and-or-distrib",
+      "title": "Distributivity of And over Or",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R)",
+      "theoremName": "and_or_distrib",
+      "expectedType": "∀ (P Q R : Prop), P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R)",
+      "description": "Prove the distributive law of conjunction over disjunction: `P ∧ (Q ∨ R)` holds if and only if either `P ∧ Q` or `P ∧ R` holds.",
+      "hints": [
+        "Use `constructor` to prove the `→` and `←` directions separately.",
+        "Forward: destructure `intro ⟨hp, hqr⟩` and perform `cases hqr` to choose `Or.inl ⟨hp, hq⟩` or `Or.inr ⟨hp, hr⟩`.",
+        "Backward: introduce `h : (P ∧ Q) ∨ (P ∧ R)` and split with `cases h` to extract `hp` alongside `Or.inl hq` or `Or.inr hr`."
+      ],
+      "starterCode": "-- #23 Distributivity of And over Or (Pure Lean 4 · No Mathlib)\ntheorem and_or_distrib (P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R) := by\n  sorry\n",
+      "solutionCode": "theorem and_or_distrib (P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R) := by\n  constructor\n  · intro ⟨hp, hqr⟩\n    cases hqr with\n    | inl hq => exact Or.inl ⟨hp, hq⟩\n    | inr hr => exact Or.inr ⟨hp, hr⟩\n  · intro h\n    cases h with\n    | inl hpq => exact ⟨hpq.1, Or.inl hpq.2⟩\n    | inr hpr => exact ⟨hpr.1, Or.inr hpr.2⟩\n"
+    },
+    {
+      "number": 24,
+      "slug": "double-neg-intro",
+      "title": "Double Negation Introduction",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P : Prop) : P → ¬¬P",
+      "theoremName": "double_neg_intro",
+      "expectedType": "∀ (P : Prop), P → ¬¬P",
+      "description": "While eliminating double negation (`¬¬P → P`) requires classical logic, introducing double negation (`P → ¬¬P`) is completely constructive. Prove that if `P` holds, then `P` cannot be refuted.",
+      "hints": [
+        "Remember that `¬P` is defined as `P → False`, so `¬¬P` is `(P → False) → False`.",
+        "Use `intro hp hnp` to assume both `hp : P` and `hnp : ¬P`, leaving the goal `False`.",
+        "Apply `hnp` to `hp` with `exact hnp hp`."
+      ],
+      "starterCode": "-- #24 Double Negation Introduction (Pure Lean 4 · No Mathlib)\ntheorem double_neg_intro (P : Prop) : P → ¬¬P := by\n  sorry\n",
+      "solutionCode": "theorem double_neg_intro (P : Prop) : P → ¬¬P := by\n  intro hp hnp\n  exact hnp hp\n"
+    },
+    {
+      "number": 25,
+      "slug": "not-not-em",
+      "title": "Double Negation of Excluded Middle",
+      "difficulty": "Medium",
+      "topic": "Logic",
+      "statement": "(P : Prop) : ¬¬(P ∨ ¬P)",
+      "theoremName": "not_not_em_proof",
+      "expectedType": "∀ (P : Prop), ¬¬(P ∨ ¬P)",
+      "description": "The Law of Excluded Middle (`P ∨ ¬P`) is not provable in intuitionistic logic, yet its double negation `¬¬(P ∨ ¬P)` is! Prove that `P ∨ ¬P` can never be refuted, purely constructively without using `Classical`.",
+      "hints": [
+        "Start with `intro h` to assume `h : ¬(P ∨ ¬P)` and aim for `False`.",
+        "Since `h` refutes `P ∨ ¬P`, it also refutes `P` alone: `fun hp => h (Or.inl hp)` has type `¬P`.",
+        "Wrap that proof of `¬P` in `Or.inr` and feed it back into `h`: `exact h (Or.inr (fun hp => h (Or.inl hp)))`."
+      ],
+      "starterCode": "-- #25 Double Negation of Excluded Middle (Pure Lean 4 · No Mathlib)\ntheorem not_not_em_proof (P : Prop) : ¬¬(P ∨ ¬P) := by\n  sorry\n",
+      "solutionCode": "theorem not_not_em_proof (P : Prop) : ¬¬(P ∨ ¬P) := by\n  intro h\n  exact h (Or.inr (fun hp => h (Or.inl hp)))\n"
+    },
+    {
+      "number": 26,
+      "slug": "not-exists-iff-forall-not",
+      "title": "Negation of Existential Quantifier",
+      "difficulty": "Easy",
+      "topic": "Quantifiers",
+      "statement": "{α : Type} (P : α → Prop) : (¬∃ x, P x) ↔ ∀ x, ¬P x",
+      "theoremName": "not_exists_iff_forall_not",
+      "expectedType": "∀ {α : Type} (P : α → Prop), (¬∃ x, P x) ↔ ∀ x, ¬P x",
+      "description": "Prove the constructive quantifier duality between `¬∃` and `∀¬`: there is no element satisfying `P` if and only if every element fails to satisfy `P`.",
+      "hints": [
+        "Split the `↔` goal with `constructor`.",
+        "Forward: `intro h x hx` and feed the witness `⟨x, hx⟩` into `h : ¬∃ x, P x`.",
+        "Backward: `intro h ⟨x, hx⟩` to unpack the existential witness, then derive `False` via `exact h x hx`."
+      ],
+      "starterCode": "-- #26 Negation of Existential Quantifier (Pure Lean 4 · No Mathlib)\ntheorem not_exists_iff_forall_not {α : Type} (P : α → Prop) :\n    (¬∃ x, P x) ↔ ∀ x, ¬P x := by\n  sorry\n",
+      "solutionCode": "theorem not_exists_iff_forall_not {α : Type} (P : α → Prop) :\n    (¬∃ x, P x) ↔ ∀ x, ¬P x := by\n  constructor\n  · intro h x hx\n    exact h ⟨x, hx⟩\n  · intro h ⟨x, hx⟩\n    exact h x hx\n"
+    },
+    {
+      "number": 27,
+      "slug": "frobenius-rule",
+      "title": "Frobenius Rule",
+      "difficulty": "Medium",
+      "topic": "Quantifiers",
+      "statement": "{α : Type} (P : α → Prop) (Q : Prop) : (∃ x, P x ∧ Q) ↔ (∃ x, P x) ∧ Q",
+      "theoremName": "frobenius_rule",
+      "expectedType": "∀ {α : Type} (P : α → Prop) (Q : Prop), (∃ x, P x ∧ Q) ↔ (∃ x, P x) ∧ Q",
+      "description": "Prove the Frobenius reciprocity equivalence for existential quantifiers: when `Q` does not depend on `x`, moving `∧ Q` across `∃ x` preserves truth constructively.",
+      "hints": [
+        "Split the equivalence with `constructor`.",
+        "Forward: unpack the witness and conjunction with `intro ⟨x, hpx, hq⟩`, then construct `⟨⟨x, hpx⟩, hq⟩`.",
+        "Backward: unpack `intro ⟨⟨x, hpx⟩, hq⟩` and re-bundle `x` with both proofs using `exact ⟨x, hpx, hq⟩`."
+      ],
+      "starterCode": "-- #27 Frobenius Rule (Pure Lean 4 · No Mathlib)\ntheorem frobenius_rule {α : Type} (P : α → Prop) (Q : Prop) :\n    (∃ x, P x ∧ Q) ↔ (∃ x, P x) ∧ Q := by\n  sorry\n",
+      "solutionCode": "theorem frobenius_rule {α : Type} (P : α → Prop) (Q : Prop) :\n    (∃ x, P x ∧ Q) ↔ (∃ x, P x) ∧ Q := by\n  constructor\n  · intro ⟨x, hpx, hq⟩\n    exact ⟨⟨x, hpx⟩, hq⟩\n  · intro ⟨⟨x, hpx⟩, hq⟩\n    exact ⟨x, hpx, hq⟩\n"
+    },
+    {
+      "number": 28,
+      "slug": "barber-paradox",
+      "title": "Russell's Barber Paradox",
+      "difficulty": "Medium",
+      "topic": "Quantifiers",
+      "statement": "(α : Type) (Shaves : α → α → Prop) : ¬∃ b, ∀ x, Shaves b x ↔ ¬Shaves x x",
+      "theoremName": "barber_paradox",
+      "expectedType": "∀ (α : Type) (Shaves : α → α → Prop), ¬∃ b, ∀ x, Shaves b x ↔ ¬Shaves x x",
+      "description": "In a town where a barber shaves all and only those who do not shave themselves, who shaves the barber? Prove Bertrand Russell's Barber Paradox constructively in pure Lean 4: no such barber `b` can exist.",
+      "hints": [
+        "Assume such a barber exists with `intro ⟨b, hb⟩` and instantiate `hb` on the barber himself: `have hiff := hb b`.",
+        "From `hiff : Shaves b b ↔ ¬Shaves b b`, first prove `hnot : ¬Shaves b b := fun h => (hiff.mp h) h`.",
+        "Apply `hiff.mpr hnot` to obtain `Shaves b b`, and contradict `hnot` via `exact hnot (hiff.mpr hnot)`."
+      ],
+      "starterCode": "-- #28 Russell's Barber Paradox (Pure Lean 4 · No Mathlib)\ntheorem barber_paradox (α : Type) (Shaves : α → α → Prop) :\n    ¬∃ b, ∀ x, Shaves b x ↔ ¬Shaves x x := by\n  sorry\n",
+      "solutionCode": "theorem barber_paradox (α : Type) (Shaves : α → α → Prop) :\n    ¬∃ b, ∀ x, Shaves b x ↔ ¬Shaves x x := by\n  intro ⟨b, hb⟩\n  have hiff : Shaves b b ↔ ¬Shaves b b := hb b\n  have hnot : ¬Shaves b b := fun h => (hiff.mp h) h\n  exact hnot (hiff.mpr hnot)\n"
+    },
+    {
+      "number": 29,
+      "slug": "imp-iff-not-or",
+      "title": "Material Implication",
+      "difficulty": "Medium",
+      "topic": "Classical Logic",
+      "statement": "(P Q : Prop) : (P → Q) ↔ (¬P ∨ Q)",
+      "theoremName": "imp_iff_not_or",
+      "expectedType": "∀ (P Q : Prop), (P → Q) ↔ (¬P ∨ Q)",
+      "description": "In classical logic, the implication `P → Q` is equivalent to `¬P ∨ Q` (material implication). The backward direction is constructive, while the forward direction uses `Classical.em` from Lean 4 core.",
+      "hints": [
+        "Split the `↔` goal with `constructor`.",
+        "Forward: assume `hpq : P → Q`, then case-split on `Classical.em P`. If `hp : P` holds, return `Or.inr (hpq hp)`; if `hnp : ¬P` holds, return `Or.inl hnp`.",
+        "Backward: assume `h : ¬P ∨ Q` and `hp : P`, then split `cases h` and use `False.elim (hnp hp)` in the `inl` branch."
+      ],
+      "starterCode": "-- #29 Material Implication (Pure Lean 4 · No Mathlib)\ntheorem imp_iff_not_or (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q) := by\n  sorry\n",
+      "solutionCode": "theorem imp_iff_not_or (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q) := by\n  constructor\n  · intro hpq\n    cases Classical.em P with\n    | inl hp => exact Or.inr (hpq hp)\n    | inr hnp => exact Or.inl hnp\n  · intro h hp\n    cases h with\n    | inl hnp => exact False.elim (hnp hp)\n    | inr hq => exact hq\n"
+    },
+    {
+      "number": 30,
+      "slug": "de-morgan-and",
+      "title": "De Morgan's Law for Conjunction",
+      "difficulty": "Hard",
+      "topic": "Classical Logic",
+      "statement": "(P Q : Prop) : ¬(P ∧ Q) ↔ ¬P ∨ ¬Q",
+      "theoremName": "de_morgan_and",
+      "expectedType": "∀ (P Q : Prop), ¬(P ∧ Q) ↔ ¬P ∨ ¬Q",
+      "description": "Unlike De Morgan's law for disjunction (#11), splitting a negated conjunction `¬(P ∧ Q)` into `¬P ∨ ¬Q` is not provable constructively. Prove this classical equivalence in pure Lean 4 using `Classical.em` (or `Classical.byContradiction`).",
+      "hints": [
+        "Split `↔` with `constructor`. The backward direction `¬P ∨ ¬Q → ¬(P ∧ Q)` is straightforward by `cases`.",
+        "Forward: assume `h : ¬(P ∧ Q)` and case-split on `Classical.em P`.",
+        "If `hnp : ¬P`, return `Or.inl hnp`. If `hp : P`, prove `¬Q` as `fun hq => h ⟨hp, hq⟩` and return `Or.inr ...`."
+      ],
+      "starterCode": "-- #30 De Morgan's Law for Conjunction (Pure Lean 4 · No Mathlib)\ntheorem de_morgan_and (P Q : Prop) : ¬(P ∧ Q) ↔ ¬P ∨ ¬Q := by\n  sorry\n",
+      "solutionCode": "theorem de_morgan_and (P Q : Prop) : ¬(P ∧ Q) ↔ ¬P ∨ ¬Q := by\n  constructor\n  · intro h\n    cases Classical.em P with\n    | inl hp => exact Or.inr (fun hq => h ⟨hp, hq⟩)\n    | inr hnp => exact Or.inl hnp\n  · intro h ⟨hp, hq⟩\n    cases h with\n    | inl hnp => exact hnp hp\n    | inr hnq => exact hnq hq\n"
+    },
+    {
+      "number": 31,
+      "slug": "nat-mul-zero",
+      "title": "Left Multiplication by Zero",
+      "difficulty": "Easy",
+      "topic": "Natural Numbers",
+      "statement": "(n : Nat) : 0 * n = 0",
+      "theoremName": "nat_zero_mul",
+      "expectedType": "∀ (n : Nat), 0 * n = 0",
+      "description": "Prove that multiplying any natural number on the left by `0` equals `0`. Because `Nat.mul` recurses on its second argument, `n * 0 = 0` holds by `rfl`, whereas `0 * n = 0` requires induction on `n`.",
+      "hints": [
+        "Induct on `n` using `induction n with | zero => ... | succ n ih => ...`.",
+        "In the base case `zero`, `0 * 0 = 0` closes immediately by `rfl`.",
+        "In the inductive step, rewrite with `Nat.mul_succ`, `Nat.add_zero`, and `ih`."
+      ],
+      "starterCode": "-- #31 Left Multiplication by Zero (Pure Lean 4 · No Mathlib)\ntheorem nat_zero_mul (n : Nat) : 0 * n = 0 := by\n  sorry\n",
+      "solutionCode": "theorem nat_zero_mul (n : Nat) : 0 * n = 0 := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    rw [Nat.mul_succ, Nat.add_zero, ih]\n"
+    },
+    {
+      "number": 32,
+      "slug": "nat-add-right-cancel",
+      "title": "Right Cancellation of Addition",
+      "difficulty": "Easy",
+      "topic": "Natural Numbers",
+      "statement": "(a b c : Nat) (h : a + c = b + c) : a = b",
+      "theoremName": "nat_add_right_cancel",
+      "expectedType": "∀ (a b c : Nat), a + c = b + c → a = b",
+      "description": "Prove the right-cancellation law for natural number addition: if `a + c = b + c`, then `a = b`. Use induction on `c` and the injectivity of `Nat.succ`.",
+      "hints": [
+        "Induct on `c`, keeping `h : a + c = b + c` in scope.",
+        "In the `zero` case, `a + 0 = b + 0` is definitionally `a = b`, so `exact h` closes the goal.",
+        "In the `succ c ih` case, rewrite `h` with `Nat.add_succ` and strip the outer successor using `Nat.succ.inj h` before applying `ih`."
+      ],
+      "starterCode": "-- #32 Right Cancellation of Addition (Pure Lean 4 · No Mathlib)\ntheorem nat_add_right_cancel (a b c : Nat) (h : a + c = b + c) : a = b := by\n  sorry\n",
+      "solutionCode": "theorem nat_add_right_cancel (a b c : Nat) (h : a + c = b + c) : a = b := by\n  induction c with\n  | zero => exact h\n  | succ c ih =>\n    rw [Nat.add_succ, Nat.add_succ] at h\n    exact ih (Nat.succ.inj h)\n"
+    },
+    {
+      "number": 33,
+      "slug": "nat-mul-comm",
+      "title": "Commutativity of Multiplication",
+      "difficulty": "Medium",
+      "topic": "Natural Numbers",
+      "statement": "(m n : Nat) : m * n = n * m",
+      "theoremName": "nat_mul_comm_proof",
+      "expectedType": "∀ (m n : Nat), m * n = n * m",
+      "description": "Prove that multiplication of natural numbers is commutative (`m * n = n * m`) by induction on `n` and core Lean 4 multiplication lemmas.",
+      "hints": [
+        "Induct on `n` with `induction n with | zero => ... | succ n ih => ...`.",
+        "In the base case `zero`, rewrite both sides using `Nat.mul_zero` and `Nat.zero_mul`.",
+        "In the inductive step, rewrite with `Nat.mul_succ`, `Nat.succ_mul`, and the induction hypothesis `ih`."
+      ],
+      "starterCode": "-- #33 Commutativity of Multiplication (Pure Lean 4 · No Mathlib)\ntheorem nat_mul_comm_proof (m n : Nat) : m * n = n * m := by\n  sorry\n",
+      "solutionCode": "theorem nat_mul_comm_proof (m n : Nat) : m * n = n * m := by\n  induction n with\n  | zero =>\n    rw [Nat.mul_zero, Nat.zero_mul]\n  | succ n ih =>\n    rw [Nat.mul_succ, Nat.succ_mul, ih]\n"
+    },
+    {
+      "number": 34,
+      "slug": "even-add-even",
+      "title": "Sum of Two Even Numbers",
+      "difficulty": "Easy",
+      "topic": "Natural Numbers",
+      "statement": "(m n : Nat) (hm : ∃ a, m = 2 * a) (hn : ∃ b, n = 2 * b) : ∃ c, m + n = 2 * c",
+      "theoremName": "even_add_even",
+      "expectedType": "∀ (m n : Nat), (∃ a, m = 2 * a) → (∃ b, n = 2 * b) → ∃ c, m + n = 2 * c",
+      "description": "Prove that the sum of two even natural numbers is even. Unpack the existential witnesses from `hm` and `hn`, supply the combined witness `a + b`, and factor out `2` using distributivity.",
+      "hints": [
+        "Destructure `hm` and `hn` with `let ⟨a, ha⟩ := hm` and `let ⟨b, hb⟩ := hn`.",
+        "Provide the witness `a + b` using `exact ⟨a + b, ...⟩`.",
+        "Close the equality `m + n = 2 * (a + b)` with `by rw [ha, hb, Nat.mul_add]`."
+      ],
+      "starterCode": "-- #34 Sum of Two Even Numbers (Pure Lean 4 · No Mathlib)\ntheorem even_add_even (m n : Nat) (hm : ∃ a, m = 2 * a) (hn : ∃ b, n = 2 * b) :\n    ∃ c, m + n = 2 * c := by\n  sorry\n",
+      "solutionCode": "theorem even_add_even (m n : Nat) (hm : ∃ a, m = 2 * a) (hn : ∃ b, n = 2 * b) :\n    ∃ c, m + n = 2 * c := by\n  let ⟨a, ha⟩ := hm\n  let ⟨b, hb⟩ := hn\n  exact ⟨a + b, by rw [ha, hb, Nat.mul_add]⟩\n"
+    },
+    {
+      "number": 35,
+      "slug": "even-or-odd",
+      "title": "Every Natural Number Is Even or Odd",
+      "difficulty": "Medium",
+      "topic": "Natural Numbers",
+      "statement": "(n : Nat) : (∃ k, n = 2 * k) ∨ (∃ k, n = 2 * k + 1)",
+      "theoremName": "even_or_odd",
+      "expectedType": "∀ (n : Nat), (∃ k, n = 2 * k) ∨ (∃ k, n = 2 * k + 1)",
+      "description": "Prove by induction that every natural number `n` is either even (`∃ k, n = 2 * k`) or odd (`∃ k, n = 2 * k + 1`). Each successor step flips parity from even to odd or from odd to even.",
+      "hints": [
+        "Induct on `n`. For `zero`, choose the left branch with witness `0`: `exact Or.inl ⟨0, rfl⟩`.",
+        "In the inductive step, split on `ih` with `cases ih with | inl h => ... | inr h => ...`.",
+        "If `n = 2 * k`, then `n + 1 = 2 * k + 1` (`Or.inr ⟨k, ...⟩`); if `n = 2 * k + 1`, then `n + 1 = 2 * (k + 1)` (`Or.inl ⟨k + 1, ...⟩`)."
+      ],
+      "starterCode": "-- #35 Every Natural Number Is Even or Odd (Pure Lean 4 · No Mathlib)\ntheorem even_or_odd (n : Nat) : (∃ k, n = 2 * k) ∨ (∃ k, n = 2 * k + 1) := by\n  sorry\n",
+      "solutionCode": "theorem even_or_odd (n : Nat) : (∃ k, n = 2 * k) ∨ (∃ k, n = 2 * k + 1) := by\n  induction n with\n  | zero =>\n    exact Or.inl ⟨0, rfl⟩\n  | succ n ih =>\n    cases ih with\n    | inl h =>\n      let ⟨k, hk⟩ := h\n      exact Or.inr ⟨k, by rw [hk]⟩\n    | inr h =>\n      let ⟨k, hk⟩ := h\n      exact Or.inl ⟨k + 1, by rw [hk, Nat.mul_succ, Nat.add_assoc]⟩\n"
+    },
+    {
+      "number": 36,
+      "slug": "div-linear-comb",
+      "title": "Divisibility of Linear Combinations",
+      "difficulty": "Medium",
+      "topic": "Natural Numbers",
+      "statement": "(d a b x y : Nat) (ha : ∃ k, a = d * k) (hb : ∃ m, b = d * m) : ∃ q, x * a + y * b = d * q",
+      "theoremName": "div_linear_comb",
+      "expectedType": "∀ (d a b x y : Nat), (∃ k, a = d * k) → (∃ m, b = d * m) → ∃ q, x * a + y * b = d * q",
+      "description": "Prove that if `d` divides both `a` and `b`, then `d` divides any linear combination `x * a + y * b`. Unpack the witnesses for `a` and `b`, construct the quotient `q = x * k + y * m`, and factor out `d`.",
+      "hints": [
+        "Unpack the witnesses using `let ⟨k, hk⟩ := ha` and `let ⟨m, hm⟩ := hb`.",
+        "Use `refine ⟨x * k + y * m, ?_⟩` to supply the quotient witness and leave the equality goal.",
+        "Substitute `hk` and `hm`, pull `d` to the left in each product with `Nat.mul_left_comm`, and factor with `← Nat.mul_add`."
+      ],
+      "starterCode": "-- #36 Divisibility of Linear Combinations (Pure Lean 4 · No Mathlib)\ntheorem div_linear_comb (d a b x y : Nat) (ha : ∃ k, a = d * k) (hb : ∃ m, b = d * m) :\n    ∃ q, x * a + y * b = d * q := by\n  sorry\n",
+      "solutionCode": "theorem div_linear_comb (d a b x y : Nat) (ha : ∃ k, a = d * k) (hb : ∃ m, b = d * m) :\n    ∃ q, x * a + y * b = d * q := by\n  let ⟨k, hk⟩ := ha\n  let ⟨m, hm⟩ := hb\n  refine ⟨x * k + y * m, ?_⟩\n  calc\n    x * a + y * b = x * (d * k) + y * (d * m) := by rw [hk, hm]\n    _ = d * (x * k) + d * (y * m) := by rw [Nat.mul_left_comm x d k, Nat.mul_left_comm y d m]\n    _ = d * (x * k + y * m) := by rw [← Nat.mul_add]\n"
+    },
+    {
+      "number": 37,
+      "slug": "sum-odd-squares",
+      "title": "Sum of the First n Odd Numbers",
+      "difficulty": "Medium",
+      "topic": "Induction",
+      "statement": "(n : Nat) : sumOdd n = n * n",
+      "theoremName": "sum_odd_eq_sq",
+      "expectedType": "∀ (n : Nat), sumOdd n = n * n",
+      "extraJudgeChecks": "example : sumOdd 0 = 0 ∧ ∀ n, sumOdd (n + 1) = sumOdd n + (2 * n + 1) := ⟨rfl, fun _ => rfl⟩",
+      "description": "Prove that the sum of the first `n` odd natural numbers `1 + 3 + 5 + … + (2n - 1)` equals `n * n` using induction and core `Nat` arithmetic. Keep the definition of `sumOdd` unchanged.",
+      "hints": [
+        "Induct on `n`. The base case `zero` closes directly by `rfl`.",
+        "In the inductive step, unfold `sumOdd (n + 1)` and apply `ih` to obtain `n * n + (2 * n + 1)`.",
+        "Expand `(n + 1) * (n + 1)` with `Nat.add_mul`, `Nat.mul_add`, `Nat.one_mul`, and `Nat.mul_one`, then finish with `omega`."
+      ],
+      "starterCode": "-- #37 Sum of the First n Odd Numbers (Pure Lean 4 · No Mathlib)\n-- Keep `sumOdd` unchanged; prove `sum_odd_eq_sq`.\ndef sumOdd : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumOdd n + (2 * n + 1)\n\ntheorem sum_odd_eq_sq (n : Nat) : sumOdd n = n * n := by\n  sorry\n",
+      "solutionCode": "def sumOdd : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumOdd n + (2 * n + 1)\n\ntheorem sum_odd_eq_sq (n : Nat) : sumOdd n = n * n := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      sumOdd (n + 1) = sumOdd n + (2 * n + 1) := rfl\n      _ = n * n + (2 * n + 1) := by rw [ih]\n      _ = (n + 1) * (n + 1) := by\n        rw [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]\n        omega\n"
+    },
+    {
+      "number": 38,
+      "slug": "sum-pow-two",
+      "title": "Geometric Sum of Powers of Two",
+      "difficulty": "Medium",
+      "topic": "Induction",
+      "statement": "(n : Nat) : sumPow2 n + 1 = 2 ^ (n + 1)",
+      "theoremName": "sum_pow_two",
+      "expectedType": "∀ (n : Nat), sumPow2 n + 1 = 2 ^ (n + 1)",
+      "extraJudgeChecks": "example : sumPow2 0 = 1 ∧ ∀ n, sumPow2 (n + 1) = sumPow2 n + 2 ^ (n + 1) := ⟨rfl, fun _ => rfl⟩",
+      "description": "Prove the binary geometric series identity `(1 + 2 + 4 + … + 2^n) + 1 = 2^(n + 1)` using induction and `Nat.pow_succ`. Keep the definition of `sumPow2` unchanged.",
+      "hints": [
+        "Induct on `n`. The base case `zero` simplifies to `1 + 1 = 2 ^ 1`, which closes by `rfl`.",
+        "In the inductive step, reorder `sumPow2 n + 2 ^ (n + 1) + 1` with `Nat.add_right_comm` so you can rewrite with `ih`.",
+        "Combine `2 ^ (n + 1) + 2 ^ (n + 1)` using `← Nat.mul_two` and fold the exponent with `← Nat.pow_succ`."
+      ],
+      "starterCode": "-- #38 Geometric Sum of Powers of Two (Pure Lean 4 · No Mathlib)\n-- Keep `sumPow2` unchanged; prove `sum_pow_two`.\ndef sumPow2 : Nat → Nat\n  | 0 => 1\n  | n + 1 => sumPow2 n + 2 ^ (n + 1)\n\ntheorem sum_pow_two (n : Nat) : sumPow2 n + 1 = 2 ^ (n + 1) := by\n  sorry\n",
+      "solutionCode": "def sumPow2 : Nat → Nat\n  | 0 => 1\n  | n + 1 => sumPow2 n + 2 ^ (n + 1)\n\ntheorem sum_pow_two (n : Nat) : sumPow2 n + 1 = 2 ^ (n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      sumPow2 (n + 1) + 1 = sumPow2 n + 2 ^ (n + 1) + 1 := rfl\n      _ = (sumPow2 n + 1) + 2 ^ (n + 1) := by rw [Nat.add_right_comm]\n      _ = 2 ^ (n + 1) + 2 ^ (n + 1) := by rw [ih]\n      _ = 2 ^ (n + 1) * 2 := by rw [← Nat.mul_two]\n      _ = 2 ^ (n + 1 + 1) := by rw [← Nat.pow_succ]\n"
+    },
+    {
+      "number": 39,
+      "slug": "pow-two-gt-n",
+      "title": "Powers of Two Exceed Linear Growth",
+      "difficulty": "Medium",
+      "topic": "Induction",
+      "statement": "(n : Nat) : n < 2 ^ n",
+      "theoremName": "pow_two_gt_n",
+      "expectedType": "∀ (n : Nat), n < 2 ^ n",
+      "description": "Prove by induction that `n < 2 ^ n` for every natural number `n`. Exponential growth outpaces linear growth starting from `n = 0`.",
+      "hints": [
+        "Induct on `n`. In the base case `0 < 2 ^ 0`, `omega` or `Nat.zero_lt_one` closes the goal.",
+        "In the inductive step, rewrite `2 ^ (n + 1)` to `2 ^ n * 2` using `Nat.pow_succ`.",
+        "Since `ih : n < 2 ^ n` implies `2 ^ n ≥ n + 1` and `2 ^ n ≥ 1`, `omega` finishes `n + 1 < 2 ^ n * 2`."
+      ],
+      "starterCode": "-- #39 Powers of Two Exceed Linear Growth (Pure Lean 4 · No Mathlib)\ntheorem pow_two_gt_n (n : Nat) : n < 2 ^ n := by\n  sorry\n",
+      "solutionCode": "theorem pow_two_gt_n (n : Nat) : n < 2 ^ n := by\n  induction n with\n  | zero => exact Nat.zero_lt_one\n  | succ n ih =>\n    rw [Nat.pow_succ]\n    omega\n"
+    },
+    {
+      "number": 40,
+      "slug": "sum-squares-formula",
+      "title": "Sum of Squares Formula",
+      "difficulty": "Hard",
+      "topic": "Induction",
+      "statement": "(n : Nat) : 6 * sumSq n = n * (n + 1) * (2 * n + 1)",
+      "theoremName": "sum_squares_formula",
+      "expectedType": "∀ (n : Nat), 6 * sumSq n = n * (n + 1) * (2 * n + 1)",
+      "extraJudgeChecks": "example : sumSq 0 = 0 ∧ ∀ n, sumSq (n + 1) = sumSq n + (n + 1) * (n + 1) := ⟨rfl, fun _ => rfl⟩",
+      "description": "Prove the closed-form sum of squares identity `6 * (1² + 2² + … + n²) = n * (n + 1) * (2n + 1)` using induction and pure Lean 4 `Nat` algebra (no `ring` tactic or Mathlib required). Keep the definition of `sumSq` unchanged.",
+      "hints": [
+        "Induct on `n`. The base case `zero` closes directly by `rfl`.",
+        "In the inductive step, rewrite with `sumSq`, `Nat.mul_add`, and `ih`, then pull the common factor `(n + 1)` to the front of both summands using `Nat.mul_comm`, `Nat.mul_assoc`, and `Nat.mul_left_comm`.",
+        "Factor out `(n + 1)` with `← Nat.mul_add`, then prove the remaining quadratic identity `n * (2 * n + 1) + 6 * (n + 1) = (n + 2) * (2 * (n + 1) + 1)` by expanding products with `simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one]` and closing with `omega`."
+      ],
+      "starterCode": "-- #40 Sum of Squares Formula (Pure Lean 4 · No Mathlib)\n-- Keep `sumSq` unchanged; prove `sum_squares_formula`.\ndef sumSq : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumSq n + (n + 1) * (n + 1)\n\ntheorem sum_squares_formula (n : Nat) : 6 * sumSq n = n * (n + 1) * (2 * n + 1) := by\n  sorry\n",
+      "solutionCode": "def sumSq : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumSq n + (n + 1) * (n + 1)\n\ntheorem sum_squares_formula (n : Nat) : 6 * sumSq n = n * (n + 1) * (2 * n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      6 * sumSq (n + 1) = 6 * sumSq n + 6 * ((n + 1) * (n + 1)) := by rw [sumSq, Nat.mul_add]\n      _ = n * (n + 1) * (2 * n + 1) + 6 * ((n + 1) * (n + 1)) := by rw [ih]\n      _ = (n + 1) * (n * (2 * n + 1)) + (n + 1) * (6 * (n + 1)) := by\n        rw [Nat.mul_comm n (n + 1), Nat.mul_assoc (n + 1) n (2 * n + 1),\n            Nat.mul_left_comm 6 (n + 1) (n + 1)]\n      _ = (n + 1) * (n * (2 * n + 1) + 6 * (n + 1)) := by rw [← Nat.mul_add]\n      _ = (n + 1) * ((n + 2) * (2 * (n + 1) + 1)) := by\n        congr 1\n        simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one]\n        omega\n      _ = (n + 1) * (n + 1 + 1) * (2 * (n + 1) + 1) := by rw [← Nat.mul_assoc]\n"
+    },
+    {
+      "number": 41,
+      "slug": "list-map-length",
+      "title": "Map Preserves List Length",
+      "difficulty": "Easy",
+      "topic": "Lists",
+      "statement": "{α β : Type} (f : α → β) (xs : List α) : (xs.map f).length = xs.length",
+      "theoremName": "list_map_length",
+      "expectedType": "∀ {α β : Type} (f : α → β) (xs : List α), (xs.map f).length = xs.length",
+      "description": "Prove that mapping any function `f : α → β` over a list `xs` preserves its length.",
+      "hints": [
+        "Perform structural induction on `xs`. The `nil` case closes by `rfl`.",
+        "In the `cons x xs ih` case, rewrite with `List.map_cons`, `List.length_cons`, and the induction hypothesis `ih`."
+      ],
+      "starterCode": "-- #41 Map Preserves List Length (Pure Lean 4 · No Mathlib)\ntheorem list_map_length {α β : Type} (f : α → β) (xs : List α) :\n    (xs.map f).length = xs.length := by\n  sorry\n",
+      "solutionCode": "theorem list_map_length {α β : Type} (f : α → β) (xs : List α) :\n    (xs.map f).length = xs.length := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    rw [List.map_cons, List.length_cons, List.length_cons, ih]\n"
+    },
+    {
+      "number": 42,
+      "slug": "list-map-comp",
+      "title": "Map Respects Function Composition",
+      "difficulty": "Easy",
+      "topic": "Lists",
+      "statement": "{α β γ : Type} (f : β → γ) (g : α → β) (xs : List α) : (xs.map g).map f = xs.map (fun x => f (g x))",
+      "theoremName": "list_map_comp",
+      "expectedType": "∀ {α β γ : Type} (f : β → γ) (g : α → β) (xs : List α), (xs.map g).map f = xs.map (fun x => f (g x))",
+      "description": "Prove the functor composition law for `List.map`: mapping `g` and then mapping `f` produces the same list as mapping the composite function `fun x => f (g x)` in one pass.",
+      "hints": [
+        "Perform structural induction on `xs`. The `nil` case closes directly by `rfl`.",
+        "In the `cons x xs ih` branch, expand `List.map` on both sides with `List.map_cons` and rewrite using `ih`."
+      ],
+      "starterCode": "-- #42 Map Respects Function Composition (Pure Lean 4 · No Mathlib)\ntheorem list_map_comp {α β γ : Type} (f : β → γ) (g : α → β) (xs : List α) :\n    (xs.map g).map f = xs.map (fun x => f (g x)) := by\n  sorry\n",
+      "solutionCode": "theorem list_map_comp {α β γ : Type} (f : β → γ) (g : α → β) (xs : List α) :\n    (xs.map g).map f = xs.map (fun x => f (g x)) := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [List.map_cons, ih]\n"
+    },
+    {
+      "number": 43,
+      "slug": "list-reverse-length",
+      "title": "Reverse Preserves List Length",
+      "difficulty": "Easy",
+      "topic": "Lists",
+      "statement": "{α : Type} (xs : List α) : xs.reverse.length = xs.length",
+      "theoremName": "list_reverse_length",
+      "expectedType": "∀ {α : Type} (xs : List α), xs.reverse.length = xs.length",
+      "description": "Prove that reversing any list leaves its length unchanged.",
+      "hints": [
+        "Induct on `xs`. The `nil` case holds by `rfl`.",
+        "In the `cons x xs ih` branch, rewrite `(x :: xs).reverse` using `List.reverse_cons`, then apply `List.length_append` and `ih`."
+      ],
+      "starterCode": "-- #43 Reverse Preserves List Length (Pure Lean 4 · No Mathlib)\ntheorem list_reverse_length {α : Type} (xs : List α) : xs.reverse.length = xs.length := by\n  sorry\n",
+      "solutionCode": "theorem list_reverse_length {α : Type} (xs : List α) : xs.reverse.length = xs.length := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    rw [List.reverse_cons, List.length_append, ih]\n    rfl\n"
+    },
+    {
+      "number": 44,
+      "slug": "list-reverse-append",
+      "title": "Reverse of Appended Lists",
+      "difficulty": "Medium",
+      "topic": "Lists",
+      "statement": "{α : Type} (xs ys : List α) : (xs ++ ys).reverse = ys.reverse ++ xs.reverse",
+      "theoremName": "list_reverse_append",
+      "expectedType": "∀ {α : Type} (xs ys : List α), (xs ++ ys).reverse = ys.reverse ++ xs.reverse",
+      "description": "Prove that `List.reverse` is an anti-homomorphism for list concatenation `++`: reversing `xs ++ ys` reverses both lists and swaps their order.",
+      "hints": [
+        "Perform structural induction on `xs` (keeping `ys` fixed). In the `nil` case, simplify with `List.nil_append`, `List.reverse_nil`, and `List.append_nil`.",
+        "In the `cons x xs ih` case, rewrite with `List.cons_append`, `List.reverse_cons`, and `ih`.",
+        "Reassociate the resulting appends with `List.append_assoc`."
+      ],
+      "starterCode": "-- #44 Reverse of Appended Lists (Pure Lean 4 · No Mathlib)\ntheorem list_reverse_append {α : Type} (xs ys : List α) :\n    (xs ++ ys).reverse = ys.reverse ++ xs.reverse := by\n  sorry\n",
+      "solutionCode": "theorem list_reverse_append {α : Type} (xs ys : List α) :\n    (xs ++ ys).reverse = ys.reverse ++ xs.reverse := by\n  induction xs with\n  | nil =>\n    simp only [List.nil_append, List.reverse_nil, List.append_nil]\n  | cons x xs ih =>\n    rw [List.cons_append, List.reverse_cons, ih, List.reverse_cons, List.append_assoc]\n"
+    },
+    {
+      "number": 45,
+      "slug": "list-filter-length-le",
+      "title": "Filter Cannot Increase Length",
+      "difficulty": "Easy",
+      "topic": "Lists",
+      "statement": "{α : Type} (p : α → Bool) (xs : List α) : (xs.filter p).length ≤ xs.length",
+      "theoremName": "list_filter_length_le",
+      "expectedType": "∀ {α : Type} (p : α → Bool) (xs : List α), (xs.filter p).length ≤ xs.length",
+      "description": "Prove that filtering a list with any boolean predicate `p : α → Bool` yields a list no longer than the original.",
+      "hints": [
+        "Induct on `xs`. The `nil` case reduces to `0 ≤ 0` and closes with `Nat.le_refl 0`.",
+        "In the `cons x xs ih` branch, split on `p x` using `cases h : p x` and unfold `List.filter`.",
+        "Use `Nat.le_succ_of_le ih` when `p x = false` and `Nat.succ_le_succ ih` when `p x = true`."
+      ],
+      "starterCode": "-- #45 Filter Cannot Increase Length (Pure Lean 4 · No Mathlib)\ntheorem list_filter_length_le {α : Type} (p : α → Bool) (xs : List α) :\n    (xs.filter p).length ≤ xs.length := by\n  sorry\n",
+      "solutionCode": "theorem list_filter_length_le {α : Type} (p : α → Bool) (xs : List α) :\n    (xs.filter p).length ≤ xs.length := by\n  induction xs with\n  | nil => exact Nat.le_refl 0\n  | cons x xs ih =>\n    cases h : p x with\n    | false =>\n      simp only [List.filter, h, List.length_cons]\n      exact Nat.le_succ_of_le ih\n    | true =>\n      simp only [List.filter, h, List.length_cons]\n      exact Nat.succ_le_succ ih\n"
+    },
+    {
+      "number": 46,
+      "slug": "list-filter-idem",
+      "title": "Filter is Idempotent",
+      "difficulty": "Medium",
+      "topic": "Lists",
+      "statement": "{α : Type} (p : α → Bool) (xs : List α) : (xs.filter p).filter p = xs.filter p",
+      "theoremName": "list_filter_idem",
+      "expectedType": "∀ {α : Type} (p : α → Bool) (xs : List α), (xs.filter p).filter p = xs.filter p",
+      "description": "Prove that filtering a list twice with the same boolean predicate `p : α → Bool` produces the exact same result as filtering it once.",
+      "hints": [
+        "Induct on `xs`. The `nil` case holds by `rfl`.",
+        "In the `cons x xs ih` branch, perform case analysis with `cases h : p x` so you retain the equation `h` for `p x`.",
+        "Unfold `List.filter` using `h` (twice in the `true` branch, since `x` survives the first filter) and finish with `ih`."
+      ],
+      "starterCode": "-- #46 Filter is Idempotent (Pure Lean 4 · No Mathlib)\ntheorem list_filter_idem {α : Type} (p : α → Bool) (xs : List α) :\n    (xs.filter p).filter p = xs.filter p := by\n  sorry\n",
+      "solutionCode": "theorem list_filter_idem {α : Type} (p : α → Bool) (xs : List α) :\n    (xs.filter p).filter p = xs.filter p := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    cases h : p x with\n    | false =>\n      simp only [List.filter, h, ih]\n    | true =>\n      simp only [List.filter, h, ih]\n"
+    },
+    {
+      "number": 47,
+      "slug": "tail-rec-sum",
+      "title": "Tail-Recursive List Sum Equivalence",
+      "difficulty": "Medium",
+      "topic": "Verified Algorithms",
+      "statement": "(xs : List Nat) : fastSum xs = listSum xs",
+      "theoremName": "fast_sum_eq",
+      "expectedType": "∀ (xs : List Nat), fastSum xs = listSum xs",
+      "extraJudgeChecks": "example : listSum [] = 0 ∧ (∀ x xs, listSum (x :: xs) = x + listSum xs) ∧ (∀ acc, sumAcc acc [] = acc) ∧ (∀ acc x xs, sumAcc acc (x :: xs) = sumAcc (acc + x) xs) ∧ (∀ xs, fastSum xs = sumAcc 0 xs) := ⟨rfl, fun _ _ => rfl, fun _ => rfl, fun _ _ _ => rfl, fun _ => rfl⟩",
+      "description": "Prove that the tail-recursive accumulator implementation `fastSum` computes the exact same result as the straightforward recursive `listSum` for every list of natural numbers. Keep `listSum`, `sumAcc`, and `fastSum` unchanged.",
+      "hints": [
+        "Direct induction on `xs` gets stuck because the initial accumulator `0` changes to `0 + x` in the recursive call.",
+        "Generalize the accumulator: first prove `∀ (ys : List Nat) (acc : Nat), sumAcc acc ys = acc + listSum ys` by induction on `ys` (keeping `acc` universally quantified).",
+        "In the `cons y ys ih` step, rewrite with `sumAcc`, `listSum`, `ih (acc + y)`, and `Nat.add_assoc`, then specialize `acc := 0` and apply `Nat.zero_add`."
+      ],
+      "starterCode": "-- #47 Tail-Recursive List Sum Equivalence (Pure Lean 4 · No Mathlib)\n-- Keep `listSum`, `sumAcc`, and `fastSum` unchanged; prove `fast_sum_eq`.\ndef listSum : List Nat → Nat\n  | [] => 0\n  | x :: xs => x + listSum xs\n\ndef sumAcc (acc : Nat) : List Nat → Nat\n  | [] => acc\n  | x :: xs => sumAcc (acc + x) xs\n\ndef fastSum (xs : List Nat) : Nat :=\n  sumAcc 0 xs\n\ntheorem fast_sum_eq (xs : List Nat) : fastSum xs = listSum xs := by\n  sorry\n",
+      "solutionCode": "def listSum : List Nat → Nat\n  | [] => 0\n  | x :: xs => x + listSum xs\n\ndef sumAcc (acc : Nat) : List Nat → Nat\n  | [] => acc\n  | x :: xs => sumAcc (acc + x) xs\n\ndef fastSum (xs : List Nat) : Nat :=\n  sumAcc 0 xs\n\ntheorem fast_sum_eq (xs : List Nat) : fastSum xs = listSum xs := by\n  have h : ∀ (ys : List Nat) (acc : Nat), sumAcc acc ys = acc + listSum ys := by\n    intro ys\n    induction ys with\n    | nil =>\n      intro acc\n      rfl\n    | cons y ys ih =>\n      intro acc\n      rw [sumAcc, listSum, ih (acc + y), Nat.add_assoc]\n  rw [fastSum, h xs 0, Nat.zero_add]\n"
+    },
+    {
+      "number": 48,
+      "slug": "tail-rec-reverse",
+      "title": "Tail-Recursive Reverse Equivalence",
+      "difficulty": "Medium",
+      "topic": "Verified Algorithms",
+      "statement": "{α : Type} (xs : List α) : fastRev xs = xs.reverse",
+      "theoremName": "fast_rev_eq",
+      "expectedType": "∀ {α : Type} (xs : List α), fastRev xs = xs.reverse",
+      "extraJudgeChecks": "example : (∀ {α : Type} (acc : List α), revAcc [] acc = acc) ∧ (∀ {α : Type} (x : α) (xs acc : List α), revAcc (x :: xs) acc = revAcc xs (x :: acc)) ∧ (∀ {α : Type} (xs : List α), fastRev xs = revAcc xs []) := ⟨fun _ => rfl, fun _ _ _ => rfl, fun _ => rfl⟩",
+      "description": "Prove that the linear-time tail-recursive reversal `fastRev` agrees with `List.reverse` on every list. Keep `revAcc` and `fastRev` unchanged.",
+      "hints": [
+        "Generalize the accumulator before inducting: prove `∀ (ys acc : List α), revAcc ys acc = ys.reverse ++ acc` by induction on `ys`.",
+        "In the `cons y ys ih` step, rewrite with `revAcc`, `ih (y :: acc)`, `List.reverse_cons`, and `List.append_assoc`.",
+        "Specialize the helper lemma to `acc := []` and simplify `xs.reverse ++ []` with `List.append_nil`."
+      ],
+      "starterCode": "-- #48 Tail-Recursive Reverse Equivalence (Pure Lean 4 · No Mathlib)\n-- Keep `revAcc` and `fastRev` unchanged; prove `fast_rev_eq`.\ndef revAcc {α : Type} : List α → List α → List α\n  | [], acc => acc\n  | x :: xs, acc => revAcc xs (x :: acc)\n\ndef fastRev {α : Type} (xs : List α) : List α :=\n  revAcc xs []\n\ntheorem fast_rev_eq {α : Type} (xs : List α) : fastRev xs = xs.reverse := by\n  sorry\n",
+      "solutionCode": "def revAcc {α : Type} : List α → List α → List α\n  | [], acc => acc\n  | x :: xs, acc => revAcc xs (x :: acc)\n\ndef fastRev {α : Type} (xs : List α) : List α :=\n  revAcc xs []\n\ntheorem fast_rev_eq {α : Type} (xs : List α) : fastRev xs = xs.reverse := by\n  have h : ∀ (ys acc : List α), revAcc ys acc = ys.reverse ++ acc := by\n    intro ys\n    induction ys with\n    | nil =>\n      intro acc\n      rfl\n    | cons y ys ih =>\n      intro acc\n      rw [revAcc, ih (y :: acc), List.reverse_cons, List.append_assoc]\n      rfl\n  rw [fastRev, h xs [], List.append_nil]\n"
+    },
+    {
+      "number": 49,
+      "slug": "insertion-sort-length",
+      "title": "Insertion Sort Preserves Length",
+      "difficulty": "Medium",
+      "topic": "Verified Algorithms",
+      "statement": "(xs : List Nat) : (isort xs).length = xs.length",
+      "theoremName": "isort_length",
+      "expectedType": "∀ (xs : List Nat), (isort xs).length = xs.length",
+      "extraJudgeChecks": "example : (∀ x, insertNat x [] = [x]) ∧ (∀ x y ys, insertNat x (y :: ys) = if x ≤ y then x :: y :: ys else y :: insertNat x ys) ∧ isort [] = [] ∧ (∀ x xs, isort (x :: xs) = insertNat x (isort xs)) := ⟨fun _ => rfl, fun _ _ _ => rfl, rfl, fun _ _ => rfl⟩",
+      "description": "Prove that insertion sort (`isort`) preserves the length of any list of natural numbers. Keep `insertNat` and `isort` unchanged.",
+      "hints": [
+        "First prove a helper lemma `∀ (x : Nat) (ys : List Nat), (insertNat x ys).length = ys.length + 1` by induction on `ys`.",
+        "In the `cons y ys ih` step of the helper lemma, split on `x ≤ y` with `by_cases h : x ≤ y` and simplify `insertNat` using `if_pos h` or `if_neg h`.",
+        "Finish `isort_length` by induction on `xs`, rewriting the `cons` case with `isort`, your helper lemma, and `ih`."
+      ],
+      "starterCode": "-- #49 Insertion Sort Preserves Length (Pure Lean 4 · No Mathlib)\n-- Keep `insertNat` and `isort` unchanged; prove `isort_length`.\ndef insertNat (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys\n\ndef isort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insertNat x (isort xs)\n\ntheorem isort_length (xs : List Nat) : (isort xs).length = xs.length := by\n  sorry\n",
+      "solutionCode": "def insertNat (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys\n\ndef isort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insertNat x (isort xs)\n\ntheorem isort_length (xs : List Nat) : (isort xs).length = xs.length := by\n  have insertNat_length : ∀ (x : Nat) (ys : List Nat), (insertNat x ys).length = ys.length + 1 := by\n    intro x ys\n    induction ys with\n    | nil => rfl\n    | cons y ys ih =>\n      by_cases h : x ≤ y\n      · simp only [insertNat, if_pos h, List.length_cons]\n      · simp only [insertNat, if_neg h, List.length_cons, ih]\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    rw [isort, insertNat_length, ih]\n    rfl\n"
+    },
+    {
+      "number": 50,
+      "slug": "insertion-sort-sorted",
+      "title": "Insertion Sort Produces a Sorted List",
+      "difficulty": "Hard",
+      "topic": "Verified Algorithms",
+      "statement": "(xs : List Nat) : Sorted (isort xs)",
+      "theoremName": "isort_sorted",
+      "expectedType": "∀ (xs : List Nat), Sorted (isort xs)",
+      "extraJudgeChecks": "example : (∀ x, insertNat x [] = [x]) ∧ (∀ x y ys, insertNat x (y :: ys) = if x ≤ y then x :: y :: ys else y :: insertNat x ys) ∧ isort [] = [] ∧ (∀ x xs, isort (x :: xs) = insertNat x (isort xs)) ∧ Sorted [] = True ∧ (∀ x, Sorted [x] = True) ∧ (∀ x y ys, Sorted (x :: y :: ys) = (x ≤ y ∧ Sorted (y :: ys))) := ⟨fun _ => rfl, fun _ _ _ => rfl, rfl, fun _ _ => rfl, rfl, fun _ => rfl, fun _ _ _ => rfl⟩",
+      "description": "Verify the core correctness invariant of insertion sort: for every list of natural numbers `xs`, `isort xs` satisfies the adjacent-order predicate `Sorted`. Keep `insertNat`, `isort`, and `Sorted` unchanged.",
+      "hints": [
+        "Prove a preservation lemma `∀ (x : Nat) (ys : List Nat), Sorted ys → Sorted (insertNat x ys)` by induction on `ys`.",
+        "In the `cons y ys ih` branch, split on `hxy : x ≤ y`. When `x ≤ y`, `⟨hxy, h⟩` closes the goal immediately; when `¬ x ≤ y`, use `Nat.le_of_not_le hxy` to get `y ≤ x` and do `cases ys`.",
+        "When `ys = z :: zs`, apply `ih h.2` to obtain `Sorted (insertNat x (z :: zs))`, then split on `x ≤ z` to check the head inequality (`y ≤ x` or `y ≤ z` from `h.1`) and finish `isort_sorted` by induction on `xs`."
+      ],
+      "starterCode": "-- #50 Insertion Sort Produces a Sorted List (Pure Lean 4 · No Mathlib)\n-- Keep `insertNat`, `isort`, and `Sorted` unchanged; prove `isort_sorted`.\ndef insertNat (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys\n\ndef isort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insertNat x (isort xs)\n\ndef Sorted : List Nat → Prop\n  | [] => True\n  | [_] => True\n  | x :: y :: ys => x ≤ y ∧ Sorted (y :: ys)\n\ntheorem isort_sorted (xs : List Nat) : Sorted (isort xs) := by\n  sorry\n",
+      "solutionCode": "def insertNat (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys\n\ndef isort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insertNat x (isort xs)\n\ndef Sorted : List Nat → Prop\n  | [] => True\n  | [_] => True\n  | x :: y :: ys => x ≤ y ∧ Sorted (y :: ys)\n\ntheorem isort_sorted (xs : List Nat) : Sorted (isort xs) := by\n  have insertNat_sorted : ∀ (x : Nat) (ys : List Nat), Sorted ys → Sorted (insertNat x ys) := by\n    intro x ys\n    induction ys with\n    | nil =>\n      intro _\n      trivial\n    | cons y ys ih =>\n      intro h\n      by_cases hxy : x ≤ y\n      · simp only [insertNat, if_pos hxy]\n        exact ⟨hxy, h⟩\n      · simp only [insertNat, if_neg hxy]\n        have hyx : y ≤ x := Nat.le_of_not_le hxy\n        cases ys with\n        | nil =>\n          exact ⟨hyx, trivial⟩\n        | cons z zs =>\n          have ih' : Sorted (insertNat x (z :: zs)) := ih h.2\n          by_cases hxz : x ≤ z\n          · simp only [insertNat, if_pos hxz] at ih' ⊢\n            exact ⟨hyx, ih'⟩\n          · simp only [insertNat, if_neg hxz] at ih' ⊢\n            exact ⟨h.1, ih'⟩\n  induction xs with\n  | nil => trivial\n  | cons x xs ih => exact insertNat_sorted x (isort xs) ih\n"
+    },
+    {
+      "number": 51,
+      "slug": "injective-comp",
+      "title": "Composition of Injective Functions",
+      "difficulty": "Easy",
+      "topic": "Functions & Relations",
+      "statement": "(α β γ : Type) (f : α → β) (g : β → γ) (hf : ∀ x y, f x = f y → x = y) (hg : ∀ x y, g x = g y → x = y) : ∀ x y, g (f x) = g (f y) → x = y",
+      "theoremName": "injective_comp",
+      "expectedType": "∀ (α β γ : Type) (f : α → β) (g : β → γ), (∀ x y, f x = f y → x = y) → (∀ x y, g x = g y → x = y) → ∀ x y, g (f x) = g (f y) → x = y",
+      "description": "Prove that the composition of two injective (one-to-one) functions is injective. Given `f : α → β` and `g : β → γ` that each map distinct inputs to distinct outputs, show that `g ∘ f` preserves injectivity.",
+      "hints": [
+        "Introduce `x`, `y`, and the equality hypothesis `h : g (f x) = g (f y)` using `intro x y h`.",
+        "Apply `hg` to `h` to deduce `f x = f y`, then apply `hf` to conclude `x = y`."
+      ],
+      "starterCode": "-- #51 Composition of Injective Functions (Pure Lean 4 · No Mathlib)\ntheorem injective_comp (α β γ : Type) (f : α → β) (g : β → γ)\n    (hf : ∀ x y, f x = f y → x = y)\n    (hg : ∀ x y, g x = g y → x = y) :\n    ∀ x y, g (f x) = g (f y) → x = y := by\n  sorry\n",
+      "solutionCode": "theorem injective_comp (α β γ : Type) (f : α → β) (g : β → γ)\n    (hf : ∀ x y, f x = f y → x = y)\n    (hg : ∀ x y, g x = g y → x = y) :\n    ∀ x y, g (f x) = g (f y) → x = y := by\n  intro x y h\n  exact hf x y (hg (f x) (f y) h)\n"
+    },
+    {
+      "number": 52,
+      "slug": "surjective-comp",
+      "title": "Composition of Surjective Functions",
+      "difficulty": "Easy",
+      "topic": "Functions & Relations",
+      "statement": "(α β γ : Type) (f : α → β) (g : β → γ) (hf : ∀ b, ∃ a, f a = b) (hg : ∀ c, ∃ b, g b = c) : ∀ c, ∃ a, g (f a) = c",
+      "theoremName": "surjective_comp",
+      "expectedType": "∀ (α β γ : Type) (f : α → β) (g : β → γ), (∀ b, ∃ a, f a = b) → (∀ c, ∃ b, g b = c) → ∀ c, ∃ a, g (f a) = c",
+      "description": "Prove that the composition of two surjective (onto) functions is surjective. Given any target element `c : γ`, chain preimages back through `g` and `f` to construct a witness `a : α` with `g (f a) = c`.",
+      "hints": [
+        "Start with `intro c`, then obtain a preimage under `g` via `let ⟨b, hb⟩ := hg c`.",
+        "Next obtain a preimage of `b` under `f` via `let ⟨a, ha⟩ := hf b`.",
+        "Provide the witness `⟨a, ...⟩` and rewrite `f a = b` and `g b = c` using `rw [ha, hb]`."
+      ],
+      "starterCode": "-- #52 Composition of Surjective Functions (Pure Lean 4 · No Mathlib)\ntheorem surjective_comp (α β γ : Type) (f : α → β) (g : β → γ)\n    (hf : ∀ b, ∃ a, f a = b)\n    (hg : ∀ c, ∃ b, g b = c) :\n    ∀ c, ∃ a, g (f a) = c := by\n  sorry\n",
+      "solutionCode": "theorem surjective_comp (α β γ : Type) (f : α → β) (g : β → γ)\n    (hf : ∀ b, ∃ a, f a = b)\n    (hg : ∀ c, ∃ b, g b = c) :\n    ∀ c, ∃ a, g (f a) = c := by\n  intro c\n  let ⟨b, hb⟩ := hg c\n  let ⟨a, ha⟩ := hf b\n  exact ⟨a, by rw [ha, hb]⟩\n"
+    },
+    {
+      "number": 53,
+      "slug": "left-inverse-injective",
+      "title": "Left Inverse Implies Injectivity",
+      "difficulty": "Easy",
+      "topic": "Functions & Relations",
+      "statement": "(α β : Type) (f : α → β) (g : β → α) (h : ∀ x, g (f x) = x) : ∀ x y, f x = f y → x = y",
+      "theoremName": "left_inverse_injective",
+      "expectedType": "∀ (α β : Type) (f : α → β) (g : β → α), (∀ x, g (f x) = x) → ∀ x y, f x = f y → x = y",
+      "description": "Prove that any function `f : α → β` with a left inverse (retraction) `g : β → α` satisfying `∀ x, g (f x) = x` must be injective.",
+      "hints": [
+        "Introduce `x`, `y`, and `hxy : f x = f y`.",
+        "Use `rw [← h x, hxy, h y]` (or a `calc` block) to rewrite `x` to `g (f x)`, substitute `hxy`, and simplify `g (f y)` to `y`."
+      ],
+      "starterCode": "-- #53 Left Inverse Implies Injectivity (Pure Lean 4 · No Mathlib)\ntheorem left_inverse_injective (α β : Type) (f : α → β) (g : β → α)\n    (h : ∀ x, g (f x) = x) :\n    ∀ x y, f x = f y → x = y := by\n  sorry\n",
+      "solutionCode": "theorem left_inverse_injective (α β : Type) (f : α → β) (g : β → α)\n    (h : ∀ x, g (f x) = x) :\n    ∀ x y, f x = f y → x = y := by\n  intro x y hxy\n  rw [← h x, hxy, h y]\n"
+    },
+    {
+      "number": 54,
+      "slug": "right-inverse-surjective",
+      "title": "Right Inverse Implies Surjectivity",
+      "difficulty": "Easy",
+      "topic": "Functions & Relations",
+      "statement": "(α β : Type) (f : α → β) (g : β → α) (h : ∀ y, f (g y) = y) : ∀ y, ∃ x, f x = y",
+      "theoremName": "right_inverse_surjective",
+      "expectedType": "∀ (α β : Type) (f : α → β) (g : β → α), (∀ y, f (g y) = y) → ∀ y, ∃ x, f x = y",
+      "description": "Prove that any function `f : α → β` with a right inverse (section) `g : β → α` satisfying `∀ y, f (g y) = y` must be surjective.",
+      "hints": [
+        "Introduce an arbitrary target element `y : β` with `intro y`.",
+        "Provide `g y` as the existential witness together with `h y`, i.e., `exact ⟨g y, h y⟩`."
+      ],
+      "starterCode": "-- #54 Right Inverse Implies Surjectivity (Pure Lean 4 · No Mathlib)\ntheorem right_inverse_surjective (α β : Type) (f : α → β) (g : β → α)\n    (h : ∀ y, f (g y) = y) :\n    ∀ y, ∃ x, f x = y := by\n  sorry\n",
+      "solutionCode": "theorem right_inverse_surjective (α β : Type) (f : α → β) (g : β → α)\n    (h : ∀ y, f (g y) = y) :\n    ∀ y, ∃ x, f x = y := by\n  intro y\n  exact ⟨g y, h y⟩\n"
+    },
+    {
+      "number": 55,
+      "slug": "inverse-unique",
+      "title": "Uniqueness of Function Inverses",
+      "difficulty": "Medium",
+      "topic": "Functions & Relations",
+      "statement": "(α β : Type) (f : α → β) (g h : β → α) (hg : ∀ x, g (f x) = x) (hh : ∀ y, f (h y) = y) : g = h",
+      "theoremName": "inverse_unique",
+      "expectedType": "∀ (α β : Type) (f : α → β) (g h : β → α), (∀ x, g (f x) = x) → (∀ y, f (h y) = y) → g = h",
+      "description": "Prove that if `g` is a left inverse of `f` and `h` is a right inverse of `f`, then `g` and `h` are equal as functions. Use function extensionality (`funext`) to reduce function equality to pointwise equality.",
+      "hints": [
+        "Apply `funext y` to reduce the goal `g = h` to showing `g y = h y` for an arbitrary `y : β`.",
+        "Use a `calc` block: rewrite `g y` to `g (f (h y))` via `hh y`, then simplify to `h y` via `hg (h y)`."
+      ],
+      "starterCode": "-- #55 Uniqueness of Function Inverses (Pure Lean 4 · No Mathlib)\ntheorem inverse_unique (α β : Type) (f : α → β) (g h : β → α)\n    (hg : ∀ x, g (f x) = x)\n    (hh : ∀ y, f (h y) = y) :\n    g = h := by\n  sorry\n",
+      "solutionCode": "theorem inverse_unique (α β : Type) (f : α → β) (g h : β → α)\n    (hg : ∀ x, g (f x) = x)\n    (hh : ∀ y, f (h y) = y) :\n    g = h := by\n  funext y\n  calc\n    g y = g (f (h y)) := by rw [hh y]\n    _ = h y := hg (h y)\n"
+    },
+    {
+      "number": 56,
+      "slug": "tree-mirror-involutive",
+      "title": "Mirroring a Binary Tree is an Involution",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
+      "statement": "{α : Type} (t : BinTree α) : mirror (mirror t) = t",
+      "theoremName": "mirror_mirror",
+      "expectedType": "∀ {α : Type} (t : BinTree α), mirror (mirror t) = t",
+      "extraJudgeChecks": "example : (∀ {α : Type}, mirror (BinTree.leaf : BinTree α) = BinTree.leaf) ∧ (∀ {α : Type} (v : α) (l r : BinTree α), mirror (BinTree.node v l r) = BinTree.node v (mirror r) (mirror l)) := ⟨rfl, fun _ _ _ => rfl⟩\nexample : ∀ {α : Type} (v : α) (l r : BinTree α), BinTree.leaf ≠ BinTree.node v l r := fun _ _ _ h => by cases h\nexample : ∀ {α : Type} (v₁ v₂ : α) (l₁ l₂ r₁ r₂ : BinTree α), BinTree.node v₁ l₁ r₁ = BinTree.node v₂ l₂ r₂ → v₁ = v₂ ∧ l₁ = l₂ ∧ r₁ = r₂ := fun _ _ _ _ _ _ h => by cases h; exact ⟨rfl, rfl, rfl⟩",
+      "description": "Prove that mirroring a binary tree twice returns the original tree unchanged. Keep the `BinTree` inductive type and `mirror` definition unchanged, and prove `mirror_mirror` by structural induction on `t`.",
+      "hints": [
+        "Start with `induction t with | leaf => ... | node v l r ihl ihr => ...`.",
+        "The `leaf` case closes immediately by `rfl`.",
+        "In the `node` case, unfold `mirror` twice and rewrite with `ihl` and `ihr`, e.g., `simp [mirror, ihl, ihr]`."
+      ],
+      "starterCode": "-- #56 Mirroring a Binary Tree is an Involution (Pure Lean 4 · No Mathlib)\n-- Keep `BinTree` and `mirror` unchanged; prove `mirror_mirror`.\ninductive BinTree (α : Type) where\n  | leaf : BinTree α\n  | node (val : α) (left right : BinTree α) : BinTree α\n\ndef mirror {α : Type} : BinTree α → BinTree α\n  | .leaf => .leaf\n  | .node v l r => .node v (mirror r) (mirror l)\n\ntheorem mirror_mirror {α : Type} (t : BinTree α) : mirror (mirror t) = t := by\n  sorry\n",
+      "solutionCode": "inductive BinTree (α : Type) where\n  | leaf : BinTree α\n  | node (val : α) (left right : BinTree α) : BinTree α\n\ndef mirror {α : Type} : BinTree α → BinTree α\n  | .leaf => .leaf\n  | .node v l r => .node v (mirror r) (mirror l)\n\ntheorem mirror_mirror {α : Type} (t : BinTree α) : mirror (mirror t) = t := by\n  induction t with\n  | leaf => rfl\n  | node v l r ihl ihr =>\n    simp [mirror, ihl, ihr]\n"
+    },
+    {
+      "number": 57,
+      "slug": "tree-mirror-size",
+      "title": "Mirroring Preserves Binary Tree Size",
+      "difficulty": "Easy",
+      "topic": "Data Structures",
+      "statement": "{α : Type} (t : BinTree α) : treeSize (mirror t) = treeSize t",
+      "theoremName": "tree_size_mirror",
+      "expectedType": "∀ {α : Type} (t : BinTree α), treeSize (mirror t) = treeSize t",
+      "extraJudgeChecks": "example : (∀ {α : Type}, mirror (BinTree.leaf : BinTree α) = BinTree.leaf) ∧ (∀ {α : Type} (v : α) (l r : BinTree α), mirror (BinTree.node v l r) = BinTree.node v (mirror r) (mirror l)) := ⟨rfl, fun _ _ _ => rfl⟩\nexample : (∀ {α : Type}, treeSize (BinTree.leaf : BinTree α) = 0) ∧ (∀ {α : Type} (v : α) (l r : BinTree α), treeSize (BinTree.node v l r) = 1 + treeSize l + treeSize r) := ⟨rfl, fun _ _ _ => rfl⟩\nexample : ∀ {α : Type} (v : α) (l r : BinTree α), BinTree.leaf ≠ BinTree.node v l r := fun _ _ _ h => by cases h\nexample : ∀ {α : Type} (v₁ v₂ : α) (l₁ l₂ r₁ r₂ : BinTree α), BinTree.node v₁ l₁ r₁ = BinTree.node v₂ l₂ r₂ → v₁ = v₂ ∧ l₁ = l₂ ∧ r₁ = r₂ := fun _ _ _ _ _ _ h => by cases h; exact ⟨rfl, rfl, rfl⟩",
+      "description": "Prove that mirroring a binary tree preserves its total node count (`treeSize`). Keep `BinTree`, `mirror`, and `treeSize` unchanged, and prove `tree_size_mirror` by structural induction on `t`.",
+      "hints": [
+        "Induct on `t` with `induction t with | leaf => ... | node v l r ihl ihr => ...`.",
+        "In the `node` case, unfold `mirror` and `treeSize` and apply `ihl` and `ihr`.",
+        "Swap the two subtree sizes using `Nat.add_right_comm` (since `1 + a + b = 1 + b + a`)."
+      ],
+      "starterCode": "-- #57 Mirroring Preserves Binary Tree Size (Pure Lean 4 · No Mathlib)\n-- Keep `BinTree`, `mirror`, and `treeSize` unchanged; prove `tree_size_mirror`.\ninductive BinTree (α : Type) where\n  | leaf : BinTree α\n  | node (val : α) (left right : BinTree α) : BinTree α\n\ndef mirror {α : Type} : BinTree α → BinTree α\n  | .leaf => .leaf\n  | .node v l r => .node v (mirror r) (mirror l)\n\ndef treeSize {α : Type} : BinTree α → Nat\n  | .leaf => 0\n  | .node _ l r => 1 + treeSize l + treeSize r\n\ntheorem tree_size_mirror {α : Type} (t : BinTree α) : treeSize (mirror t) = treeSize t := by\n  sorry\n",
+      "solutionCode": "inductive BinTree (α : Type) where\n  | leaf : BinTree α\n  | node (val : α) (left right : BinTree α) : BinTree α\n\ndef mirror {α : Type} : BinTree α → BinTree α\n  | .leaf => .leaf\n  | .node v l r => .node v (mirror r) (mirror l)\n\ndef treeSize {α : Type} : BinTree α → Nat\n  | .leaf => 0\n  | .node _ l r => 1 + treeSize l + treeSize r\n\ntheorem tree_size_mirror {α : Type} (t : BinTree α) : treeSize (mirror t) = treeSize t := by\n  induction t with\n  | leaf => rfl\n  | node v l r ihl ihr =>\n    simp [mirror, treeSize, ihl, ihr, Nat.add_right_comm]\n"
+    },
+    {
+      "number": 58,
+      "slug": "tree-map-comp",
+      "title": "Functorial Composition of Tree Map",
+      "difficulty": "Medium",
+      "topic": "Data Structures",
+      "statement": "{α β γ : Type} (f : β → γ) (g : α → β) (t : BinTree α) : treeMap f (treeMap g t) = treeMap (fun x => f (g x)) t",
+      "theoremName": "tree_map_comp",
+      "expectedType": "∀ {α β γ : Type} (f : β → γ) (g : α → β) (t : BinTree α), treeMap f (treeMap g t) = treeMap (fun x => f (g x)) t",
+      "extraJudgeChecks": "example : (∀ {α β : Type} (f : α → β), treeMap f (BinTree.leaf : BinTree α) = BinTree.leaf) ∧ (∀ {α β : Type} (f : α → β) (v : α) (l r : BinTree α), treeMap f (BinTree.node v l r) = BinTree.node (f v) (treeMap f l) (treeMap f r)) := ⟨fun _ => rfl, fun _ _ _ _ => rfl⟩\nexample : ∀ {α : Type} (v : α) (l r : BinTree α), BinTree.leaf ≠ BinTree.node v l r := fun _ _ _ h => by cases h\nexample : ∀ {α : Type} (v₁ v₂ : α) (l₁ l₂ r₁ r₂ : BinTree α), BinTree.node v₁ l₁ r₁ = BinTree.node v₂ l₂ r₂ → v₁ = v₂ ∧ l₁ = l₂ ∧ r₁ = r₂ := fun _ _ _ _ _ _ h => by cases h; exact ⟨rfl, rfl, rfl⟩",
+      "description": "Prove the functor composition law for binary trees: mapping `g` over a tree and then mapping `f` over the result equals mapping the composite function `fun x => f (g x)` in one pass. Keep `BinTree` and `treeMap` unchanged.",
+      "hints": [
+        "Perform structural induction on `t`: `induction t with | leaf => ... | node v l r ihl ihr => ...`.",
+        "The `leaf` case closes immediately by `rfl`.",
+        "In the `node` case, unfold `treeMap` and rewrite both recursive calls with `ihl` and `ihr` using `simp [treeMap, ihl, ihr]`."
+      ],
+      "starterCode": "-- #58 Functorial Composition of Tree Map (Pure Lean 4 · No Mathlib)\n-- Keep `BinTree` and `treeMap` unchanged; prove `tree_map_comp`.\ninductive BinTree (α : Type) where\n  | leaf : BinTree α\n  | node (val : α) (left right : BinTree α) : BinTree α\n\ndef treeMap {α β : Type} (f : α → β) : BinTree α → BinTree β\n  | .leaf => .leaf\n  | .node v l r => .node (f v) (treeMap f l) (treeMap f r)\n\ntheorem tree_map_comp {α β γ : Type} (f : β → γ) (g : α → β) (t : BinTree α) :\n    treeMap f (treeMap g t) = treeMap (fun x => f (g x)) t := by\n  sorry\n",
+      "solutionCode": "inductive BinTree (α : Type) where\n  | leaf : BinTree α\n  | node (val : α) (left right : BinTree α) : BinTree α\n\ndef treeMap {α β : Type} (f : α → β) : BinTree α → BinTree β\n  | .leaf => .leaf\n  | .node v l r => .node (f v) (treeMap f l) (treeMap f r)\n\ntheorem tree_map_comp {α β γ : Type} (f : β → γ) (g : α → β) (t : BinTree α) :\n    treeMap f (treeMap g t) = treeMap (fun x => f (g x)) t := by\n  induction t with\n  | leaf => rfl\n  | node v l r ihl ihr =>\n    simp [treeMap, ihl, ihr]\n"
+    },
+    {
+      "number": 59,
+      "slug": "set-de-morgan-union",
+      "title": "De Morgan's Law for Set Union",
+      "difficulty": "Medium",
+      "topic": "Set Theory",
+      "statement": "(α : Type) (A B : α → Prop) : (fun x => ¬(A x ∨ B x)) = (fun x => ¬A x ∧ ¬B x)",
+      "theoremName": "set_de_morgan_union",
+      "expectedType": "∀ (α : Type) (A B : α → Prop), (fun x => ¬(A x ∨ B x)) = (fun x => ¬A x ∧ ¬B x)",
+      "description": "Representing sets over `α` as predicates `α → Prop`, prove De Morgan's law for complements of unions: `(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ`. Combine function extensionality (`funext`) and propositional extensionality (`propext`) without classical axioms.",
+      "hints": [
+        "Apply `funext x` to reduce predicate equality to propositional equality `¬(A x ∨ B x) = (¬A x ∧ ¬B x)`.",
+        "Apply `propext` and `constructor` to split the goal into the two directions of `¬(A x ∨ B x) ↔ ¬A x ∧ ¬B x`.",
+        "Forward: build `⟨fun ha => h (Or.inl ha), fun hb => h (Or.inr hb)⟩`. Backward: destruct `A x ∨ B x` with `cases`."
+      ],
+      "starterCode": "-- #59 De Morgan's Law for Set Union (Pure Lean 4 · No Mathlib)\ntheorem set_de_morgan_union (α : Type) (A B : α → Prop) :\n    (fun x => ¬(A x ∨ B x)) = (fun x => ¬A x ∧ ¬B x) := by\n  sorry\n",
+      "solutionCode": "theorem set_de_morgan_union (α : Type) (A B : α → Prop) :\n    (fun x => ¬(A x ∨ B x)) = (fun x => ¬A x ∧ ¬B x) := by\n  funext x\n  apply propext\n  constructor\n  · intro h\n    exact ⟨fun ha => h (Or.inl ha), fun hb => h (Or.inr hb)⟩\n  · intro ⟨hna, hnb⟩ hab\n    cases hab with\n    | inl ha => exact hna ha\n    | inr hb => exact hnb hb\n"
+    },
+    {
+      "number": 60,
+      "slug": "lawvere-fixed-point",
+      "title": "Lawvere's Fixed-Point Theorem",
+      "difficulty": "Hard",
+      "topic": "Set Theory",
+      "statement": "(α β : Type) (f : α → α → β) (hsurj : ∀ g : α → β, ∃ a, f a = g) (h : β → β) : ∃ b, h b = b",
+      "theoremName": "lawvere_fixed_point",
+      "expectedType": "∀ (α β : Type) (f : α → α → β), (∀ g : α → β, ∃ a, f a = g) → ∀ (h : β → β), ∃ b, h b = b",
+      "description": "Prove William Lawvere's celebrated fixed-point theorem, the diagonalization principle that generalizes Cantor's theorem, Russell's paradox, and Gödel's fixed-point lemma: if `f : α → α → β` is surjective onto `α → β`, then every function `h : β → β` has a fixed point `b : β` with `h b = b`.",
+      "hints": [
+        "Apply `hsurj` to the diagonal function `fun x => h (f x x)` to obtain `⟨a, ha⟩` satisfying `f a = fun x => h (f x x)`.",
+        "Evaluate `ha` at `a` using `congrFun ha a` to obtain `f a a = h (f a a)`.",
+        "Use `f a a` as the fixed-point witness and reverse the equality with `.symm`."
+      ],
+      "starterCode": "-- #60 Lawvere's Fixed-Point Theorem (Pure Lean 4 · No Mathlib)\ntheorem lawvere_fixed_point (α β : Type) (f : α → α → β)\n    (hsurj : ∀ g : α → β, ∃ a, f a = g)\n    (h : β → β) :\n    ∃ b, h b = b := by\n  sorry\n",
+      "solutionCode": "theorem lawvere_fixed_point (α β : Type) (f : α → α → β)\n    (hsurj : ∀ g : α → β, ∃ a, f a = g)\n    (h : β → β) :\n    ∃ b, h b = b := by\n  let ⟨a, ha⟩ := hsurj (fun x => h (f x x))\n  exact ⟨f a a, (congrFun ha a).symm⟩\n"
     }
   ]
 }

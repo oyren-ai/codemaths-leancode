@@ -1,0 +1,17 @@
+{
+  "number": 51,
+  "slug": "injective-comp",
+  "title": "Composition of Injective Functions",
+  "difficulty": "Easy",
+  "topic": "Functions & Relations",
+  "statement": "(α β γ : Type) (f : α → β) (g : β → γ) (hf : ∀ x y, f x = f y → x = y) (hg : ∀ x y, g x = g y → x = y) : ∀ x y, g (f x) = g (f y) → x = y",
+  "theoremName": "injective_comp",
+  "expectedType": "∀ (α β γ : Type) (f : α → β) (g : β → γ), (∀ x y, f x = f y → x = y) → (∀ x y, g x = g y → x = y) → ∀ x y, g (f x) = g (f y) → x = y",
+  "description": "Prove that the composition of two injective (one-to-one) functions is injective. Given `f : α → β` and `g : β → γ` that each map distinct inputs to distinct outputs, show that `g ∘ f` preserves injectivity.",
+  "hints": [
+    "Introduce `x`, `y`, and the equality hypothesis `h : g (f x) = g (f y)` using `intro x y h`.",
+    "Apply `hg` to `h` to deduce `f x = f y`, then apply `hf` to conclude `x = y`."
+  ],
+  "starterCode": "-- #51 Composition of Injective Functions (Pure Lean 4 · No Mathlib)\ntheorem injective_comp (α β γ : Type) (f : α → β) (g : β → γ)\n    (hf : ∀ x y, f x = f y → x = y)\n    (hg : ∀ x y, g x = g y → x = y) :\n    ∀ x y, g (f x) = g (f y) → x = y := by\n  sorry\n",
+  "solutionCode": "theorem injective_comp (α β γ : Type) (f : α → β) (g : β → γ)\n    (hf : ∀ x y, f x = f y → x = y)\n    (hg : ∀ x y, g x = g y → x = y) :\n    ∀ x y, g (f x) = g (f y) → x = y := by\n  intro x y h\n  exact hf x y (hg (f x) (f y) h)\n"
+}

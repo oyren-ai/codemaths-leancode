@@ -1,0 +1,18 @@
+{
+  "number": 24,
+  "slug": "double-neg-intro",
+  "title": "Double Negation Introduction",
+  "difficulty": "Easy",
+  "topic": "Logic",
+  "statement": "(P : Prop) : P → ¬¬P",
+  "theoremName": "double_neg_intro",
+  "expectedType": "∀ (P : Prop), P → ¬¬P",
+  "description": "While eliminating double negation (`¬¬P → P`) requires classical logic, introducing double negation (`P → ¬¬P`) is completely constructive. Prove that if `P` holds, then `P` cannot be refuted.",
+  "hints": [
+    "Remember that `¬P` is defined as `P → False`, so `¬¬P` is `(P → False) → False`.",
+    "Use `intro hp hnp` to assume both `hp : P` and `hnp : ¬P`, leaving the goal `False`.",
+    "Apply `hnp` to `hp` with `exact hnp hp`."
+  ],
+  "starterCode": "-- #24 Double Negation Introduction (Pure Lean 4 · No Mathlib)\ntheorem double_neg_intro (P : Prop) : P → ¬¬P := by\n  sorry\n",
+  "solutionCode": "theorem double_neg_intro (P : Prop) : P → ¬¬P := by\n  intro hp hnp\n  exact hnp hp\n"
+}

@@ -73,6 +73,111 @@
       ],
       "starterCode": "-- #17 List Reverse is an Involution (Pure Lean 4 · No Mathlib)\ntheorem list_reverse_reverse {α : Type} (xs : List α) : xs.reverse.reverse = xs := by\n  sorry\n",
       "solutionCode": "theorem list_reverse_reverse {α : Type} (xs : List α) : xs.reverse.reverse = xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp [List.reverse_cons, ih]\n"
+    },
+    {
+      "number": 41,
+      "slug": "list-map-length",
+      "title": "Map Preserves List Length",
+      "difficulty": "Easy",
+      "topic": "Lists",
+      "statement": "{α β : Type} (f : α → β) (xs : List α) : (xs.map f).length = xs.length",
+      "theoremName": "list_map_length",
+      "expectedType": "∀ {α β : Type} (f : α → β) (xs : List α), (xs.map f).length = xs.length",
+      "description": "Prove that mapping any function `f : α → β` over a list `xs` preserves its length.",
+      "hints": [
+        "Perform structural induction on `xs`. The `nil` case closes by `rfl`.",
+        "In the `cons x xs ih` case, rewrite with `List.map_cons`, `List.length_cons`, and the induction hypothesis `ih`."
+      ],
+      "starterCode": "-- #41 Map Preserves List Length (Pure Lean 4 · No Mathlib)\ntheorem list_map_length {α β : Type} (f : α → β) (xs : List α) :\n    (xs.map f).length = xs.length := by\n  sorry\n",
+      "solutionCode": "theorem list_map_length {α β : Type} (f : α → β) (xs : List α) :\n    (xs.map f).length = xs.length := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    rw [List.map_cons, List.length_cons, List.length_cons, ih]\n"
+    },
+    {
+      "number": 42,
+      "slug": "list-map-comp",
+      "title": "Map Respects Function Composition",
+      "difficulty": "Easy",
+      "topic": "Lists",
+      "statement": "{α β γ : Type} (f : β → γ) (g : α → β) (xs : List α) : (xs.map g).map f = xs.map (fun x => f (g x))",
+      "theoremName": "list_map_comp",
+      "expectedType": "∀ {α β γ : Type} (f : β → γ) (g : α → β) (xs : List α), (xs.map g).map f = xs.map (fun x => f (g x))",
+      "description": "Prove the functor composition law for `List.map`: mapping `g` and then mapping `f` produces the same list as mapping the composite function `fun x => f (g x)` in one pass.",
+      "hints": [
+        "Perform structural induction on `xs`. The `nil` case closes directly by `rfl`.",
+        "In the `cons x xs ih` branch, expand `List.map` on both sides with `List.map_cons` and rewrite using `ih`."
+      ],
+      "starterCode": "-- #42 Map Respects Function Composition (Pure Lean 4 · No Mathlib)\ntheorem list_map_comp {α β γ : Type} (f : β → γ) (g : α → β) (xs : List α) :\n    (xs.map g).map f = xs.map (fun x => f (g x)) := by\n  sorry\n",
+      "solutionCode": "theorem list_map_comp {α β γ : Type} (f : β → γ) (g : α → β) (xs : List α) :\n    (xs.map g).map f = xs.map (fun x => f (g x)) := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [List.map_cons, ih]\n"
+    },
+    {
+      "number": 43,
+      "slug": "list-reverse-length",
+      "title": "Reverse Preserves List Length",
+      "difficulty": "Easy",
+      "topic": "Lists",
+      "statement": "{α : Type} (xs : List α) : xs.reverse.length = xs.length",
+      "theoremName": "list_reverse_length",
+      "expectedType": "∀ {α : Type} (xs : List α), xs.reverse.length = xs.length",
+      "description": "Prove that reversing any list leaves its length unchanged.",
+      "hints": [
+        "Induct on `xs`. The `nil` case holds by `rfl`.",
+        "In the `cons x xs ih` branch, rewrite `(x :: xs).reverse` using `List.reverse_cons`, then apply `List.length_append` and `ih`."
+      ],
+      "starterCode": "-- #43 Reverse Preserves List Length (Pure Lean 4 · No Mathlib)\ntheorem list_reverse_length {α : Type} (xs : List α) : xs.reverse.length = xs.length := by\n  sorry\n",
+      "solutionCode": "theorem list_reverse_length {α : Type} (xs : List α) : xs.reverse.length = xs.length := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    rw [List.reverse_cons, List.length_append, ih]\n    rfl\n"
+    },
+    {
+      "number": 44,
+      "slug": "list-reverse-append",
+      "title": "Reverse of Appended Lists",
+      "difficulty": "Medium",
+      "topic": "Lists",
+      "statement": "{α : Type} (xs ys : List α) : (xs ++ ys).reverse = ys.reverse ++ xs.reverse",
+      "theoremName": "list_reverse_append",
+      "expectedType": "∀ {α : Type} (xs ys : List α), (xs ++ ys).reverse = ys.reverse ++ xs.reverse",
+      "description": "Prove that `List.reverse` is an anti-homomorphism for list concatenation `++`: reversing `xs ++ ys` reverses both lists and swaps their order.",
+      "hints": [
+        "Perform structural induction on `xs` (keeping `ys` fixed). In the `nil` case, simplify with `List.nil_append`, `List.reverse_nil`, and `List.append_nil`.",
+        "In the `cons x xs ih` case, rewrite with `List.cons_append`, `List.reverse_cons`, and `ih`.",
+        "Reassociate the resulting appends with `List.append_assoc`."
+      ],
+      "starterCode": "-- #44 Reverse of Appended Lists (Pure Lean 4 · No Mathlib)\ntheorem list_reverse_append {α : Type} (xs ys : List α) :\n    (xs ++ ys).reverse = ys.reverse ++ xs.reverse := by\n  sorry\n",
+      "solutionCode": "theorem list_reverse_append {α : Type} (xs ys : List α) :\n    (xs ++ ys).reverse = ys.reverse ++ xs.reverse := by\n  induction xs with\n  | nil =>\n    simp only [List.nil_append, List.reverse_nil, List.append_nil]\n  | cons x xs ih =>\n    rw [List.cons_append, List.reverse_cons, ih, List.reverse_cons, List.append_assoc]\n"
+    },
+    {
+      "number": 45,
+      "slug": "list-filter-length-le",
+      "title": "Filter Cannot Increase Length",
+      "difficulty": "Easy",
+      "topic": "Lists",
+      "statement": "{α : Type} (p : α → Bool) (xs : List α) : (xs.filter p).length ≤ xs.length",
+      "theoremName": "list_filter_length_le",
+      "expectedType": "∀ {α : Type} (p : α → Bool) (xs : List α), (xs.filter p).length ≤ xs.length",
+      "description": "Prove that filtering a list with any boolean predicate `p : α → Bool` yields a list no longer than the original.",
+      "hints": [
+        "Induct on `xs`. The `nil` case reduces to `0 ≤ 0` and closes with `Nat.le_refl 0`.",
+        "In the `cons x xs ih` branch, split on `p x` using `cases h : p x` and unfold `List.filter`.",
+        "Use `Nat.le_succ_of_le ih` when `p x = false` and `Nat.succ_le_succ ih` when `p x = true`."
+      ],
+      "starterCode": "-- #45 Filter Cannot Increase Length (Pure Lean 4 · No Mathlib)\ntheorem list_filter_length_le {α : Type} (p : α → Bool) (xs : List α) :\n    (xs.filter p).length ≤ xs.length := by\n  sorry\n",
+      "solutionCode": "theorem list_filter_length_le {α : Type} (p : α → Bool) (xs : List α) :\n    (xs.filter p).length ≤ xs.length := by\n  induction xs with\n  | nil => exact Nat.le_refl 0\n  | cons x xs ih =>\n    cases h : p x with\n    | false =>\n      simp only [List.filter, h, List.length_cons]\n      exact Nat.le_succ_of_le ih\n    | true =>\n      simp only [List.filter, h, List.length_cons]\n      exact Nat.succ_le_succ ih\n"
+    },
+    {
+      "number": 46,
+      "slug": "list-filter-idem",
+      "title": "Filter is Idempotent",
+      "difficulty": "Medium",
+      "topic": "Lists",
+      "statement": "{α : Type} (p : α → Bool) (xs : List α) : (xs.filter p).filter p = xs.filter p",
+      "theoremName": "list_filter_idem",
+      "expectedType": "∀ {α : Type} (p : α → Bool) (xs : List α), (xs.filter p).filter p = xs.filter p",
+      "description": "Prove that filtering a list twice with the same boolean predicate `p : α → Bool` produces the exact same result as filtering it once.",
+      "hints": [
+        "Induct on `xs`. The `nil` case holds by `rfl`.",
+        "In the `cons x xs ih` branch, perform case analysis with `cases h : p x` so you retain the equation `h` for `p x`.",
+        "Unfold `List.filter` using `h` (twice in the `true` branch, since `x` survives the first filter) and finish with `ih`."
+      ],
+      "starterCode": "-- #46 Filter is Idempotent (Pure Lean 4 · No Mathlib)\ntheorem list_filter_idem {α : Type} (p : α → Bool) (xs : List α) :\n    (xs.filter p).filter p = xs.filter p := by\n  sorry\n",
+      "solutionCode": "theorem list_filter_idem {α : Type} (p : α → Bool) (xs : List α) :\n    (xs.filter p).filter p = xs.filter p := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    cases h : p x with\n    | false =>\n      simp only [List.filter, h, ih]\n    | true =>\n      simp only [List.filter, h, ih]\n"
     }
   ]
 }

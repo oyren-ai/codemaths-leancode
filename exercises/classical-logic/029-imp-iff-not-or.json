@@ -1,0 +1,18 @@
+{
+  "number": 29,
+  "slug": "imp-iff-not-or",
+  "title": "Material Implication",
+  "difficulty": "Medium",
+  "topic": "Classical Logic",
+  "statement": "(P Q : Prop) : (P → Q) ↔ (¬P ∨ Q)",
+  "theoremName": "imp_iff_not_or",
+  "expectedType": "∀ (P Q : Prop), (P → Q) ↔ (¬P ∨ Q)",
+  "description": "In classical logic, the implication `P → Q` is equivalent to `¬P ∨ Q` (material implication). The backward direction is constructive, while the forward direction uses `Classical.em` from Lean 4 core.",
+  "hints": [
+    "Split the `↔` goal with `constructor`.",
+    "Forward: assume `hpq : P → Q`, then case-split on `Classical.em P`. If `hp : P` holds, return `Or.inr (hpq hp)`; if `hnp : ¬P` holds, return `Or.inl hnp`.",
+    "Backward: assume `h : ¬P ∨ Q` and `hp : P`, then split `cases h` and use `False.elim (hnp hp)` in the `inl` branch."
+  ],
+  "starterCode": "-- #29 Material Implication (Pure Lean 4 · No Mathlib)\ntheorem imp_iff_not_or (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q) := by\n  sorry\n",
+  "solutionCode": "theorem imp_iff_not_or (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q) := by\n  constructor\n  · intro hpq\n    cases Classical.em P with\n    | inl hp => exact Or.inr (hpq hp)\n    | inr hnp => exact Or.inl hnp\n  · intro h hp\n    cases h with\n    | inl hnp => exact False.elim (hnp hp)\n    | inr hq => exact hq\n"
+}

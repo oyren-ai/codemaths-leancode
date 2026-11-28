@@ -5,5 +5,82 @@
     "dir": "exercises/verified-algorithms",
     "description": "Tail-recursive accumulators, verified insertion sort, sortedness proofs, and algorithmic correctness."
   },
-  "exercises": []
+  "exercises": [
+    {
+      "number": 47,
+      "slug": "tail-rec-sum",
+      "title": "Tail-Recursive List Sum Equivalence",
+      "difficulty": "Medium",
+      "topic": "Verified Algorithms",
+      "statement": "(xs : List Nat) : fastSum xs = listSum xs",
+      "theoremName": "fast_sum_eq",
+      "expectedType": "∀ (xs : List Nat), fastSum xs = listSum xs",
+      "extraJudgeChecks": "example : listSum [] = 0 ∧ (∀ x xs, listSum (x :: xs) = x + listSum xs) ∧ (∀ acc, sumAcc acc [] = acc) ∧ (∀ acc x xs, sumAcc acc (x :: xs) = sumAcc (acc + x) xs) ∧ (∀ xs, fastSum xs = sumAcc 0 xs) := ⟨rfl, fun _ _ => rfl, fun _ => rfl, fun _ _ _ => rfl, fun _ => rfl⟩",
+      "description": "Prove that the tail-recursive accumulator implementation `fastSum` computes the exact same result as the straightforward recursive `listSum` for every list of natural numbers. Keep `listSum`, `sumAcc`, and `fastSum` unchanged.",
+      "hints": [
+        "Direct induction on `xs` gets stuck because the initial accumulator `0` changes to `0 + x` in the recursive call.",
+        "Generalize the accumulator: first prove `∀ (ys : List Nat) (acc : Nat), sumAcc acc ys = acc + listSum ys` by induction on `ys` (keeping `acc` universally quantified).",
+        "In the `cons y ys ih` step, rewrite with `sumAcc`, `listSum`, `ih (acc + y)`, and `Nat.add_assoc`, then specialize `acc := 0` and apply `Nat.zero_add`."
+      ],
+      "starterCode": "-- #47 Tail-Recursive List Sum Equivalence (Pure Lean 4 · No Mathlib)\n-- Keep `listSum`, `sumAcc`, and `fastSum` unchanged; prove `fast_sum_eq`.\ndef listSum : List Nat → Nat\n  | [] => 0\n  | x :: xs => x + listSum xs\n\ndef sumAcc (acc : Nat) : List Nat → Nat\n  | [] => acc\n  | x :: xs => sumAcc (acc + x) xs\n\ndef fastSum (xs : List Nat) : Nat :=\n  sumAcc 0 xs\n\ntheorem fast_sum_eq (xs : List Nat) : fastSum xs = listSum xs := by\n  sorry\n",
+      "solutionCode": "def listSum : List Nat → Nat\n  | [] => 0\n  | x :: xs => x + listSum xs\n\ndef sumAcc (acc : Nat) : List Nat → Nat\n  | [] => acc\n  | x :: xs => sumAcc (acc + x) xs\n\ndef fastSum (xs : List Nat) : Nat :=\n  sumAcc 0 xs\n\ntheorem fast_sum_eq (xs : List Nat) : fastSum xs = listSum xs := by\n  have h : ∀ (ys : List Nat) (acc : Nat), sumAcc acc ys = acc + listSum ys := by\n    intro ys\n    induction ys with\n    | nil =>\n      intro acc\n      rfl\n    | cons y ys ih =>\n      intro acc\n      rw [sumAcc, listSum, ih (acc + y), Nat.add_assoc]\n  rw [fastSum, h xs 0, Nat.zero_add]\n"
+    },
+    {
+      "number": 48,
+      "slug": "tail-rec-reverse",
+      "title": "Tail-Recursive Reverse Equivalence",
+      "difficulty": "Medium",
+      "topic": "Verified Algorithms",
+      "statement": "{α : Type} (xs : List α) : fastRev xs = xs.reverse",
+      "theoremName": "fast_rev_eq",
+      "expectedType": "∀ {α : Type} (xs : List α), fastRev xs = xs.reverse",
+      "extraJudgeChecks": "example : (∀ {α : Type} (acc : List α), revAcc [] acc = acc) ∧ (∀ {α : Type} (x : α) (xs acc : List α), revAcc (x :: xs) acc = revAcc xs (x :: acc)) ∧ (∀ {α : Type} (xs : List α), fastRev xs = revAcc xs []) := ⟨fun _ => rfl, fun _ _ _ => rfl, fun _ => rfl⟩",
+      "description": "Prove that the linear-time tail-recursive reversal `fastRev` agrees with `List.reverse` on every list. Keep `revAcc` and `fastRev` unchanged.",
+      "hints": [
+        "Generalize the accumulator before inducting: prove `∀ (ys acc : List α), revAcc ys acc = ys.reverse ++ acc` by induction on `ys`.",
+        "In the `cons y ys ih` step, rewrite with `revAcc`, `ih (y :: acc)`, `List.reverse_cons`, and `List.append_assoc`.",
+        "Specialize the helper lemma to `acc := []` and simplify `xs.reverse ++ []` with `List.append_nil`."
+      ],
+      "starterCode": "-- #48 Tail-Recursive Reverse Equivalence (Pure Lean 4 · No Mathlib)\n-- Keep `revAcc` and `fastRev` unchanged; prove `fast_rev_eq`.\ndef revAcc {α : Type} : List α → List α → List α\n  | [], acc => acc\n  | x :: xs, acc => revAcc xs (x :: acc)\n\ndef fastRev {α : Type} (xs : List α) : List α :=\n  revAcc xs []\n\ntheorem fast_rev_eq {α : Type} (xs : List α) : fastRev xs = xs.reverse := by\n  sorry\n",
+      "solutionCode": "def revAcc {α : Type} : List α → List α → List α\n  | [], acc => acc\n  | x :: xs, acc => revAcc xs (x :: acc)\n\ndef fastRev {α : Type} (xs : List α) : List α :=\n  revAcc xs []\n\ntheorem fast_rev_eq {α : Type} (xs : List α) : fastRev xs = xs.reverse := by\n  have h : ∀ (ys acc : List α), revAcc ys acc = ys.reverse ++ acc := by\n    intro ys\n    induction ys with\n    | nil =>\n      intro acc\n      rfl\n    | cons y ys ih =>\n      intro acc\n      rw [revAcc, ih (y :: acc), List.reverse_cons, List.append_assoc]\n      rfl\n  rw [fastRev, h xs [], List.append_nil]\n"
+    },
+    {
+      "number": 49,
+      "slug": "insertion-sort-length",
+      "title": "Insertion Sort Preserves Length",
+      "difficulty": "Medium",
+      "topic": "Verified Algorithms",
+      "statement": "(xs : List Nat) : (isort xs).length = xs.length",
+      "theoremName": "isort_length",
+      "expectedType": "∀ (xs : List Nat), (isort xs).length = xs.length",
+      "extraJudgeChecks": "example : (∀ x, insertNat x [] = [x]) ∧ (∀ x y ys, insertNat x (y :: ys) = if x ≤ y then x :: y :: ys else y :: insertNat x ys) ∧ isort [] = [] ∧ (∀ x xs, isort (x :: xs) = insertNat x (isort xs)) := ⟨fun _ => rfl, fun _ _ _ => rfl, rfl, fun _ _ => rfl⟩",
+      "description": "Prove that insertion sort (`isort`) preserves the length of any list of natural numbers. Keep `insertNat` and `isort` unchanged.",
+      "hints": [
+        "First prove a helper lemma `∀ (x : Nat) (ys : List Nat), (insertNat x ys).length = ys.length + 1` by induction on `ys`.",
+        "In the `cons y ys ih` step of the helper lemma, split on `x ≤ y` with `by_cases h : x ≤ y` and simplify `insertNat` using `if_pos h` or `if_neg h`.",
+        "Finish `isort_length` by induction on `xs`, rewriting the `cons` case with `isort`, your helper lemma, and `ih`."
+      ],
+      "starterCode": "-- #49 Insertion Sort Preserves Length (Pure Lean 4 · No Mathlib)\n-- Keep `insertNat` and `isort` unchanged; prove `isort_length`.\ndef insertNat (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys\n\ndef isort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insertNat x (isort xs)\n\ntheorem isort_length (xs : List Nat) : (isort xs).length = xs.length := by\n  sorry\n",
+      "solutionCode": "def insertNat (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys\n\ndef isort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insertNat x (isort xs)\n\ntheorem isort_length (xs : List Nat) : (isort xs).length = xs.length := by\n  have insertNat_length : ∀ (x : Nat) (ys : List Nat), (insertNat x ys).length = ys.length + 1 := by\n    intro x ys\n    induction ys with\n    | nil => rfl\n    | cons y ys ih =>\n      by_cases h : x ≤ y\n      · simp only [insertNat, if_pos h, List.length_cons]\n      · simp only [insertNat, if_neg h, List.length_cons, ih]\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    rw [isort, insertNat_length, ih]\n    rfl\n"
+    },
+    {
+      "number": 50,
+      "slug": "insertion-sort-sorted",
+      "title": "Insertion Sort Produces a Sorted List",
+      "difficulty": "Hard",
+      "topic": "Verified Algorithms",
+      "statement": "(xs : List Nat) : Sorted (isort xs)",
+      "theoremName": "isort_sorted",
+      "expectedType": "∀ (xs : List Nat), Sorted (isort xs)",
+      "extraJudgeChecks": "example : (∀ x, insertNat x [] = [x]) ∧ (∀ x y ys, insertNat x (y :: ys) = if x ≤ y then x :: y :: ys else y :: insertNat x ys) ∧ isort [] = [] ∧ (∀ x xs, isort (x :: xs) = insertNat x (isort xs)) ∧ Sorted [] = True ∧ (∀ x, Sorted [x] = True) ∧ (∀ x y ys, Sorted (x :: y :: ys) = (x ≤ y ∧ Sorted (y :: ys))) := ⟨fun _ => rfl, fun _ _ _ => rfl, rfl, fun _ _ => rfl, rfl, fun _ => rfl, fun _ _ _ => rfl⟩",
+      "description": "Verify the core correctness invariant of insertion sort: for every list of natural numbers `xs`, `isort xs` satisfies the adjacent-order predicate `Sorted`. Keep `insertNat`, `isort`, and `Sorted` unchanged.",
+      "hints": [
+        "Prove a preservation lemma `∀ (x : Nat) (ys : List Nat), Sorted ys → Sorted (insertNat x ys)` by induction on `ys`.",
+        "In the `cons y ys ih` branch, split on `hxy : x ≤ y`. When `x ≤ y`, `⟨hxy, h⟩` closes the goal immediately; when `¬ x ≤ y`, use `Nat.le_of_not_le hxy` to get `y ≤ x` and do `cases ys`.",
+        "When `ys = z :: zs`, apply `ih h.2` to obtain `Sorted (insertNat x (z :: zs))`, then split on `x ≤ z` to check the head inequality (`y ≤ x` or `y ≤ z` from `h.1`) and finish `isort_sorted` by induction on `xs`."
+      ],
+      "starterCode": "-- #50 Insertion Sort Produces a Sorted List (Pure Lean 4 · No Mathlib)\n-- Keep `insertNat`, `isort`, and `Sorted` unchanged; prove `isort_sorted`.\ndef insertNat (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys\n\ndef isort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insertNat x (isort xs)\n\ndef Sorted : List Nat → Prop\n  | [] => True\n  | [_] => True\n  | x :: y :: ys => x ≤ y ∧ Sorted (y :: ys)\n\ntheorem isort_sorted (xs : List Nat) : Sorted (isort xs) := by\n  sorry\n",
+      "solutionCode": "def insertNat (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys\n\ndef isort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insertNat x (isort xs)\n\ndef Sorted : List Nat → Prop\n  | [] => True\n  | [_] => True\n  | x :: y :: ys => x ≤ y ∧ Sorted (y :: ys)\n\ntheorem isort_sorted (xs : List Nat) : Sorted (isort xs) := by\n  have insertNat_sorted : ∀ (x : Nat) (ys : List Nat), Sorted ys → Sorted (insertNat x ys) := by\n    intro x ys\n    induction ys with\n    | nil =>\n      intro _\n      trivial\n    | cons y ys ih =>\n      intro h\n      by_cases hxy : x ≤ y\n      · simp only [insertNat, if_pos hxy]\n        exact ⟨hxy, h⟩\n      · simp only [insertNat, if_neg hxy]\n        have hyx : y ≤ x := Nat.le_of_not_le hxy\n        cases ys with\n        | nil =>\n          exact ⟨hyx, trivial⟩\n        | cons z zs =>\n          have ih' : Sorted (insertNat x (z :: zs)) := ih h.2\n          by_cases hxz : x ≤ z\n          · simp only [insertNat, if_pos hxz] at ih' ⊢\n            exact ⟨hyx, ih'⟩\n          · simp only [insertNat, if_neg hxz] at ih' ⊢\n            exact ⟨h.1, ih'⟩\n  induction xs with\n  | nil => trivial\n  | cons x xs ih => exact insertNat_sorted x (isort xs) ih\n"
+    }
+  ]
 }

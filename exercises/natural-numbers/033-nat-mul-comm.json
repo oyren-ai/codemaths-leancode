@@ -1,0 +1,18 @@
+{
+  "number": 33,
+  "slug": "nat-mul-comm",
+  "title": "Commutativity of Multiplication",
+  "difficulty": "Medium",
+  "topic": "Natural Numbers",
+  "statement": "(m n : Nat) : m * n = n * m",
+  "theoremName": "nat_mul_comm_proof",
+  "expectedType": "∀ (m n : Nat), m * n = n * m",
+  "description": "Prove that multiplication of natural numbers is commutative (`m * n = n * m`) by induction on `n` and core Lean 4 multiplication lemmas.",
+  "hints": [
+    "Induct on `n` with `induction n with | zero => ... | succ n ih => ...`.",
+    "In the base case `zero`, rewrite both sides using `Nat.mul_zero` and `Nat.zero_mul`.",
+    "In the inductive step, rewrite with `Nat.mul_succ`, `Nat.succ_mul`, and the induction hypothesis `ih`."
+  ],
+  "starterCode": "-- #33 Commutativity of Multiplication (Pure Lean 4 · No Mathlib)\ntheorem nat_mul_comm_proof (m n : Nat) : m * n = n * m := by\n  sorry\n",
+  "solutionCode": "theorem nat_mul_comm_proof (m n : Nat) : m * n = n * m := by\n  induction n with\n  | zero =>\n    rw [Nat.mul_zero, Nat.zero_mul]\n  | succ n ih =>\n    rw [Nat.mul_succ, Nat.succ_mul, ih]\n"
+}

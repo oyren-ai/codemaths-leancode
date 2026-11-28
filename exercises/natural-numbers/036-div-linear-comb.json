@@ -1,0 +1,18 @@
+{
+  "number": 36,
+  "slug": "div-linear-comb",
+  "title": "Divisibility of Linear Combinations",
+  "difficulty": "Medium",
+  "topic": "Natural Numbers",
+  "statement": "(d a b x y : Nat) (ha : ∃ k, a = d * k) (hb : ∃ m, b = d * m) : ∃ q, x * a + y * b = d * q",
+  "theoremName": "div_linear_comb",
+  "expectedType": "∀ (d a b x y : Nat), (∃ k, a = d * k) → (∃ m, b = d * m) → ∃ q, x * a + y * b = d * q",
+  "description": "Prove that if `d` divides both `a` and `b`, then `d` divides any linear combination `x * a + y * b`. Unpack the witnesses for `a` and `b`, construct the quotient `q = x * k + y * m`, and factor out `d`.",
+  "hints": [
+    "Unpack the witnesses using `let ⟨k, hk⟩ := ha` and `let ⟨m, hm⟩ := hb`.",
+    "Use `refine ⟨x * k + y * m, ?_⟩` to supply the quotient witness and leave the equality goal.",
+    "Substitute `hk` and `hm`, pull `d` to the left in each product with `Nat.mul_left_comm`, and factor with `← Nat.mul_add`."
+  ],
+  "starterCode": "-- #36 Divisibility of Linear Combinations (Pure Lean 4 · No Mathlib)\ntheorem div_linear_comb (d a b x y : Nat) (ha : ∃ k, a = d * k) (hb : ∃ m, b = d * m) :\n    ∃ q, x * a + y * b = d * q := by\n  sorry\n",
+  "solutionCode": "theorem div_linear_comb (d a b x y : Nat) (ha : ∃ k, a = d * k) (hb : ∃ m, b = d * m) :\n    ∃ q, x * a + y * b = d * q := by\n  let ⟨k, hk⟩ := ha\n  let ⟨m, hm⟩ := hb\n  refine ⟨x * k + y * m, ?_⟩\n  calc\n    x * a + y * b = x * (d * k) + y * (d * m) := by rw [hk, hm]\n    _ = d * (x * k) + d * (y * m) := by rw [Nat.mul_left_comm x d k, Nat.mul_left_comm y d m]\n    _ = d * (x * k + y * m) := by rw [← Nat.mul_add]\n"
+}

@@ -1,0 +1,18 @@
+{
+  "number": 26,
+  "slug": "not-exists-iff-forall-not",
+  "title": "Negation of Existential Quantifier",
+  "difficulty": "Easy",
+  "topic": "Quantifiers",
+  "statement": "{α : Type} (P : α → Prop) : (¬∃ x, P x) ↔ ∀ x, ¬P x",
+  "theoremName": "not_exists_iff_forall_not",
+  "expectedType": "∀ {α : Type} (P : α → Prop), (¬∃ x, P x) ↔ ∀ x, ¬P x",
+  "description": "Prove the constructive quantifier duality between `¬∃` and `∀¬`: there is no element satisfying `P` if and only if every element fails to satisfy `P`.",
+  "hints": [
+    "Split the `↔` goal with `constructor`.",
+    "Forward: `intro h x hx` and feed the witness `⟨x, hx⟩` into `h : ¬∃ x, P x`.",
+    "Backward: `intro h ⟨x, hx⟩` to unpack the existential witness, then derive `False` via `exact h x hx`."
+  ],
+  "starterCode": "-- #26 Negation of Existential Quantifier (Pure Lean 4 · No Mathlib)\ntheorem not_exists_iff_forall_not {α : Type} (P : α → Prop) :\n    (¬∃ x, P x) ↔ ∀ x, ¬P x := by\n  sorry\n",
+  "solutionCode": "theorem not_exists_iff_forall_not {α : Type} (P : α → Prop) :\n    (¬∃ x, P x) ↔ ∀ x, ¬P x := by\n  constructor\n  · intro h x hx\n    exact h ⟨x, hx⟩\n  · intro h ⟨x, hx⟩\n    exact h x hx\n"
+}

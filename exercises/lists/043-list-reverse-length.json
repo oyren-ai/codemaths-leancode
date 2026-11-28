@@ -1,0 +1,17 @@
+{
+  "number": 43,
+  "slug": "list-reverse-length",
+  "title": "Reverse Preserves List Length",
+  "difficulty": "Easy",
+  "topic": "Lists",
+  "statement": "{α : Type} (xs : List α) : xs.reverse.length = xs.length",
+  "theoremName": "list_reverse_length",
+  "expectedType": "∀ {α : Type} (xs : List α), xs.reverse.length = xs.length",
+  "description": "Prove that reversing any list leaves its length unchanged.",
+  "hints": [
+    "Induct on `xs`. The `nil` case holds by `rfl`.",
+    "In the `cons x xs ih` branch, rewrite `(x :: xs).reverse` using `List.reverse_cons`, then apply `List.length_append` and `ih`."
+  ],
+  "starterCode": "-- #43 Reverse Preserves List Length (Pure Lean 4 · No Mathlib)\ntheorem list_reverse_length {α : Type} (xs : List α) : xs.reverse.length = xs.length := by\n  sorry\n",
+  "solutionCode": "theorem list_reverse_length {α : Type} (xs : List α) : xs.reverse.length = xs.length := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    rw [List.reverse_cons, List.length_append, ih]\n    rfl\n"
+}

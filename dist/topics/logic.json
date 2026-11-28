@@ -125,6 +125,96 @@
       ],
       "starterCode": "-- #15 Triple Negation Collapse (Pure Lean 4 · No Mathlib)\ntheorem triple_neg (P : Prop) : ¬ ¬ ¬ P → ¬ P := by\n  sorry\n",
       "solutionCode": "theorem triple_neg (P : Prop) : ¬ ¬ ¬ P → ¬ P := by\n  intro hnnnp hp\n  exact hnnnp (fun hnp => hnp hp)\n"
+    },
+    {
+      "number": 21,
+      "slug": "imp-trans",
+      "title": "Transitivity of Implication",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R",
+      "theoremName": "imp_trans",
+      "expectedType": "∀ (P Q R : Prop), (P → Q) → (Q → R) → P → R",
+      "description": "Chain two implications together: given proofs of `P → Q` and `Q → R`, construct a proof of `P → R`. Under the Curry–Howard correspondence, this is simply function composition.",
+      "hints": [
+        "Start with `intro hp` to assume a proof of `P` and reduce the goal to `R`.",
+        "Apply `hpq` to `hp` to get a proof of `Q`, then pass that result to `hqr`.",
+        "Finish cleanly with `exact hqr (hpq hp)`."
+      ],
+      "starterCode": "-- #21 Transitivity of Implication (Pure Lean 4 · No Mathlib)\ntheorem imp_trans (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R := by\n  sorry\n",
+      "solutionCode": "theorem imp_trans (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R := by\n  intro hp\n  exact hqr (hpq hp)\n"
+    },
+    {
+      "number": 22,
+      "slug": "and-assoc",
+      "title": "Associativity of Conjunction",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q R : Prop) : (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R)",
+      "theoremName": "and_assoc_iff",
+      "expectedType": "∀ (P Q R : Prop), (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R)",
+      "description": "Prove that logical conjunction (`∧`) is associative: regrouping parentheses between `(P ∧ Q) ∧ R` and `P ∧ (Q ∧ R)` produces logically equivalent propositions.",
+      "hints": [
+        "Split the bi-implication `↔` into its forward and backward directions with `constructor`.",
+        "In each branch, destructure nested pairs directly with `intro ⟨⟨hp, hq⟩, hr⟩` or `intro ⟨hp, ⟨hq, hr⟩⟩`.",
+        "Rebuild the re-associated conjunction using anonymous constructors: `exact ⟨hp, ⟨hq, hr⟩⟩` and `exact ⟨⟨hp, hq⟩, hr⟩`."
+      ],
+      "starterCode": "-- #22 Associativity of Conjunction (Pure Lean 4 · No Mathlib)\ntheorem and_assoc_iff (P Q R : Prop) : (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R) := by\n  sorry\n",
+      "solutionCode": "theorem and_assoc_iff (P Q R : Prop) : (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R) := by\n  constructor\n  · intro ⟨⟨hp, hq⟩, hr⟩\n    exact ⟨hp, ⟨hq, hr⟩⟩\n  · intro ⟨hp, ⟨hq, hr⟩⟩\n    exact ⟨⟨hp, hq⟩, hr⟩\n"
+    },
+    {
+      "number": 23,
+      "slug": "and-or-distrib",
+      "title": "Distributivity of And over Or",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R)",
+      "theoremName": "and_or_distrib",
+      "expectedType": "∀ (P Q R : Prop), P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R)",
+      "description": "Prove the distributive law of conjunction over disjunction: `P ∧ (Q ∨ R)` holds if and only if either `P ∧ Q` or `P ∧ R` holds.",
+      "hints": [
+        "Use `constructor` to prove the `→` and `←` directions separately.",
+        "Forward: destructure `intro ⟨hp, hqr⟩` and perform `cases hqr` to choose `Or.inl ⟨hp, hq⟩` or `Or.inr ⟨hp, hr⟩`.",
+        "Backward: introduce `h : (P ∧ Q) ∨ (P ∧ R)` and split with `cases h` to extract `hp` alongside `Or.inl hq` or `Or.inr hr`."
+      ],
+      "starterCode": "-- #23 Distributivity of And over Or (Pure Lean 4 · No Mathlib)\ntheorem and_or_distrib (P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R) := by\n  sorry\n",
+      "solutionCode": "theorem and_or_distrib (P Q R : Prop) : P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R) := by\n  constructor\n  · intro ⟨hp, hqr⟩\n    cases hqr with\n    | inl hq => exact Or.inl ⟨hp, hq⟩\n    | inr hr => exact Or.inr ⟨hp, hr⟩\n  · intro h\n    cases h with\n    | inl hpq => exact ⟨hpq.1, Or.inl hpq.2⟩\n    | inr hpr => exact ⟨hpr.1, Or.inr hpr.2⟩\n"
+    },
+    {
+      "number": 24,
+      "slug": "double-neg-intro",
+      "title": "Double Negation Introduction",
+      "difficulty": "Easy",
+      "topic": "Logic",
+      "statement": "(P : Prop) : P → ¬¬P",
+      "theoremName": "double_neg_intro",
+      "expectedType": "∀ (P : Prop), P → ¬¬P",
+      "description": "While eliminating double negation (`¬¬P → P`) requires classical logic, introducing double negation (`P → ¬¬P`) is completely constructive. Prove that if `P` holds, then `P` cannot be refuted.",
+      "hints": [
+        "Remember that `¬P` is defined as `P → False`, so `¬¬P` is `(P → False) → False`.",
+        "Use `intro hp hnp` to assume both `hp : P` and `hnp : ¬P`, leaving the goal `False`.",
+        "Apply `hnp` to `hp` with `exact hnp hp`."
+      ],
+      "starterCode": "-- #24 Double Negation Introduction (Pure Lean 4 · No Mathlib)\ntheorem double_neg_intro (P : Prop) : P → ¬¬P := by\n  sorry\n",
+      "solutionCode": "theorem double_neg_intro (P : Prop) : P → ¬¬P := by\n  intro hp hnp\n  exact hnp hp\n"
+    },
+    {
+      "number": 25,
+      "slug": "not-not-em",
+      "title": "Double Negation of Excluded Middle",
+      "difficulty": "Medium",
+      "topic": "Logic",
+      "statement": "(P : Prop) : ¬¬(P ∨ ¬P)",
+      "theoremName": "not_not_em_proof",
+      "expectedType": "∀ (P : Prop), ¬¬(P ∨ ¬P)",
+      "description": "The Law of Excluded Middle (`P ∨ ¬P`) is not provable in intuitionistic logic, yet its double negation `¬¬(P ∨ ¬P)` is! Prove that `P ∨ ¬P` can never be refuted, purely constructively without using `Classical`.",
+      "hints": [
+        "Start with `intro h` to assume `h : ¬(P ∨ ¬P)` and aim for `False`.",
+        "Since `h` refutes `P ∨ ¬P`, it also refutes `P` alone: `fun hp => h (Or.inl hp)` has type `¬P`.",
+        "Wrap that proof of `¬P` in `Or.inr` and feed it back into `h`: `exact h (Or.inr (fun hp => h (Or.inl hp)))`."
+      ],
+      "starterCode": "-- #25 Double Negation of Excluded Middle (Pure Lean 4 · No Mathlib)\ntheorem not_not_em_proof (P : Prop) : ¬¬(P ∨ ¬P) := by\n  sorry\n",
+      "solutionCode": "theorem not_not_em_proof (P : Prop) : ¬¬(P ∨ ¬P) := by\n  intro h\n  exact h (Or.inr (fun hp => h (Or.inl hp)))\n"
     }
   ]
 }

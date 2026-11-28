@@ -1,6 +1,6 @@
 {
   "name": "@oyren-ai/codemaths-leancode",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "license": "AGPL-3.0-only",
   "description": "Open-source, kernel-verified pure Lean 4 proof exercises (LeetCode for Lean 4, no Mathlib) for CodeMaths",

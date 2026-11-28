@@ -23,6 +23,42 @@
       ],
       "starterCode": "-- #20 Cantor's Diagonal Theorem (Pure Lean 4 · No Mathlib)\ntheorem cantor_theorem {α : Type} (f : α → (α → Prop)) :\n    ¬ ∀ g : α → Prop, ∃ x : α, f x = g := by\n  sorry\n",
       "solutionCode": "theorem cantor_theorem {α : Type} (f : α → (α → Prop)) :\n    ¬ ∀ g : α → Prop, ∃ x : α, f x = g := by\n  intro hsurj\n  let ⟨x, hx⟩ := hsurj (fun y => ¬ f y y)\n  have hiff : f x x ↔ ¬ f x x := congrFun hx x ▸ Iff.rfl\n  have hnot : ¬ f x x := fun h => (hiff.mp h) h\n  exact hnot (hiff.mpr hnot)\n"
+    },
+    {
+      "number": 59,
+      "slug": "set-de-morgan-union",
+      "title": "De Morgan's Law for Set Union",
+      "difficulty": "Medium",
+      "topic": "Set Theory",
+      "statement": "(α : Type) (A B : α → Prop) : (fun x => ¬(A x ∨ B x)) = (fun x => ¬A x ∧ ¬B x)",
+      "theoremName": "set_de_morgan_union",
+      "expectedType": "∀ (α : Type) (A B : α → Prop), (fun x => ¬(A x ∨ B x)) = (fun x => ¬A x ∧ ¬B x)",
+      "description": "Representing sets over `α` as predicates `α → Prop`, prove De Morgan's law for complements of unions: `(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ`. Combine function extensionality (`funext`) and propositional extensionality (`propext`) without classical axioms.",
+      "hints": [
+        "Apply `funext x` to reduce predicate equality to propositional equality `¬(A x ∨ B x) = (¬A x ∧ ¬B x)`.",
+        "Apply `propext` and `constructor` to split the goal into the two directions of `¬(A x ∨ B x) ↔ ¬A x ∧ ¬B x`.",
+        "Forward: build `⟨fun ha => h (Or.inl ha), fun hb => h (Or.inr hb)⟩`. Backward: destruct `A x ∨ B x` with `cases`."
+      ],
+      "starterCode": "-- #59 De Morgan's Law for Set Union (Pure Lean 4 · No Mathlib)\ntheorem set_de_morgan_union (α : Type) (A B : α → Prop) :\n    (fun x => ¬(A x ∨ B x)) = (fun x => ¬A x ∧ ¬B x) := by\n  sorry\n",
+      "solutionCode": "theorem set_de_morgan_union (α : Type) (A B : α → Prop) :\n    (fun x => ¬(A x ∨ B x)) = (fun x => ¬A x ∧ ¬B x) := by\n  funext x\n  apply propext\n  constructor\n  · intro h\n    exact ⟨fun ha => h (Or.inl ha), fun hb => h (Or.inr hb)⟩\n  · intro ⟨hna, hnb⟩ hab\n    cases hab with\n    | inl ha => exact hna ha\n    | inr hb => exact hnb hb\n"
+    },
+    {
+      "number": 60,
+      "slug": "lawvere-fixed-point",
+      "title": "Lawvere's Fixed-Point Theorem",
+      "difficulty": "Hard",
+      "topic": "Set Theory",
+      "statement": "(α β : Type) (f : α → α → β) (hsurj : ∀ g : α → β, ∃ a, f a = g) (h : β → β) : ∃ b, h b = b",
+      "theoremName": "lawvere_fixed_point",
+      "expectedType": "∀ (α β : Type) (f : α → α → β), (∀ g : α → β, ∃ a, f a = g) → ∀ (h : β → β), ∃ b, h b = b",
+      "description": "Prove William Lawvere's celebrated fixed-point theorem, the diagonalization principle that generalizes Cantor's theorem, Russell's paradox, and Gödel's fixed-point lemma: if `f : α → α → β` is surjective onto `α → β`, then every function `h : β → β` has a fixed point `b : β` with `h b = b`.",
+      "hints": [
+        "Apply `hsurj` to the diagonal function `fun x => h (f x x)` to obtain `⟨a, ha⟩` satisfying `f a = fun x => h (f x x)`.",
+        "Evaluate `ha` at `a` using `congrFun ha a` to obtain `f a a = h (f a a)`.",
+        "Use `f a a` as the fixed-point witness and reverse the equality with `.symm`."
+      ],
+      "starterCode": "-- #60 Lawvere's Fixed-Point Theorem (Pure Lean 4 · No Mathlib)\ntheorem lawvere_fixed_point (α β : Type) (f : α → α → β)\n    (hsurj : ∀ g : α → β, ∃ a, f a = g)\n    (h : β → β) :\n    ∃ b, h b = b := by\n  sorry\n",
+      "solutionCode": "theorem lawvere_fixed_point (α β : Type) (f : α → α → β)\n    (hsurj : ∀ g : α → β, ∃ a, f a = g)\n    (h : β → β) :\n    ∃ b, h b = b := by\n  let ⟨a, ha⟩ := hsurj (fun x => h (f x x))\n  exact ⟨f a a, (congrFun ha a).symm⟩\n"
     }
   ]
 }

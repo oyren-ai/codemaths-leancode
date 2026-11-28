@@ -1,0 +1,18 @@
+{
+  "number": 46,
+  "slug": "list-filter-idem",
+  "title": "Filter is Idempotent",
+  "difficulty": "Medium",
+  "topic": "Lists",
+  "statement": "{α : Type} (p : α → Bool) (xs : List α) : (xs.filter p).filter p = xs.filter p",
+  "theoremName": "list_filter_idem",
+  "expectedType": "∀ {α : Type} (p : α → Bool) (xs : List α), (xs.filter p).filter p = xs.filter p",
+  "description": "Prove that filtering a list twice with the same boolean predicate `p : α → Bool` produces the exact same result as filtering it once.",
+  "hints": [
+    "Induct on `xs`. The `nil` case holds by `rfl`.",
+    "In the `cons x xs ih` branch, perform case analysis with `cases h : p x` so you retain the equation `h` for `p x`.",
+    "Unfold `List.filter` using `h` (twice in the `true` branch, since `x` survives the first filter) and finish with `ih`."
+  ],
+  "starterCode": "-- #46 Filter is Idempotent (Pure Lean 4 · No Mathlib)\ntheorem list_filter_idem {α : Type} (p : α → Bool) (xs : List α) :\n    (xs.filter p).filter p = xs.filter p := by\n  sorry\n",
+  "solutionCode": "theorem list_filter_idem {α : Type} (p : α → Bool) (xs : List α) :\n    (xs.filter p).filter p = xs.filter p := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    cases h : p x with\n    | false =>\n      simp only [List.filter, h, ih]\n    | true =>\n      simp only [List.filter, h, ih]\n"
+}
